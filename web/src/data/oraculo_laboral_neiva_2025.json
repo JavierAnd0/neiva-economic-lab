@@ -1,0 +1,6164 @@
+{
+  "metadata": {
+    "source": "GEIH DANE 2025 (12 meses consolidados, FEX_C18 / 12)",
+    "city": "Neiva (AREA == '41')",
+    "n_profiles": 64,
+    "td_interaction_included": true,
+    "neiva_annual_td_pct": 9.16,
+    "neiva_annual_inf_dane_pct": 51.22,
+    "neiva_annual_ops_pct": 4.94,
+    "smmlv_2025": 1423500,
+    "precision_thresholds": {
+      "td_ci_width_pp": 8.0,
+      "td_cve_pct": 15.0,
+      "ing_p50_rel_width_pct": 14.0
+    },
+    "structural_highlights": {
+      "informality_penalty_pct": {
+        "p25": -23.2,
+        "p50": -13.3,
+        "p75": -11.0
+      },
+      "ops_gross_diff_pct": {
+        "p25": 43.7,
+        "p50": 32.1,
+        "p75": 21.9
+      }
+    },
+    "widest_ci_profiles": [
+      {
+        "perfil": "Mujer / 15-24 / Técnica/Tecnológica / No jefe",
+        "td_prob_pct": 37.0,
+        "td_ci_width_pp": 13.1,
+        "td_cve_pct": 9.08
+      },
+      {
+        "perfil": "Hombre / 15-24 / Técnica/Tecnológica / No jefe",
+        "td_prob_pct": 22.34,
+        "td_ci_width_pp": 12.7,
+        "td_cve_pct": 14.52
+      },
+      {
+        "perfil": "Mujer / 15-24 / Técnica/Tecnológica / Jefe",
+        "td_prob_pct": 21.61,
+        "td_ci_width_pp": 10.4,
+        "td_cve_pct": 12.28
+      },
+      {
+        "perfil": "Mujer / 25-34 / Técnica/Tecnológica / No jefe",
+        "td_prob_pct": 25.65,
+        "td_ci_width_pp": 10.13,
+        "td_cve_pct": 10.09
+      },
+      {
+        "perfil": "Mujer / 55+ / Técnica/Tecnológica / No jefe",
+        "td_prob_pct": 16.37,
+        "td_ci_width_pp": 9.76,
+        "td_cve_pct": 15.15
+      }
+    ],
+    "causal_disclaimer": "Estimaciones condicionales sobre cortes transversales repetidos; no implican causalidad.",
+    "variance_note": "Errores estándar conglomerados por vivienda (MES, DIRECTORIO): cota inferior de la varianza (estimación ligeramente optimista frente al diseño multietápico completo).",
+    "informality_note": "informal_dane_proxy omite RUT y Personería Jurídica en independientes (preguntas 46B y 47E no publicadas en microdatos anonimizados 2025)."
+  },
+  "calibration_neiva": [
+    {
+      "dim": "Total",
+      "cat": "Neiva (41)",
+      "obs_pct": 9.162,
+      "pred_pct": 9.162,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Sexo",
+      "cat": "Hombre",
+      "obs_pct": 7.981,
+      "pred_pct": 7.981,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Sexo",
+      "cat": "Mujer",
+      "obs_pct": 10.622,
+      "pred_pct": 10.622,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Edad",
+      "cat": "15-24",
+      "obs_pct": 19.413,
+      "pred_pct": 19.413,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Edad",
+      "cat": "25-34",
+      "obs_pct": 11.276,
+      "pred_pct": 11.276,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Edad",
+      "cat": "35-54",
+      "obs_pct": 7.007,
+      "pred_pct": 7.007,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Edad",
+      "cat": "55+",
+      "obs_pct": 4.926,
+      "pred_pct": 4.926,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Educación",
+      "cat": "Básica o menos",
+      "obs_pct": 6.422,
+      "pred_pct": 6.422,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Educación",
+      "cat": "Media",
+      "obs_pct": 9.288,
+      "pred_pct": 9.288,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Educación",
+      "cat": "Técnica/Tecnológica",
+      "obs_pct": 14.705,
+      "pred_pct": 14.705,
+      "diff_pp": -0.0
+    },
+    {
+      "dim": "Educación",
+      "cat": "Universitaria/Posgrado",
+      "obs_pct": 9.352,
+      "pred_pct": 9.352,
+      "diff_pp": -0.0
+    }
+  ],
+  "model_summaries": {
+    "m1_td_neiva": {
+      "n_obs": 9702,
+      "n_clusters": 6325,
+      "weighted_mean_y_pct": 9.162,
+      "weighted_mean_pred_pct": 9.162,
+      "pseudo_r2": 0.0577,
+      "brier": 0.08,
+      "auc": 0.6829,
+      "converged": true,
+      "coefficients": [
+        {
+          "variable": "const",
+          "beta": -2.45124,
+          "se_cluster": 0.11931,
+          "z": -20.544,
+          "p_value": 0.0,
+          "odds_ratio": 0.0862,
+          "or_ci_low": 0.0682,
+          "or_ci_high": 0.1089,
+          "ame_pp": null
+        },
+        {
+          "variable": "mujer",
+          "beta": 0.14601,
+          "se_cluster": 0.08685,
+          "z": 1.681,
+          "p_value": 0.09272,
+          "odds_ratio": 1.1572,
+          "or_ci_low": 0.9761,
+          "or_ci_high": 1.372,
+          "ame_pp": 1.17
+        },
+        {
+          "variable": "edad_15_24",
+          "beta": 0.92072,
+          "se_cluster": 0.10809,
+          "z": 8.518,
+          "p_value": 0.0,
+          "odds_ratio": 2.5111,
+          "or_ci_low": 2.0317,
+          "or_ci_high": 3.1036,
+          "ame_pp": 9.482
+        },
+        {
+          "variable": "edad_25_34",
+          "beta": 0.3889,
+          "se_cluster": 0.09488,
+          "z": 4.099,
+          "p_value": 4e-05,
+          "odds_ratio": 1.4754,
+          "or_ci_low": 1.225,
+          "or_ci_high": 1.7769,
+          "ame_pp": 3.303
+        },
+        {
+          "variable": "edad_55_mas",
+          "beta": -0.17796,
+          "se_cluster": 0.13906,
+          "z": -1.28,
+          "p_value": 0.20062,
+          "odds_ratio": 0.837,
+          "or_ci_low": 0.6373,
+          "or_ci_high": 1.0992,
+          "ame_pp": -1.351
+        },
+        {
+          "variable": "edu_basica",
+          "beta": -0.18012,
+          "se_cluster": 0.1193,
+          "z": -1.51,
+          "p_value": 0.13108,
+          "odds_ratio": 0.8352,
+          "or_ci_low": 0.661,
+          "or_ci_high": 1.0552,
+          "ame_pp": -1.384
+        },
+        {
+          "variable": "edu_tecnica",
+          "beta": 0.15466,
+          "se_cluster": 0.18732,
+          "z": 0.826,
+          "p_value": 0.40903,
+          "odds_ratio": 1.1673,
+          "or_ci_low": 0.8086,
+          "or_ci_high": 1.6851,
+          "ame_pp": 1.291
+        },
+        {
+          "variable": "edu_univ",
+          "beta": 0.05512,
+          "se_cluster": 0.0981,
+          "z": 0.562,
+          "p_value": 0.57422,
+          "odds_ratio": 1.0567,
+          "or_ci_low": 0.8718,
+          "or_ci_high": 1.2807,
+          "ame_pp": 0.445
+        },
+        {
+          "variable": "es_jefe_hogar",
+          "beta": -0.75638,
+          "se_cluster": 0.08386,
+          "z": -9.02,
+          "p_value": 0.0,
+          "odds_ratio": 0.4694,
+          "or_ci_low": 0.3982,
+          "or_ci_high": 0.5532,
+          "ame_pp": -5.909
+        },
+        {
+          "variable": "q1",
+          "beta": 0.16318,
+          "se_cluster": 0.10757,
+          "z": 1.517,
+          "p_value": 0.12927,
+          "odds_ratio": 1.1772,
+          "or_ci_low": 0.9535,
+          "or_ci_high": 1.4535,
+          "ame_pp": 1.346
+        },
+        {
+          "variable": "q2",
+          "beta": 0.17105,
+          "se_cluster": 0.11324,
+          "z": 1.511,
+          "p_value": 0.13091,
+          "odds_ratio": 1.1865,
+          "or_ci_low": 0.9504,
+          "or_ci_high": 1.4814,
+          "ame_pp": 1.413
+        },
+        {
+          "variable": "q3",
+          "beta": 0.18428,
+          "se_cluster": 0.1125,
+          "z": 1.638,
+          "p_value": 0.10141,
+          "odds_ratio": 1.2024,
+          "or_ci_low": 0.9644,
+          "or_ci_high": 1.499,
+          "ame_pp": 1.526
+        },
+        {
+          "variable": "mujer_x_edu_tecnica",
+          "beta": 0.56787,
+          "se_cluster": 0.22808,
+          "z": 2.49,
+          "p_value": 0.01278,
+          "odds_ratio": 1.7645,
+          "or_ci_low": 1.1284,
+          "or_ci_high": 2.7591,
+          "ame_pp": 5.443
+        }
+      ]
+    },
+    "m2a_inf_dane_neiva": {
+      "n_obs": 8816,
+      "n_clusters": 6108,
+      "weighted_mean_y_pct": 51.224,
+      "weighted_mean_pred_pct": 51.224,
+      "pseudo_r2": 0.2129,
+      "brier": 0.18281,
+      "auc": 0.7924,
+      "converged": true,
+      "coefficients": [
+        {
+          "variable": "const",
+          "beta": 0.00637,
+          "se_cluster": 0.08099,
+          "z": 0.079,
+          "p_value": 0.93731,
+          "odds_ratio": 1.0064,
+          "or_ci_low": 0.8587,
+          "or_ci_high": 1.1795,
+          "ame_pp": null
+        },
+        {
+          "variable": "mujer",
+          "beta": 0.09175,
+          "se_cluster": 0.05281,
+          "z": 1.737,
+          "p_value": 0.08233,
+          "odds_ratio": 1.0961,
+          "or_ci_low": 0.9883,
+          "or_ci_high": 1.2156,
+          "ame_pp": 1.675
+        },
+        {
+          "variable": "edad_15_24",
+          "beta": 0.45546,
+          "se_cluster": 0.0967,
+          "z": 4.71,
+          "p_value": 0.0,
+          "odds_ratio": 1.5769,
+          "or_ci_low": 1.3046,
+          "or_ci_high": 1.906,
+          "ame_pp": 8.326
+        },
+        {
+          "variable": "edad_25_34",
+          "beta": 0.10006,
+          "se_cluster": 0.06657,
+          "z": 1.503,
+          "p_value": 0.13283,
+          "odds_ratio": 1.1052,
+          "or_ci_low": 0.97,
+          "or_ci_high": 1.2593,
+          "ame_pp": 1.826
+        },
+        {
+          "variable": "edad_55_mas",
+          "beta": -0.02718,
+          "se_cluster": 0.07609,
+          "z": -0.357,
+          "p_value": 0.72095,
+          "odds_ratio": 0.9732,
+          "or_ci_low": 0.8383,
+          "or_ci_high": 1.1297,
+          "ame_pp": -0.496
+        },
+        {
+          "variable": "edu_basica",
+          "beta": 1.81961,
+          "se_cluster": 0.07801,
+          "z": 23.325,
+          "p_value": 0.0,
+          "odds_ratio": 6.1694,
+          "or_ci_low": 5.2947,
+          "or_ci_high": 7.1887,
+          "ame_pp": 36.266
+        },
+        {
+          "variable": "edu_tecnica",
+          "beta": -1.19956,
+          "se_cluster": 0.09277,
+          "z": -12.93,
+          "p_value": 0.0,
+          "odds_ratio": 0.3013,
+          "or_ci_low": 0.2512,
+          "or_ci_high": 0.3614,
+          "ame_pp": -21.842
+        },
+        {
+          "variable": "edu_univ",
+          "beta": -1.62172,
+          "se_cluster": 0.07202,
+          "z": -22.516,
+          "p_value": 0.0,
+          "odds_ratio": 0.1976,
+          "or_ci_low": 0.1715,
+          "or_ci_high": 0.2275,
+          "ame_pp": -32.149
+        },
+        {
+          "variable": "es_jefe_hogar",
+          "beta": -0.07359,
+          "se_cluster": 0.05419,
+          "z": -1.358,
+          "p_value": 0.17444,
+          "odds_ratio": 0.929,
+          "or_ci_low": 0.8354,
+          "or_ci_high": 1.0332,
+          "ame_pp": -1.345
+        },
+        {
+          "variable": "q1",
+          "beta": 0.16637,
+          "se_cluster": 0.07873,
+          "z": 2.113,
+          "p_value": 0.03458,
+          "odds_ratio": 1.181,
+          "or_ci_low": 1.0121,
+          "or_ci_high": 1.3781,
+          "ame_pp": 3.042
+        },
+        {
+          "variable": "q2",
+          "beta": 0.07244,
+          "se_cluster": 0.08083,
+          "z": 0.896,
+          "p_value": 0.37014,
+          "odds_ratio": 1.0751,
+          "or_ci_low": 0.9176,
+          "or_ci_high": 1.2597,
+          "ame_pp": 1.324
+        },
+        {
+          "variable": "q3",
+          "beta": 0.11454,
+          "se_cluster": 0.08136,
+          "z": 1.408,
+          "p_value": 0.15922,
+          "odds_ratio": 1.1214,
+          "or_ci_low": 0.9561,
+          "or_ci_high": 1.3152,
+          "ame_pp": 2.095
+        }
+      ]
+    },
+    "m2b_inf_ss_neiva": {
+      "n_obs": 8816,
+      "n_clusters": 6108,
+      "weighted_mean_y_pct": 51.215,
+      "weighted_mean_pred_pct": 51.215,
+      "pseudo_r2": 0.2592,
+      "brier": 0.16975,
+      "auc": 0.823,
+      "converged": true,
+      "coefficients": [
+        {
+          "variable": "const",
+          "beta": -0.10534,
+          "se_cluster": 0.08299,
+          "z": -1.269,
+          "p_value": 0.20432,
+          "odds_ratio": 0.9,
+          "or_ci_low": 0.7649,
+          "or_ci_high": 1.059,
+          "ame_pp": null
+        },
+        {
+          "variable": "mujer",
+          "beta": 0.32757,
+          "se_cluster": 0.05537,
+          "z": 5.916,
+          "p_value": 0.0,
+          "odds_ratio": 1.3876,
+          "or_ci_low": 1.2449,
+          "or_ci_high": 1.5467,
+          "ame_pp": 5.533
+        },
+        {
+          "variable": "edad_15_24",
+          "beta": 0.70437,
+          "se_cluster": 0.10249,
+          "z": 6.872,
+          "p_value": 0.0,
+          "odds_ratio": 2.0226,
+          "or_ci_low": 1.6545,
+          "or_ci_high": 2.4726,
+          "ame_pp": 11.88
+        },
+        {
+          "variable": "edad_25_34",
+          "beta": 0.13003,
+          "se_cluster": 0.06943,
+          "z": 1.873,
+          "p_value": 0.0611,
+          "odds_ratio": 1.1389,
+          "or_ci_low": 0.994,
+          "or_ci_high": 1.3049,
+          "ame_pp": 2.2
+        },
+        {
+          "variable": "edad_55_mas",
+          "beta": 0.07542,
+          "se_cluster": 0.07909,
+          "z": 0.954,
+          "p_value": 0.34026,
+          "odds_ratio": 1.0783,
+          "or_ci_low": 0.9235,
+          "or_ci_high": 1.2591,
+          "ame_pp": 1.283
+        },
+        {
+          "variable": "edu_basica",
+          "beta": 1.90809,
+          "se_cluster": 0.0819,
+          "z": 23.297,
+          "p_value": 0.0,
+          "odds_ratio": 6.7402,
+          "or_ci_low": 5.7406,
+          "or_ci_high": 7.9139,
+          "ame_pp": 35.729
+        },
+        {
+          "variable": "edu_tecnica",
+          "beta": -1.3026,
+          "se_cluster": 0.09542,
+          "z": -13.651,
+          "p_value": 0.0,
+          "odds_ratio": 0.2718,
+          "or_ci_low": 0.2255,
+          "or_ci_high": 0.3277,
+          "ame_pp": -22.373
+        },
+        {
+          "variable": "edu_univ",
+          "beta": -2.06817,
+          "se_cluster": 0.07777,
+          "z": -26.595,
+          "p_value": 0.0,
+          "odds_ratio": 0.1264,
+          "or_ci_low": 0.1085,
+          "or_ci_high": 0.1472,
+          "ame_pp": -38.921
+        },
+        {
+          "variable": "es_jefe_hogar",
+          "beta": -0.03975,
+          "se_cluster": 0.0563,
+          "z": -0.706,
+          "p_value": 0.4801,
+          "odds_ratio": 0.961,
+          "or_ci_low": 0.8606,
+          "or_ci_high": 1.0731,
+          "ame_pp": -0.675
+        },
+        {
+          "variable": "q1",
+          "beta": 0.20293,
+          "se_cluster": 0.08105,
+          "z": 2.504,
+          "p_value": 0.01229,
+          "odds_ratio": 1.225,
+          "or_ci_low": 1.0451,
+          "or_ci_high": 1.4359,
+          "ame_pp": 3.442
+        },
+        {
+          "variable": "q2",
+          "beta": 0.15154,
+          "se_cluster": 0.08397,
+          "z": 1.805,
+          "p_value": 0.07111,
+          "odds_ratio": 1.1636,
+          "or_ci_low": 0.987,
+          "or_ci_high": 1.3718,
+          "ame_pp": 2.569
+        },
+        {
+          "variable": "q3",
+          "beta": 0.09699,
+          "se_cluster": 0.08437,
+          "z": 1.15,
+          "p_value": 0.25032,
+          "odds_ratio": 1.1018,
+          "or_ci_low": 0.9339,
+          "or_ci_high": 1.3,
+          "ame_pp": 1.646
+        }
+      ]
+    },
+    "m2c_ops_neiva": {
+      "n_obs": 8816,
+      "n_clusters": 6108,
+      "weighted_mean_y_pct": 4.943,
+      "weighted_mean_pred_pct": 4.943,
+      "pseudo_r2": 0.2045,
+      "brier": 0.04273,
+      "auc": 0.842,
+      "converged": true,
+      "coefficients": [
+        {
+          "variable": "const",
+          "beta": -4.50827,
+          "se_cluster": 0.21813,
+          "z": -20.668,
+          "p_value": 0.0,
+          "odds_ratio": 0.011,
+          "or_ci_low": 0.0072,
+          "or_ci_high": 0.0169,
+          "ame_pp": null
+        },
+        {
+          "variable": "mujer",
+          "beta": 0.0998,
+          "se_cluster": 0.10989,
+          "z": 0.908,
+          "p_value": 0.36375,
+          "odds_ratio": 1.105,
+          "or_ci_low": 0.8909,
+          "or_ci_high": 1.3705,
+          "ame_pp": 0.427
+        },
+        {
+          "variable": "edad_15_24",
+          "beta": -0.27631,
+          "se_cluster": 0.23224,
+          "z": -1.19,
+          "p_value": 0.23413,
+          "odds_ratio": 0.7586,
+          "or_ci_low": 0.4812,
+          "or_ci_high": 1.1959,
+          "ame_pp": -1.085
+        },
+        {
+          "variable": "edad_25_34",
+          "beta": 0.22727,
+          "se_cluster": 0.12837,
+          "z": 1.77,
+          "p_value": 0.07665,
+          "odds_ratio": 1.2552,
+          "or_ci_low": 0.976,
+          "or_ci_high": 1.6142,
+          "ame_pp": 1.003
+        },
+        {
+          "variable": "edad_55_mas",
+          "beta": 0.34604,
+          "se_cluster": 0.1642,
+          "z": 2.107,
+          "p_value": 0.03508,
+          "odds_ratio": 1.4135,
+          "or_ci_low": 1.0245,
+          "or_ci_high": 1.9501,
+          "ame_pp": 1.631
+        },
+        {
+          "variable": "edu_basica",
+          "beta": -2.22697,
+          "se_cluster": 0.54005,
+          "z": -4.124,
+          "p_value": 4e-05,
+          "odds_ratio": 0.1079,
+          "or_ci_low": 0.0374,
+          "or_ci_high": 0.3108,
+          "ame_pp": -4.609
+        },
+        {
+          "variable": "edu_tecnica",
+          "beta": 1.41912,
+          "se_cluster": 0.2264,
+          "z": 6.268,
+          "p_value": 0.0,
+          "odds_ratio": 4.1335,
+          "or_ci_low": 2.6521,
+          "or_ci_high": 6.4422,
+          "ame_pp": 8.813
+        },
+        {
+          "variable": "edu_univ",
+          "beta": 2.65515,
+          "se_cluster": 0.17784,
+          "z": 14.93,
+          "p_value": 0.0,
+          "odds_ratio": 14.2271,
+          "or_ci_low": 10.04,
+          "or_ci_high": 20.1604,
+          "ame_pp": 13.304
+        },
+        {
+          "variable": "es_jefe_hogar",
+          "beta": -0.02056,
+          "se_cluster": 0.11257,
+          "z": -0.183,
+          "p_value": 0.85508,
+          "odds_ratio": 0.9796,
+          "or_ci_low": 0.7857,
+          "or_ci_high": 1.2215,
+          "ame_pp": -0.088
+        },
+        {
+          "variable": "q1",
+          "beta": -0.27046,
+          "se_cluster": 0.17407,
+          "z": -1.554,
+          "p_value": 0.12026,
+          "odds_ratio": 0.763,
+          "or_ci_low": 0.5425,
+          "or_ci_high": 1.0733,
+          "ame_pp": -1.097
+        },
+        {
+          "variable": "q2",
+          "beta": 0.15581,
+          "se_cluster": 0.1605,
+          "z": 0.971,
+          "p_value": 0.33166,
+          "odds_ratio": 1.1686,
+          "or_ci_low": 0.8532,
+          "or_ci_high": 1.6006,
+          "ame_pp": 0.684
+        },
+        {
+          "variable": "q3",
+          "beta": 0.18119,
+          "se_cluster": 0.16172,
+          "z": 1.12,
+          "p_value": 0.26256,
+          "odds_ratio": 1.1986,
+          "or_ci_low": 0.873,
+          "or_ci_high": 1.6457,
+          "ame_pp": 0.801
+        }
+      ]
+    },
+    "m3a_ing_demo_neiva": {
+      "p25": {
+        "q": 0.25,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.1816,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 14.11119,
+            "se_boot": 0.02611,
+            "z": 540.398,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.32518,
+            "se_boot": 0.02227,
+            "z": -14.6,
+            "p_value": 0.0,
+            "pct_effect": -27.76
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.23443,
+            "se_boot": 0.04146,
+            "z": -5.654,
+            "p_value": 0.0,
+            "pct_effect": -20.9
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.0925,
+            "se_boot": 0.02081,
+            "z": -4.445,
+            "p_value": 1e-05,
+            "pct_effect": -8.84
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": -0.11778,
+            "se_boot": 0.02904,
+            "z": -4.056,
+            "p_value": 5e-05,
+            "pct_effect": -11.11
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.44183,
+            "se_boot": 0.02783,
+            "z": -15.874,
+            "p_value": 0.0,
+            "pct_effect": -35.71
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.19518,
+            "se_boot": 0.02808,
+            "z": 6.951,
+            "p_value": 0.0,
+            "pct_effect": 21.55
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.45673,
+            "se_boot": 0.02985,
+            "z": 15.3,
+            "p_value": 0.0,
+            "pct_effect": 57.89
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.04079,
+            "se_boot": 0.02066,
+            "z": 1.974,
+            "p_value": 0.04836,
+            "pct_effect": 4.16
+          },
+          {
+            "variable": "q1",
+            "beta": -0.07411,
+            "se_boot": 0.02542,
+            "z": -2.915,
+            "p_value": 0.00355,
+            "pct_effect": -7.14
+          },
+          {
+            "variable": "q2",
+            "beta": 0.01665,
+            "se_boot": 0.01808,
+            "z": 0.921,
+            "p_value": 0.35729,
+            "pct_effect": 1.68
+          },
+          {
+            "variable": "q3",
+            "beta": -0.0,
+            "se_boot": 0.02208,
+            "z": -0.0,
+            "p_value": 0.99999,
+            "pct_effect": -0.0
+          }
+        ]
+      },
+      "p50": {
+        "q": 0.5,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.1464,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 14.25529,
+            "se_boot": 0.01615,
+            "z": 882.927,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.14811,
+            "se_boot": 0.01508,
+            "z": -9.819,
+            "p_value": 0.0,
+            "pct_effect": -13.77
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.21357,
+            "se_boot": 0.03052,
+            "z": -6.998,
+            "p_value": 0.0,
+            "pct_effect": -19.23
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.08666,
+            "se_boot": 0.01555,
+            "z": -5.574,
+            "p_value": 0.0,
+            "pct_effect": -8.3
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": -0.00103,
+            "se_boot": 0.0147,
+            "z": -0.07,
+            "p_value": 0.94396,
+            "pct_effect": -0.1
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.27204,
+            "se_boot": 0.02173,
+            "z": -12.518,
+            "p_value": 0.0,
+            "pct_effect": -23.82
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.14708,
+            "se_boot": 0.0167,
+            "z": 8.808,
+            "p_value": 0.0,
+            "pct_effect": 15.84
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.62462,
+            "se_boot": 0.02033,
+            "z": 30.717,
+            "p_value": 0.0,
+            "pct_effect": 86.75
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.01561,
+            "se_boot": 0.01055,
+            "z": 1.48,
+            "p_value": 0.13886,
+            "pct_effect": 1.57
+          },
+          {
+            "variable": "q1",
+            "beta": -0.01561,
+            "se_boot": 0.01592,
+            "z": -0.981,
+            "p_value": 0.32679,
+            "pct_effect": -1.55
+          },
+          {
+            "variable": "q2",
+            "beta": 0.03022,
+            "se_boot": 0.01696,
+            "z": 1.782,
+            "p_value": 0.07477,
+            "pct_effect": 3.07
+          },
+          {
+            "variable": "q3",
+            "beta": 0.01461,
+            "se_boot": 0.01454,
+            "z": 1.005,
+            "p_value": 0.31488,
+            "pct_effect": 1.47
+          }
+        ]
+      },
+      "p75": {
+        "q": 0.75,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.2944,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 14.4033,
+            "se_boot": 0.01458,
+            "z": 987.651,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.12518,
+            "se_boot": 0.0085,
+            "z": -14.735,
+            "p_value": 0.0,
+            "pct_effect": -11.77
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.20857,
+            "se_boot": 0.02203,
+            "z": -9.47,
+            "p_value": 0.0,
+            "pct_effect": -18.83
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.11778,
+            "se_boot": 0.00989,
+            "z": -11.908,
+            "p_value": 0.0,
+            "pct_effect": -11.11
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": 0.00739,
+            "se_boot": 0.01004,
+            "z": 0.736,
+            "p_value": 0.46165,
+            "pct_effect": 0.74
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.13976,
+            "se_boot": 0.01322,
+            "z": -10.568,
+            "p_value": 0.0,
+            "pct_effect": -13.04
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.20857,
+            "se_boot": 0.015,
+            "z": 13.909,
+            "p_value": 0.0,
+            "pct_effect": 23.19
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.90911,
+            "se_boot": 0.01825,
+            "z": 49.803,
+            "p_value": 0.0,
+            "pct_effect": 148.21
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.01458,
+            "se_boot": 0.01137,
+            "z": 1.282,
+            "p_value": 0.19977,
+            "pct_effect": 1.47
+          },
+          {
+            "variable": "q1",
+            "beta": 0.0,
+            "se_boot": 0.01144,
+            "z": 0.0,
+            "p_value": 0.99995,
+            "pct_effect": 0.0
+          },
+          {
+            "variable": "q2",
+            "beta": 0.01458,
+            "se_boot": 0.01245,
+            "z": 1.171,
+            "p_value": 0.24143,
+            "pct_effect": 1.47
+          },
+          {
+            "variable": "q3",
+            "beta": 0.00739,
+            "se_boot": 0.01033,
+            "z": 0.715,
+            "p_value": 0.47444,
+            "pct_effect": 0.74
+          }
+        ]
+      }
+    },
+    "m3b_ing_struct_neiva": {
+      "p25": {
+        "q": 0.25,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.366,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 10.57302,
+            "se_boot": 0.15281,
+            "z": 69.189,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.08608,
+            "se_boot": 0.01182,
+            "z": -7.283,
+            "p_value": 0.0,
+            "pct_effect": -8.25
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.13575,
+            "se_boot": 0.02331,
+            "z": -5.824,
+            "p_value": 0.0,
+            "pct_effect": -12.69
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.03997,
+            "se_boot": 0.0135,
+            "z": -2.961,
+            "p_value": 0.00307,
+            "pct_effect": -3.92
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": -0.03997,
+            "se_boot": 0.0185,
+            "z": -2.16,
+            "p_value": 0.03074,
+            "pct_effect": -3.92
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.13755,
+            "se_boot": 0.01917,
+            "z": -7.176,
+            "p_value": 0.0,
+            "pct_effect": -12.85
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.07031,
+            "se_boot": 0.0144,
+            "z": 4.881,
+            "p_value": 0.0,
+            "pct_effect": 7.28
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.24293,
+            "se_boot": 0.02081,
+            "z": 11.673,
+            "p_value": 0.0,
+            "pct_effect": 27.5
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.02064,
+            "se_boot": 0.01042,
+            "z": 1.981,
+            "p_value": 0.04758,
+            "pct_effect": 2.09
+          },
+          {
+            "variable": "q1",
+            "beta": -0.0,
+            "se_boot": 0.01459,
+            "z": -0.0,
+            "p_value": 0.99992,
+            "pct_effect": -0.0
+          },
+          {
+            "variable": "q2",
+            "beta": 0.02547,
+            "se_boot": 0.01413,
+            "z": 1.802,
+            "p_value": 0.07155,
+            "pct_effect": 2.58
+          },
+          {
+            "variable": "q3",
+            "beta": 0.02547,
+            "se_boot": 0.01401,
+            "z": 1.818,
+            "p_value": 0.06912,
+            "pct_effect": 2.58
+          },
+          {
+            "variable": "inf_dane_num",
+            "beta": -0.26357,
+            "se_boot": 0.01624,
+            "z": -16.231,
+            "p_value": 0.0,
+            "pct_effect": -23.17
+          },
+          {
+            "variable": "ops_num",
+            "beta": 0.36249,
+            "se_boot": 0.03799,
+            "z": 9.542,
+            "p_value": 0.0,
+            "pct_effect": 43.69
+          },
+          {
+            "variable": "ln_horas",
+            "beta": 0.93913,
+            "se_boot": 0.03941,
+            "z": 23.83,
+            "p_value": 0.0,
+            "pct_effect": 155.78
+          }
+        ]
+      },
+      "p50": {
+        "q": 0.5,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.2872,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 10.89186,
+            "se_boot": 0.13396,
+            "z": 81.304,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.1168,
+            "se_boot": 0.00835,
+            "z": -13.986,
+            "p_value": 0.0,
+            "pct_effect": -11.02
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.1626,
+            "se_boot": 0.01557,
+            "z": -10.444,
+            "p_value": 0.0,
+            "pct_effect": -15.01
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.07875,
+            "se_boot": 0.0116,
+            "z": -6.788,
+            "p_value": 0.0,
+            "pct_effect": -7.57
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": -0.0,
+            "se_boot": 0.01624,
+            "z": -0.0,
+            "p_value": 0.99998,
+            "pct_effect": -0.0
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.11025,
+            "se_boot": 0.01344,
+            "z": -8.202,
+            "p_value": 0.0,
+            "pct_effect": -10.44
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.08637,
+            "se_boot": 0.01136,
+            "z": 7.603,
+            "p_value": 0.0,
+            "pct_effect": 9.02
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.5514,
+            "se_boot": 0.0245,
+            "z": 22.505,
+            "p_value": 0.0,
+            "pct_effect": 73.57
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.0315,
+            "se_boot": 0.00834,
+            "z": 3.779,
+            "p_value": 0.00016,
+            "pct_effect": 3.2
+          },
+          {
+            "variable": "q1",
+            "beta": 0.00668,
+            "se_boot": 0.0125,
+            "z": 0.534,
+            "p_value": 0.59321,
+            "pct_effect": 0.67
+          },
+          {
+            "variable": "q2",
+            "beta": 0.03295,
+            "se_boot": 0.01265,
+            "z": 2.605,
+            "p_value": 0.00919,
+            "pct_effect": 3.35
+          },
+          {
+            "variable": "q3",
+            "beta": 0.03295,
+            "se_boot": 0.01202,
+            "z": 2.741,
+            "p_value": 0.00612,
+            "pct_effect": 3.35
+          },
+          {
+            "variable": "inf_dane_num",
+            "beta": -0.1431,
+            "se_boot": 0.01097,
+            "z": -13.042,
+            "p_value": 0.0,
+            "pct_effect": -13.33
+          },
+          {
+            "variable": "ops_num",
+            "beta": 0.27862,
+            "se_boot": 0.03791,
+            "z": 7.35,
+            "p_value": 0.0,
+            "pct_effect": 32.13
+          },
+          {
+            "variable": "ln_horas",
+            "beta": 0.88845,
+            "se_boot": 0.03459,
+            "z": 25.685,
+            "p_value": 0.0,
+            "pct_effect": 143.14
+          }
+        ]
+      },
+      "p75": {
+        "q": 0.75,
+        "n_obs": 8737,
+        "n_clusters": 6102,
+        "n_boot": 200,
+        "pseudo_r1": 0.366,
+        "coefficients": [
+          {
+            "variable": "const",
+            "beta": 11.55022,
+            "se_boot": 0.10939,
+            "z": 105.585,
+            "p_value": 0.0,
+            "pct_effect": null
+          },
+          {
+            "variable": "mujer",
+            "beta": -0.13257,
+            "se_boot": 0.01051,
+            "z": -12.619,
+            "p_value": 0.0,
+            "pct_effect": -12.42
+          },
+          {
+            "variable": "edad_15_24",
+            "beta": -0.17162,
+            "se_boot": 0.01683,
+            "z": -10.195,
+            "p_value": 0.0,
+            "pct_effect": -15.77
+          },
+          {
+            "variable": "edad_25_34",
+            "beta": -0.11458,
+            "se_boot": 0.01269,
+            "z": -9.027,
+            "p_value": 0.0,
+            "pct_effect": -10.83
+          },
+          {
+            "variable": "edad_55_mas",
+            "beta": 0.02561,
+            "se_boot": 0.01274,
+            "z": 2.01,
+            "p_value": 0.04439,
+            "pct_effect": 2.59
+          },
+          {
+            "variable": "edu_basica",
+            "beta": -0.09697,
+            "se_boot": 0.01234,
+            "z": -7.859,
+            "p_value": 0.0,
+            "pct_effect": -9.24
+          },
+          {
+            "variable": "edu_tecnica",
+            "beta": 0.12164,
+            "se_boot": 0.0178,
+            "z": 6.835,
+            "p_value": 0.0,
+            "pct_effect": 12.94
+          },
+          {
+            "variable": "edu_univ",
+            "beta": 0.84459,
+            "se_boot": 0.02465,
+            "z": 34.256,
+            "p_value": 0.0,
+            "pct_effect": 132.7
+          },
+          {
+            "variable": "es_jefe_hogar",
+            "beta": 0.04338,
+            "se_boot": 0.00883,
+            "z": 4.913,
+            "p_value": 0.0,
+            "pct_effect": 4.43
+          },
+          {
+            "variable": "q1",
+            "beta": 0.0214,
+            "se_boot": 0.01364,
+            "z": 1.568,
+            "p_value": 0.11678,
+            "pct_effect": 2.16
+          },
+          {
+            "variable": "q2",
+            "beta": 0.02235,
+            "se_boot": 0.01485,
+            "z": 1.505,
+            "p_value": 0.13234,
+            "pct_effect": 2.26
+          },
+          {
+            "variable": "q3",
+            "beta": 0.02227,
+            "se_boot": 0.01355,
+            "z": 1.643,
+            "p_value": 0.10035,
+            "pct_effect": 2.25
+          },
+          {
+            "variable": "inf_dane_num",
+            "beta": -0.11606,
+            "se_boot": 0.01318,
+            "z": -8.807,
+            "p_value": 0.0,
+            "pct_effect": -10.96
+          },
+          {
+            "variable": "ops_num",
+            "beta": 0.19788,
+            "se_boot": 0.0268,
+            "z": 7.383,
+            "p_value": 0.0,
+            "pct_effect": 21.88
+          },
+          {
+            "variable": "ln_horas",
+            "beta": 0.75725,
+            "se_boot": 0.02735,
+            "z": 27.688,
+            "p_value": 0.0,
+            "pct_effect": 113.24
+          }
+        ]
+      }
+    }
+  },
+  "city_benchmarks": [
+    {
+      "area": "73",
+      "ciudad": "Ibagué (73)",
+      "td_ame_pp": 3.23,
+      "td_p": 0.0,
+      "inf_ame_pp": -1.01,
+      "inf_p": 0.2045,
+      "ing_p50_pct": -1.5,
+      "ing_p50_p": 0.1908
+    },
+    {
+      "area": "63",
+      "ciudad": "Armenia (63)",
+      "td_ame_pp": 0.6,
+      "td_p": 0.1942,
+      "inf_ame_pp": -7.69,
+      "inf_p": 0.0,
+      "ing_p50_pct": -2.99,
+      "ing_p50_p": 0.0026
+    },
+    {
+      "area": "19",
+      "ciudad": "Popayán (19)",
+      "td_ame_pp": 1.12,
+      "td_p": 0.0174,
+      "inf_ame_pp": 9.38,
+      "inf_p": 0.0,
+      "ing_p50_pct": -16.65,
+      "ing_p50_p": 0.0
+    },
+    {
+      "area": "50",
+      "ciudad": "Villavicencio (50)",
+      "td_ame_pp": -1.94,
+      "td_p": 0.0,
+      "inf_ame_pp": -0.15,
+      "inf_p": 0.8378,
+      "ing_p50_pct": 2.21,
+      "ing_p50_p": 0.0527
+    },
+    {
+      "area": "20",
+      "ciudad": "Valledupar (20)",
+      "td_ame_pp": 0.43,
+      "td_p": 0.3622,
+      "inf_ame_pp": 14.1,
+      "inf_p": 0.0,
+      "ing_p50_pct": -17.09,
+      "ing_p50_p": 0.0
+    }
+  ],
+  "profiles": [
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 112,
+      "support_n_oci": 83,
+      "support_n_dsi": 29,
+      "support_neff_dsi": 25.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.17065,
+      "td_ci_low": 0.13691,
+      "td_ci_high": 0.21068,
+      "td_cve_pct": 11.01,
+      "inf_dane_prob": 0.91449,
+      "inf_dane_ci_low": 0.89516,
+      "inf_dane_ci_high": 0.93054,
+      "inf_ss_prob": 0.93214,
+      "inf_ss_ci_low": 0.91527,
+      "inf_ss_ci_high": 0.94584,
+      "ops_prob": 0.00092,
+      "ops_ci_low": 0.00029,
+      "ops_ci_high": 0.00291,
+      "ing_p25": 673712,
+      "ing_p50": 962207,
+      "ing_p75": 1277564,
+      "ing_p50_ci_low": 903583,
+      "ing_p50_ci_high": 1040118,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.19223,
+          "td_ci_low": 0.17428,
+          "td_ci_high": 0.21156,
+          "inf_dane_prob": 0.87594,
+          "ing_p50": 964888
+        },
+        "73": {
+          "td_prob": 0.25252,
+          "td_ci_low": 0.23037,
+          "td_ci_high": 0.27603,
+          "inf_dane_prob": 0.87025,
+          "ing_p50": 950376
+        },
+        "63": {
+          "td_prob": 0.20316,
+          "td_ci_low": 0.18452,
+          "td_ci_high": 0.22315,
+          "inf_dane_prob": 0.82692,
+          "ing_p50": 936002
+        },
+        "19": {
+          "td_prob": 0.21266,
+          "td_ci_low": 0.19331,
+          "td_ci_high": 0.23338,
+          "inf_dane_prob": 0.91976,
+          "ing_p50": 804186
+        },
+        "50": {
+          "td_prob": 0.15787,
+          "td_ci_low": 0.14274,
+          "td_ci_high": 0.17426,
+          "inf_dane_prob": 0.87513,
+          "ing_p50": 986166
+        },
+        "20": {
+          "td_prob": 0.2001,
+          "td_ci_low": 0.18155,
+          "td_ci_high": 0.22004,
+          "inf_dane_prob": 0.93582,
+          "ing_p50": 799976
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 24,
+      "support_n_oci": 24,
+      "support_n_dsi": 0,
+      "support_neff_dsi": 0.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08807,
+      "td_ci_low": 0.06756,
+      "td_ci_high": 0.11405,
+      "td_cve_pct": 13.37,
+      "inf_dane_prob": 0.90856,
+      "inf_dane_ci_low": 0.88689,
+      "inf_dane_ci_high": 0.92643,
+      "inf_ss_prob": 0.92958,
+      "inf_ss_ci_low": 0.91115,
+      "inf_ss_ci_high": 0.94442,
+      "ops_prob": 0.0009,
+      "ops_ci_low": 0.00028,
+      "ops_ci_high": 0.00289,
+      "ing_p25": 701765,
+      "ing_p50": 977348,
+      "ing_p75": 1296331,
+      "ing_p50_ci_low": 912948,
+      "ing_p50_ci_high": 1068276,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11542,
+          "td_ci_low": 0.10287,
+          "td_ci_high": 0.12928,
+          "inf_dane_prob": 0.86816,
+          "ing_p50": 1023535
+        },
+        "73": {
+          "td_prob": 0.15628,
+          "td_ci_low": 0.13979,
+          "td_ci_high": 0.17432,
+          "inf_dane_prob": 0.86217,
+          "ing_p50": 1008141
+        },
+        "63": {
+          "td_prob": 0.12264,
+          "td_ci_low": 0.10932,
+          "td_ci_high": 0.13733,
+          "inf_dane_prob": 0.81671,
+          "ing_p50": 992893
+        },
+        "19": {
+          "td_prob": 0.12899,
+          "td_ci_low": 0.11513,
+          "td_ci_high": 0.14423,
+          "inf_dane_prob": 0.91446,
+          "ing_p50": 853066
+        },
+        "50": {
+          "td_prob": 0.0932,
+          "td_ci_low": 0.08296,
+          "td_ci_high": 0.10456,
+          "inf_dane_prob": 0.8673,
+          "ing_p50": 1046106
+        },
+        "20": {
+          "td_prob": 0.12061,
+          "td_ci_low": 0.10745,
+          "td_ci_high": 0.13515,
+          "inf_dane_prob": 0.9315,
+          "ing_p50": 848600
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 237,
+      "support_n_oci": 175,
+      "support_n_dsi": 62,
+      "support_neff_dsi": 54.8,
+      "support_flag": "directo",
+      "td_prob": 0.19767,
+      "td_ci_low": 0.16623,
+      "td_ci_high": 0.2334,
+      "td_cve_pct": 8.66,
+      "inf_dane_prob": 0.63417,
+      "inf_dane_ci_low": 0.5901,
+      "inf_dane_ci_high": 0.67611,
+      "inf_ss_prob": 0.67082,
+      "inf_ss_ci_low": 0.62597,
+      "inf_ss_ci_high": 0.71276,
+      "ops_prob": 0.00843,
+      "ops_ci_low": 0.00506,
+      "ops_ci_high": 0.014,
+      "ing_p25": 1047998,
+      "ing_p50": 1263027,
+      "ing_p75": 1469188,
+      "ing_p50_ci_low": 1208311,
+      "ing_p50_ci_high": 1331284,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.18449,
+          "td_ci_low": 0.16898,
+          "td_ci_high": 0.20108,
+          "inf_dane_prob": 0.65728,
+          "ing_p50": 1267243
+        },
+        "73": {
+          "td_prob": 0.24309,
+          "td_ci_low": 0.2244,
+          "td_ci_high": 0.2628,
+          "inf_dane_prob": 0.64563,
+          "ing_p50": 1248185
+        },
+        "63": {
+          "td_prob": 0.19509,
+          "td_ci_low": 0.17947,
+          "td_ci_high": 0.21171,
+          "inf_dane_prob": 0.5648,
+          "ing_p50": 1229306
+        },
+        "19": {
+          "td_prob": 0.2043,
+          "td_ci_low": 0.18767,
+          "td_ci_high": 0.22201,
+          "inf_dane_prob": 0.75691,
+          "ing_p50": 1056185
+        },
+        "50": {
+          "td_prob": 0.15125,
+          "td_ci_low": 0.13841,
+          "td_ci_high": 0.16506,
+          "inf_dane_prob": 0.65561,
+          "ing_p50": 1295189
+        },
+        "20": {
+          "td_prob": 0.19212,
+          "td_ci_low": 0.17644,
+          "td_ci_high": 0.20884,
+          "inf_dane_prob": 0.79842,
+          "ing_p50": 1050656
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 57,
+      "support_n_oci": 54,
+      "support_n_dsi": 3,
+      "support_neff_dsi": 2.4,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10365,
+      "td_ci_low": 0.08324,
+      "td_ci_high": 0.12837,
+      "td_cve_pct": 11.06,
+      "inf_dane_prob": 0.61694,
+      "inf_dane_ci_low": 0.56872,
+      "inf_dane_ci_high": 0.66296,
+      "inf_ss_prob": 0.66198,
+      "inf_ss_ci_low": 0.6132,
+      "inf_ss_ci_high": 0.70755,
+      "ops_prob": 0.00826,
+      "ops_ci_low": 0.00484,
+      "ops_ci_high": 0.01404,
+      "ing_p25": 1091634,
+      "ing_p50": 1282902,
+      "ing_p75": 1490770,
+      "ing_p50_ci_low": 1211601,
+      "ing_p50_ci_high": 1361419,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11035,
+          "td_ci_low": 0.09951,
+          "td_ci_high": 0.12221,
+          "inf_dane_prob": 0.6414,
+          "ing_p50": 1344268
+        },
+        "73": {
+          "td_prob": 0.14972,
+          "td_ci_low": 0.13575,
+          "td_ci_high": 0.16486,
+          "inf_dane_prob": 0.62952,
+          "ing_p50": 1324051
+        },
+        "63": {
+          "td_prob": 0.1173,
+          "td_ci_low": 0.10605,
+          "td_ci_high": 0.12957,
+          "inf_dane_prob": 0.54759,
+          "ing_p50": 1304025
+        },
+        "19": {
+          "td_prob": 0.12341,
+          "td_ci_low": 0.11148,
+          "td_ci_high": 0.13642,
+          "inf_dane_prob": 0.74385,
+          "ing_p50": 1120381
+        },
+        "50": {
+          "td_prob": 0.08901,
+          "td_ci_low": 0.08029,
+          "td_ci_high": 0.09858,
+          "inf_dane_prob": 0.63969,
+          "ing_p50": 1373912
+        },
+        "20": {
+          "td_prob": 0.11535,
+          "td_ci_low": 0.10415,
+          "td_ci_high": 0.12757,
+          "inf_dane_prob": 0.78696,
+          "ing_p50": 1114516
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 44,
+      "support_n_oci": 36,
+      "support_n_dsi": 8,
+      "support_neff_dsi": 7.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.22335,
+      "td_ci_low": 0.1662,
+      "td_ci_high": 0.29324,
+      "td_cve_pct": 14.52,
+      "inf_dane_prob": 0.34312,
+      "inf_dane_ci_low": 0.29252,
+      "inf_dane_ci_high": 0.39757,
+      "inf_ss_prob": 0.35647,
+      "inf_ss_ci_low": 0.30281,
+      "inf_ss_ci_high": 0.414,
+      "ops_prob": 0.03393,
+      "ops_ci_low": 0.01995,
+      "ops_ci_high": 0.05716,
+      "ing_p25": 1273876,
+      "ing_p50": 1463148,
+      "ing_p75": 1809914,
+      "ing_p50_ci_low": 1408444,
+      "ing_p50_ci_high": 1569875,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.21678,
+          "td_ci_low": 0.19608,
+          "td_ci_high": 0.23902,
+          "inf_dane_prob": 0.43175,
+          "ing_p50": 1516093
+        },
+        "73": {
+          "td_prob": 0.28208,
+          "td_ci_low": 0.25849,
+          "td_ci_high": 0.30693,
+          "inf_dane_prob": 0.41921,
+          "ing_p50": 1493292
+        },
+        "63": {
+          "td_prob": 0.2287,
+          "td_ci_low": 0.20863,
+          "td_ci_high": 0.2501,
+          "inf_dane_prob": 0.33956,
+          "ing_p50": 1470706
+        },
+        "19": {
+          "td_prob": 0.23904,
+          "td_ci_low": 0.21804,
+          "td_ci_high": 0.26139,
+          "inf_dane_prob": 0.55228,
+          "ing_p50": 1263589
+        },
+        "50": {
+          "td_prob": 0.179,
+          "td_ci_low": 0.16127,
+          "td_ci_high": 0.19821,
+          "inf_dane_prob": 0.42993,
+          "ing_p50": 1549526
+        },
+        "20": {
+          "td_prob": 0.22537,
+          "td_ci_low": 0.20467,
+          "td_ci_high": 0.24751,
+          "inf_dane_prob": 0.61077,
+          "ing_p50": 1256974
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 17,
+      "support_n_oci": 17,
+      "support_n_dsi": 0,
+      "support_neff_dsi": 0.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.11893,
+      "td_ci_low": 0.08413,
+      "td_ci_high": 0.16552,
+      "td_cve_pct": 17.3,
+      "inf_dane_prob": 0.32673,
+      "inf_dane_ci_low": 0.27477,
+      "inf_dane_ci_high": 0.38333,
+      "inf_ss_prob": 0.34741,
+      "inf_ss_ci_low": 0.29159,
+      "inf_ss_ci_high": 0.40776,
+      "ops_prob": 0.03327,
+      "ops_ci_low": 0.01935,
+      "ops_ci_high": 0.05661,
+      "ing_p25": 1326918,
+      "ing_p50": 1486172,
+      "ing_p75": 1836500,
+      "ing_p50_ci_low": 1425645,
+      "ing_p50_ci_high": 1595390,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.13176,
+          "td_ci_low": 0.11738,
+          "td_ci_high": 0.14761,
+          "inf_dane_prob": 0.41473,
+          "ing_p50": 1608243
+        },
+        "73": {
+          "td_prob": 0.17724,
+          "td_ci_low": 0.15958,
+          "td_ci_high": 0.19641,
+          "inf_dane_prob": 0.40233,
+          "ing_p50": 1584056
+        },
+        "63": {
+          "td_prob": 0.13984,
+          "td_ci_low": 0.12547,
+          "td_ci_high": 0.15557,
+          "inf_dane_prob": 0.3241,
+          "ing_p50": 1560098
+        },
+        "19": {
+          "td_prob": 0.14693,
+          "td_ci_low": 0.13187,
+          "td_ci_high": 0.16338,
+          "inf_dane_prob": 0.53498,
+          "ing_p50": 1340392
+        },
+        "50": {
+          "td_prob": 0.10678,
+          "td_ci_low": 0.09491,
+          "td_ci_high": 0.11993,
+          "inf_dane_prob": 0.41293,
+          "ing_p50": 1643709
+        },
+        "20": {
+          "td_prob": 0.13757,
+          "td_ci_low": 0.12292,
+          "td_ci_high": 0.15367,
+          "inf_dane_prob": 0.59407,
+          "ing_p50": 1333374
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 67,
+      "support_n_oci": 61,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 5.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.20656,
+      "td_ci_low": 0.17093,
+      "td_ci_high": 0.24741,
+      "td_cve_pct": 9.44,
+      "inf_dane_prob": 0.25511,
+      "inf_dane_ci_low": 0.2173,
+      "inf_dane_ci_high": 0.297,
+      "inf_ss_prob": 0.20485,
+      "inf_ss_ci_low": 0.17029,
+      "inf_ss_ci_high": 0.24435,
+      "ops_prob": 0.10786,
+      "ops_ci_low": 0.07226,
+      "ops_ci_high": 0.158,
+      "ing_p25": 1654693,
+      "ing_p50": 2358756,
+      "ing_p75": 3646674,
+      "ing_p50_ci_low": 2236686,
+      "ing_p50_ci_high": 2506688,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.18097,
+          "td_ci_low": 0.16418,
+          "td_ci_high": 0.19907,
+          "inf_dane_prob": 0.29547,
+          "ing_p50": 2479803
+        },
+        "73": {
+          "td_prob": 0.23877,
+          "td_ci_low": 0.2186,
+          "td_ci_high": 0.26018,
+          "inf_dane_prob": 0.2849,
+          "ing_p50": 2442509
+        },
+        "63": {
+          "td_prob": 0.19141,
+          "td_ci_low": 0.17452,
+          "td_ci_high": 0.20951,
+          "inf_dane_prob": 0.22106,
+          "ing_p50": 2405566
+        },
+        "19": {
+          "td_prob": 0.2005,
+          "td_ci_low": 0.18287,
+          "td_ci_high": 0.21937,
+          "inf_dane_prob": 0.40507,
+          "ing_p50": 2066794
+        },
+        "50": {
+          "td_prob": 0.14825,
+          "td_ci_low": 0.1341,
+          "td_ci_high": 0.16361,
+          "inf_dane_prob": 0.29393,
+          "ing_p50": 2534488
+        },
+        "20": {
+          "td_prob": 0.18849,
+          "td_ci_low": 0.17096,
+          "td_ci_high": 0.20736,
+          "inf_dane_prob": 0.46413,
+          "ing_p50": 2055974
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 24,
+      "support_n_oci": 22,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 2.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10889,
+      "td_ci_low": 0.08624,
+      "td_ci_high": 0.13659,
+      "td_cve_pct": 11.74,
+      "inf_dane_prob": 0.24138,
+      "inf_dane_ci_low": 0.20287,
+      "inf_dane_ci_high": 0.28458,
+      "inf_ss_prob": 0.19845,
+      "inf_ss_ci_low": 0.16263,
+      "inf_ss_ci_high": 0.23989,
+      "ops_prob": 0.1059,
+      "ops_ci_low": 0.06967,
+      "ops_ci_high": 0.15777,
+      "ing_p25": 1723592,
+      "ing_p50": 2395873,
+      "ing_p75": 3700242,
+      "ing_p50_ci_low": 2253412,
+      "ing_p50_ci_high": 2587046,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.10806,
+          "td_ci_low": 0.09653,
+          "td_ci_high": 0.12078,
+          "inf_dane_prob": 0.28116,
+          "ing_p50": 2630528
+        },
+        "73": {
+          "td_prob": 0.14674,
+          "td_ci_low": 0.13196,
+          "td_ci_high": 0.16287,
+          "inf_dane_prob": 0.27091,
+          "ing_p50": 2590967
+        },
+        "63": {
+          "td_prob": 0.11488,
+          "td_ci_low": 0.10296,
+          "td_ci_high": 0.12798,
+          "inf_dane_prob": 0.20928,
+          "ing_p50": 2551779
+        },
+        "19": {
+          "td_prob": 0.12088,
+          "td_ci_low": 0.10844,
+          "td_ci_high": 0.13453,
+          "inf_dane_prob": 0.38838,
+          "ing_p50": 2192416
+        },
+        "50": {
+          "td_prob": 0.08712,
+          "td_ci_low": 0.0777,
+          "td_ci_high": 0.09756,
+          "inf_dane_prob": 0.27966,
+          "ing_p50": 2688538
+        },
+        "20": {
+          "td_prob": 0.11296,
+          "td_ci_low": 0.10076,
+          "td_ci_high": 0.12643,
+          "inf_dane_prob": 0.44684,
+          "ing_p50": 2180938
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 135,
+      "support_n_oci": 129,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 4.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10785,
+      "td_ci_low": 0.0872,
+      "td_ci_high": 0.13269,
+      "td_cve_pct": 10.72,
+      "inf_dane_prob": 0.8823,
+      "inf_dane_ci_low": 0.86194,
+      "inf_dane_ci_high": 0.9,
+      "inf_ss_prob": 0.88551,
+      "inf_ss_ci_low": 0.86486,
+      "inf_ss_ci_high": 0.90335,
+      "ops_prob": 0.00151,
+      "ops_ci_low": 0.00054,
+      "ops_ci_high": 0.00423,
+      "ing_p25": 776451,
+      "ing_p50": 1092411,
+      "ing_p75": 1398976,
+      "ing_p50_ci_low": 1051109,
+      "ing_p50_ci_high": 1153172,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11835,
+          "td_ci_low": 0.10683,
+          "td_ci_high": 0.13094,
+          "inf_dane_prob": 0.80786,
+          "ing_p50": 1094105
+        },
+        "73": {
+          "td_prob": 0.16006,
+          "td_ci_low": 0.14515,
+          "td_ci_high": 0.1762,
+          "inf_dane_prob": 0.79977,
+          "ing_p50": 1077651
+        },
+        "63": {
+          "td_prob": 0.12573,
+          "td_ci_low": 0.11361,
+          "td_ci_high": 0.13895,
+          "inf_dane_prob": 0.73993,
+          "ing_p50": 1061351
+        },
+        "19": {
+          "td_prob": 0.13221,
+          "td_ci_low": 0.1196,
+          "td_ci_high": 0.14594,
+          "inf_dane_prob": 0.87222,
+          "ing_p50": 911883
+        },
+        "50": {
+          "td_prob": 0.09563,
+          "td_ci_low": 0.08607,
+          "td_ci_high": 0.10614,
+          "inf_dane_prob": 0.8067,
+          "ing_p50": 1118233
+        },
+        "20": {
+          "td_prob": 0.12366,
+          "td_ci_low": 0.11175,
+          "td_ci_high": 0.13665,
+          "inf_dane_prob": 0.89673,
+          "ing_p50": 907109
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 66,
+      "support_n_oci": 64,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 1.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.0537,
+      "td_ci_low": 0.04199,
+      "td_ci_high": 0.06843,
+      "td_cve_pct": 12.47,
+      "inf_dane_prob": 0.87444,
+      "inf_dane_ci_low": 0.85293,
+      "inf_dane_ci_high": 0.89319,
+      "inf_ss_prob": 0.88141,
+      "inf_ss_ci_low": 0.85992,
+      "inf_ss_ci_high": 0.89999,
+      "ops_prob": 0.00148,
+      "ops_ci_low": 0.00053,
+      "ops_ci_high": 0.00417,
+      "ing_p25": 808781,
+      "ing_p50": 1109601,
+      "ing_p75": 1419526,
+      "ing_p50_ci_low": 1065499,
+      "ing_p50_ci_high": 1181680,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06856,
+          "td_ci_low": 0.06137,
+          "td_ci_high": 0.07652,
+          "inf_dane_prob": 0.7968,
+          "ing_p50": 1160606
+        },
+        "73": {
+          "td_prob": 0.0946,
+          "td_ci_low": 0.08487,
+          "td_ci_high": 0.10532,
+          "inf_dane_prob": 0.78837,
+          "ing_p50": 1143152
+        },
+        "63": {
+          "td_prob": 0.07309,
+          "td_ci_low": 0.06537,
+          "td_ci_high": 0.08164,
+          "inf_dane_prob": 0.72629,
+          "ing_p50": 1125862
+        },
+        "19": {
+          "td_prob": 0.0771,
+          "td_ci_low": 0.06909,
+          "td_ci_high": 0.08595,
+          "inf_dane_prob": 0.86425,
+          "ing_p50": 967308
+        },
+        "50": {
+          "td_prob": 0.0548,
+          "td_ci_low": 0.04897,
+          "td_ci_high": 0.06129,
+          "inf_dane_prob": 0.7956,
+          "ing_p50": 1186200
+        },
+        "20": {
+          "td_prob": 0.07181,
+          "td_ci_low": 0.06427,
+          "td_ci_high": 0.08017,
+          "inf_dane_prob": 0.89009,
+          "ing_p50": 962244
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 320,
+      "support_n_oci": 282,
+      "support_n_dsi": 38,
+      "support_neff_dsi": 33.4,
+      "support_flag": "directo",
+      "td_prob": 0.12645,
+      "td_ci_low": 0.10718,
+      "td_ci_high": 0.14861,
+      "td_cve_pct": 8.34,
+      "inf_dane_prob": 0.54854,
+      "inf_dane_ci_low": 0.51436,
+      "inf_dane_ci_high": 0.58226,
+      "inf_ss_prob": 0.53434,
+      "inf_ss_ci_low": 0.49923,
+      "inf_ss_ci_high": 0.5691,
+      "ops_prob": 0.01387,
+      "ops_ci_low": 0.0094,
+      "ops_ci_high": 0.02042,
+      "ing_p25": 1207814,
+      "ing_p50": 1433938,
+      "ing_p75": 1608811,
+      "ing_p50_ci_low": 1411560,
+      "ing_p50_ci_high": 1463367,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11317,
+          "td_ci_low": 0.10316,
+          "td_ci_high": 0.12403,
+          "inf_dane_prob": 0.53317,
+          "ing_p50": 1436952
+        },
+        "73": {
+          "td_prob": 0.15338,
+          "td_ci_low": 0.14079,
+          "td_ci_high": 0.16687,
+          "inf_dane_prob": 0.52038,
+          "ing_p50": 1415342
+        },
+        "63": {
+          "td_prob": 0.12028,
+          "td_ci_low": 0.11005,
+          "td_ci_high": 0.1313,
+          "inf_dane_prob": 0.43594,
+          "ing_p50": 1393935
+        },
+        "19": {
+          "td_prob": 0.12651,
+          "td_ci_low": 0.11562,
+          "td_ci_high": 0.13827,
+          "inf_dane_prob": 0.64964,
+          "ing_p50": 1197629
+        },
+        "50": {
+          "td_prob": 0.09134,
+          "td_ci_low": 0.08313,
+          "td_ci_high": 0.10028,
+          "inf_dane_prob": 0.53132,
+          "ing_p50": 1468640
+        },
+        "20": {
+          "td_prob": 0.11828,
+          "td_ci_low": 0.10819,
+          "td_ci_high": 0.12918,
+          "inf_dane_prob": 0.70227,
+          "ing_p50": 1191359
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 227,
+      "support_n_oci": 216,
+      "support_n_dsi": 11,
+      "support_neff_dsi": 9.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.06362,
+      "td_ci_low": 0.05209,
+      "td_ci_high": 0.0775,
+      "td_cve_pct": 10.14,
+      "inf_dane_prob": 0.53026,
+      "inf_dane_ci_low": 0.49587,
+      "inf_dane_ci_high": 0.56435,
+      "inf_ss_prob": 0.52443,
+      "inf_ss_ci_low": 0.4888,
+      "inf_ss_ci_high": 0.55981,
+      "ops_prob": 0.01359,
+      "ops_ci_low": 0.00914,
+      "ops_ci_high": 0.02016,
+      "ing_p25": 1258105,
+      "ing_p50": 1456502,
+      "ing_p75": 1632444,
+      "ing_p50_ci_low": 1427540,
+      "ing_p50_ci_high": 1508466,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.0654,
+          "td_ci_low": 0.05922,
+          "td_ci_high": 0.07217,
+          "inf_dane_prob": 0.51578,
+          "ing_p50": 1524292
+        },
+        "73": {
+          "td_prob": 0.09035,
+          "td_ci_low": 0.08222,
+          "td_ci_high": 0.09921,
+          "inf_dane_prob": 0.50295,
+          "ing_p50": 1501368
+        },
+        "63": {
+          "td_prob": 0.06973,
+          "td_ci_low": 0.06327,
+          "td_ci_high": 0.0768,
+          "inf_dane_prob": 0.41887,
+          "ing_p50": 1478660
+        },
+        "19": {
+          "td_prob": 0.07357,
+          "td_ci_low": 0.06673,
+          "td_ci_high": 0.08106,
+          "inf_dane_prob": 0.63361,
+          "ing_p50": 1270423
+        },
+        "50": {
+          "td_prob": 0.05224,
+          "td_ci_low": 0.04728,
+          "td_ci_high": 0.05768,
+          "inf_dane_prob": 0.51392,
+          "ing_p50": 1557906
+        },
+        "20": {
+          "td_prob": 0.06851,
+          "td_ci_low": 0.06217,
+          "td_ci_high": 0.07545,
+          "inf_dane_prob": 0.68748,
+          "ing_p50": 1263772
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 61,
+      "support_n_oci": 51,
+      "support_n_dsi": 10,
+      "support_neff_dsi": 9.3,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.14454,
+      "td_ci_low": 0.10552,
+      "td_ci_high": 0.19485,
+      "td_cve_pct": 15.68,
+      "inf_dane_prob": 0.268,
+      "inf_dane_ci_low": 0.23089,
+      "inf_dane_ci_high": 0.30868,
+      "inf_ss_prob": 0.23775,
+      "inf_ss_ci_low": 0.20228,
+      "inf_ss_ci_high": 0.27728,
+      "ops_prob": 0.05493,
+      "ops_ci_low": 0.03783,
+      "ops_ci_high": 0.07911,
+      "ing_p25": 1468138,
+      "ing_p50": 1661138,
+      "ing_p75": 1981917,
+      "ing_p50_ci_low": 1610635,
+      "ing_p50_ci_high": 1719898,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.13505,
+          "td_ci_low": 0.12142,
+          "td_ci_high": 0.14994,
+          "inf_dane_prob": 0.31151,
+          "ing_p50": 1719128
+        },
+        "73": {
+          "td_prob": 0.18143,
+          "td_ci_low": 0.16513,
+          "td_ci_high": 0.19896,
+          "inf_dane_prob": 0.30062,
+          "ing_p50": 1693274
+        },
+        "63": {
+          "td_prob": 0.1433,
+          "td_ci_low": 0.12995,
+          "td_ci_high": 0.15777,
+          "inf_dane_prob": 0.23441,
+          "ing_p50": 1667663
+        },
+        "19": {
+          "td_prob": 0.15053,
+          "td_ci_low": 0.13651,
+          "td_ci_high": 0.1657,
+          "inf_dane_prob": 0.42349,
+          "ing_p50": 1432809
+        },
+        "50": {
+          "td_prob": 0.10952,
+          "td_ci_low": 0.09808,
+          "td_ci_high": 0.12211,
+          "inf_dane_prob": 0.30993,
+          "ing_p50": 1757039
+        },
+        "20": {
+          "td_prob": 0.14098,
+          "td_ci_low": 0.12737,
+          "td_ci_high": 0.15579,
+          "inf_dane_prob": 0.48306,
+          "ing_p50": 1425308
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 67,
+      "support_n_oci": 63,
+      "support_n_dsi": 4,
+      "support_neff_dsi": 3.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07348,
+      "td_ci_low": 0.05178,
+      "td_ci_high": 0.10328,
+      "td_cve_pct": 17.64,
+      "inf_dane_prob": 0.25381,
+      "inf_dane_ci_low": 0.21753,
+      "inf_dane_ci_high": 0.29387,
+      "inf_ss_prob": 0.23062,
+      "inf_ss_ci_low": 0.19532,
+      "inf_ss_ci_high": 0.27016,
+      "ops_prob": 0.05387,
+      "ops_ci_low": 0.03741,
+      "ops_ci_high": 0.077,
+      "ing_p25": 1529268,
+      "ing_p50": 1687278,
+      "ing_p75": 2011031,
+      "ing_p50_ci_low": 1632222,
+      "ing_p50_ci_high": 1754497,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.07885,
+          "td_ci_low": 0.07047,
+          "td_ci_high": 0.08814,
+          "inf_dane_prob": 0.29676,
+          "ing_p50": 1823619
+        },
+        "73": {
+          "td_prob": 0.10835,
+          "td_ci_low": 0.09781,
+          "td_ci_high": 0.11988,
+          "inf_dane_prob": 0.28616,
+          "ing_p50": 1796193
+        },
+        "63": {
+          "td_prob": 0.08401,
+          "td_ci_low": 0.07562,
+          "td_ci_high": 0.09323,
+          "inf_dane_prob": 0.22212,
+          "ing_p50": 1769026
+        },
+        "19": {
+          "td_prob": 0.08855,
+          "td_ci_low": 0.07977,
+          "td_ci_high": 0.0982,
+          "inf_dane_prob": 0.40656,
+          "ing_p50": 1519897
+        },
+        "50": {
+          "td_prob": 0.06317,
+          "td_ci_low": 0.05631,
+          "td_ci_high": 0.07081,
+          "inf_dane_prob": 0.29521,
+          "ing_p50": 1863834
+        },
+        "20": {
+          "td_prob": 0.08256,
+          "td_ci_low": 0.07405,
+          "td_ci_high": 0.09194,
+          "inf_dane_prob": 0.46567,
+          "ing_p50": 1511940
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 182,
+      "support_n_oci": 148,
+      "support_n_dsi": 34,
+      "support_neff_dsi": 28.6,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.13266,
+      "td_ci_low": 0.11015,
+      "td_ci_high": 0.15896,
+      "td_cve_pct": 9.36,
+      "inf_dane_prob": 0.19357,
+      "inf_dane_ci_low": 0.16921,
+      "inf_dane_ci_high": 0.22051,
+      "inf_ss_prob": 0.12668,
+      "inf_ss_ci_low": 0.10834,
+      "inf_ss_ci_high": 0.14762,
+      "ops_prob": 0.1667,
+      "ops_ci_low": 0.1342,
+      "ops_ci_high": 0.2052,
+      "ing_p25": 1907028,
+      "ing_p50": 2677939,
+      "ing_p75": 3993232,
+      "ing_p50_ci_low": 2580130,
+      "ing_p50_ci_high": 2776518,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11083,
+          "td_ci_low": 0.10016,
+          "td_ci_high": 0.12248,
+          "inf_dane_prob": 0.19984,
+          "ing_p50": 2811898
+        },
+        "73": {
+          "td_prob": 0.15034,
+          "td_ci_low": 0.13699,
+          "td_ci_high": 0.16474,
+          "inf_dane_prob": 0.19176,
+          "ing_p50": 2769609
+        },
+        "63": {
+          "td_prob": 0.1178,
+          "td_ci_low": 0.10696,
+          "td_ci_high": 0.12959,
+          "inf_dane_prob": 0.14457,
+          "ing_p50": 2727719
+        },
+        "19": {
+          "td_prob": 0.12393,
+          "td_ci_low": 0.1126,
+          "td_ci_high": 0.13623,
+          "inf_dane_prob": 0.28849,
+          "ing_p50": 2343579
+        },
+        "50": {
+          "td_prob": 0.0894,
+          "td_ci_low": 0.08053,
+          "td_ci_high": 0.09915,
+          "inf_dane_prob": 0.19865,
+          "ing_p50": 2873907
+        },
+        "20": {
+          "td_prob": 0.11584,
+          "td_ci_low": 0.1047,
+          "td_ci_high": 0.12799,
+          "inf_dane_prob": 0.34028,
+          "ing_p50": 2331310
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 180,
+      "support_n_oci": 169,
+      "support_n_dsi": 11,
+      "support_neff_dsi": 9.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.06698,
+      "td_ci_low": 0.05391,
+      "td_ci_high": 0.08295,
+      "td_cve_pct": 11.0,
+      "inf_dane_prob": 0.18234,
+      "inf_dane_ci_low": 0.15894,
+      "inf_dane_ci_high": 0.20834,
+      "inf_ss_prob": 0.12235,
+      "inf_ss_ci_low": 0.10405,
+      "inf_ss_ci_high": 0.14335,
+      "ops_prob": 0.16386,
+      "ops_ci_low": 0.1321,
+      "ops_ci_high": 0.20148,
+      "ing_p25": 1986433,
+      "ing_p50": 2720079,
+      "ing_p75": 4051891,
+      "ing_p50_ci_low": 2624407,
+      "ing_p50_ci_high": 2843603,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06397,
+          "td_ci_low": 0.05743,
+          "td_ci_high": 0.07119,
+          "inf_dane_prob": 0.18892,
+          "ing_p50": 2982809
+        },
+        "73": {
+          "td_prob": 0.08843,
+          "td_ci_low": 0.07987,
+          "td_ci_high": 0.09781,
+          "inf_dane_prob": 0.18118,
+          "ing_p50": 2937950
+        },
+        "63": {
+          "td_prob": 0.06822,
+          "td_ci_low": 0.06142,
+          "td_ci_high": 0.07571,
+          "inf_dane_prob": 0.13616,
+          "ing_p50": 2893514
+        },
+        "19": {
+          "td_prob": 0.07198,
+          "td_ci_low": 0.0649,
+          "td_ci_high": 0.07976,
+          "inf_dane_prob": 0.27439,
+          "ing_p50": 2486025
+        },
+        "50": {
+          "td_prob": 0.05108,
+          "td_ci_low": 0.04576,
+          "td_ci_high": 0.05699,
+          "inf_dane_prob": 0.18779,
+          "ing_p50": 3048587
+        },
+        "20": {
+          "td_prob": 0.06702,
+          "td_ci_low": 0.0601,
+          "td_ci_high": 0.07468,
+          "inf_dane_prob": 0.3248,
+          "ing_p50": 2473010
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 269,
+      "support_n_oci": 248,
+      "support_n_dsi": 21,
+      "support_neff_dsi": 17.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07574,
+      "td_ci_low": 0.06121,
+      "td_ci_high": 0.09337,
+      "td_cve_pct": 10.78,
+      "inf_dane_prob": 0.8715,
+      "inf_dane_ci_low": 0.85149,
+      "inf_dane_ci_high": 0.88917,
+      "inf_ss_prob": 0.87165,
+      "inf_ss_ci_low": 0.85069,
+      "inf_ss_ci_high": 0.89005,
+      "ops_prob": 0.00121,
+      "ops_ci_low": 0.00044,
+      "ops_ci_high": 0.00333,
+      "ing_p25": 851700,
+      "ing_p50": 1191303,
+      "ing_p75": 1573849,
+      "ing_p50_ci_low": 1146053,
+      "ing_p50_ci_high": 1247722,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08653,
+          "td_ci_low": 0.0782,
+          "td_ci_high": 0.09567,
+          "inf_dane_prob": 0.78478,
+          "ing_p50": 1186705
+        },
+        "73": {
+          "td_prob": 0.11854,
+          "td_ci_low": 0.10749,
+          "td_ci_high": 0.13055,
+          "inf_dane_prob": 0.77599,
+          "ing_p50": 1168858
+        },
+        "63": {
+          "td_prob": 0.09214,
+          "td_ci_low": 0.08331,
+          "td_ci_high": 0.1018,
+          "inf_dane_prob": 0.71161,
+          "ing_p50": 1151179
+        },
+        "19": {
+          "td_prob": 0.09708,
+          "td_ci_low": 0.08795,
+          "td_ci_high": 0.10704,
+          "inf_dane_prob": 0.85549,
+          "ing_p50": 989060
+        },
+        "50": {
+          "td_prob": 0.06944,
+          "td_ci_low": 0.06242,
+          "td_ci_high": 0.07718,
+          "inf_dane_prob": 0.78353,
+          "ing_p50": 1212875
+        },
+        "20": {
+          "td_prob": 0.09056,
+          "td_ci_low": 0.08193,
+          "td_ci_high": 0.10001,
+          "inf_dane_prob": 0.88278,
+          "ing_p50": 983882
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 324,
+      "support_n_oci": 316,
+      "support_n_dsi": 8,
+      "support_neff_dsi": 7.6,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.03704,
+      "td_ci_low": 0.02935,
+      "td_ci_high": 0.04664,
+      "td_cve_pct": 11.82,
+      "inf_dane_prob": 0.86303,
+      "inf_dane_ci_low": 0.84342,
+      "inf_dane_ci_high": 0.88054,
+      "inf_ss_prob": 0.86714,
+      "inf_ss_ci_low": 0.84702,
+      "inf_ss_ci_high": 0.88496,
+      "ops_prob": 0.00118,
+      "ops_ci_low": 0.00043,
+      "ops_ci_high": 0.00325,
+      "ing_p25": 887163,
+      "ing_p50": 1210050,
+      "ing_p75": 1596968,
+      "ing_p50_ci_low": 1174802,
+      "ing_p50_ci_high": 1272042,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04938,
+          "td_ci_low": 0.04444,
+          "td_ci_high": 0.05483,
+          "inf_dane_prob": 0.77277,
+          "ing_p50": 1258834
+        },
+        "73": {
+          "td_prob": 0.06867,
+          "td_ci_low": 0.06188,
+          "td_ci_high": 0.07614,
+          "inf_dane_prob": 0.76363,
+          "ing_p50": 1239902
+        },
+        "63": {
+          "td_prob": 0.05271,
+          "td_ci_low": 0.04738,
+          "td_ci_high": 0.05861,
+          "inf_dane_prob": 0.69709,
+          "ing_p50": 1221149
+        },
+        "19": {
+          "td_prob": 0.05567,
+          "td_ci_low": 0.05018,
+          "td_ci_high": 0.06172,
+          "inf_dane_prob": 0.84666,
+          "ing_p50": 1049177
+        },
+        "50": {
+          "td_prob": 0.03931,
+          "td_ci_low": 0.03522,
+          "td_ci_high": 0.04385,
+          "inf_dane_prob": 0.77146,
+          "ing_p50": 1286595
+        },
+        "20": {
+          "td_prob": 0.05177,
+          "td_ci_low": 0.04658,
+          "td_ci_high": 0.05751,
+          "inf_dane_prob": 0.87537,
+          "ing_p50": 1043684
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 365,
+      "support_n_oci": 332,
+      "support_n_dsi": 33,
+      "support_neff_dsi": 28.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08935,
+      "td_ci_low": 0.07492,
+      "td_ci_high": 0.10624,
+      "td_cve_pct": 8.91,
+      "inf_dane_prob": 0.52366,
+      "inf_dane_ci_low": 0.49224,
+      "inf_dane_ci_high": 0.55489,
+      "inf_ss_prob": 0.50188,
+      "inf_ss_ci_low": 0.46966,
+      "inf_ss_ci_high": 0.53409,
+      "ops_prob": 0.01108,
+      "ops_ci_low": 0.00756,
+      "ops_ci_high": 0.01621,
+      "ing_p25": 1324867,
+      "ing_p50": 1563748,
+      "ing_p75": 1809914,
+      "ing_p50_ci_low": 1533801,
+      "ing_p50_ci_high": 1604215,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08262,
+          "td_ci_low": 0.07502,
+          "td_ci_high": 0.09091,
+          "inf_dane_prob": 0.49762,
+          "ing_p50": 1558569
+        },
+        "73": {
+          "td_prob": 0.11335,
+          "td_ci_low": 0.10358,
+          "td_ci_high": 0.12392,
+          "inf_dane_prob": 0.48479,
+          "ing_p50": 1535129
+        },
+        "63": {
+          "td_prob": 0.08799,
+          "td_ci_low": 0.08018,
+          "td_ci_high": 0.09648,
+          "inf_dane_prob": 0.40129,
+          "ing_p50": 1511911
+        },
+        "19": {
+          "td_prob": 0.09273,
+          "td_ci_low": 0.08447,
+          "td_ci_high": 0.10171,
+          "inf_dane_prob": 0.61658,
+          "ing_p50": 1298991
+        },
+        "50": {
+          "td_prob": 0.06624,
+          "td_ci_low": 0.05989,
+          "td_ci_high": 0.07321,
+          "inf_dane_prob": 0.49576,
+          "ing_p50": 1592939
+        },
+        "20": {
+          "td_prob": 0.08648,
+          "td_ci_low": 0.0788,
+          "td_ci_high": 0.09483,
+          "inf_dane_prob": 0.67166,
+          "ing_p50": 1292190
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 543,
+      "support_n_oci": 524,
+      "support_n_dsi": 19,
+      "support_neff_dsi": 16.2,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.04402,
+      "td_ci_low": 0.03623,
+      "td_ci_high": 0.0534,
+      "td_cve_pct": 9.9,
+      "inf_dane_prob": 0.50528,
+      "inf_dane_ci_low": 0.47764,
+      "inf_dane_ci_high": 0.53288,
+      "inf_ss_prob": 0.49194,
+      "inf_ss_ci_low": 0.46384,
+      "inf_ss_ci_high": 0.5201,
+      "ops_prob": 0.01086,
+      "ops_ci_low": 0.00752,
+      "ops_ci_high": 0.01564,
+      "ing_p25": 1380032,
+      "ing_p50": 1588355,
+      "ing_p75": 1836501,
+      "ing_p50_ci_low": 1559479,
+      "ing_p50_ci_high": 1625677,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04705,
+          "td_ci_low": 0.04263,
+          "td_ci_high": 0.05191,
+          "inf_dane_prob": 0.48019,
+          "ing_p50": 1653301
+        },
+        "73": {
+          "td_prob": 0.0655,
+          "td_ci_low": 0.0596,
+          "td_ci_high": 0.07194,
+          "inf_dane_prob": 0.4674,
+          "ing_p50": 1628436
+        },
+        "63": {
+          "td_prob": 0.05024,
+          "td_ci_low": 0.04559,
+          "td_ci_high": 0.05534,
+          "inf_dane_prob": 0.38466,
+          "ing_p50": 1603806
+        },
+        "19": {
+          "td_prob": 0.05307,
+          "td_ci_low": 0.04818,
+          "td_ci_high": 0.05842,
+          "inf_dane_prob": 0.59996,
+          "ing_p50": 1377945
+        },
+        "50": {
+          "td_prob": 0.03744,
+          "td_ci_low": 0.0338,
+          "td_ci_high": 0.04145,
+          "inf_dane_prob": 0.47834,
+          "ing_p50": 1689760
+        },
+        "20": {
+          "td_prob": 0.04934,
+          "td_ci_low": 0.0448,
+          "td_ci_high": 0.05432,
+          "inf_dane_prob": 0.6561,
+          "ing_p50": 1370731
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 70,
+      "support_n_oci": 65,
+      "support_n_dsi": 5,
+      "support_neff_dsi": 4.4,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10276,
+      "td_ci_low": 0.07391,
+      "td_ci_high": 0.14115,
+      "td_cve_pct": 16.53,
+      "inf_dane_prob": 0.24883,
+      "inf_dane_ci_low": 0.21391,
+      "inf_dane_ci_high": 0.28737,
+      "inf_ss_prob": 0.21499,
+      "inf_ss_ci_low": 0.18238,
+      "inf_ss_ci_high": 0.25165,
+      "ops_prob": 0.04426,
+      "ops_ci_low": 0.03012,
+      "ops_ci_high": 0.06459,
+      "ing_p25": 1610420,
+      "ing_p50": 1811516,
+      "ing_p75": 2229658,
+      "ing_p50_ci_low": 1745823,
+      "ing_p50_ci_high": 1903341,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.09924,
+          "td_ci_low": 0.08857,
+          "td_ci_high": 0.11105,
+          "inf_dane_prob": 0.28182,
+          "ing_p50": 1864627
+        },
+        "73": {
+          "td_prob": 0.13525,
+          "td_ci_low": 0.12208,
+          "td_ci_high": 0.14961,
+          "inf_dane_prob": 0.27155,
+          "ing_p50": 1836584
+        },
+        "63": {
+          "td_prob": 0.10557,
+          "td_ci_low": 0.09499,
+          "td_ci_high": 0.11718,
+          "inf_dane_prob": 0.20982,
+          "ing_p50": 1808806
+        },
+        "19": {
+          "td_prob": 0.11115,
+          "td_ci_low": 0.10009,
+          "td_ci_high": 0.12326,
+          "inf_dane_prob": 0.38916,
+          "ing_p50": 1554075
+        },
+        "50": {
+          "td_prob": 0.07986,
+          "td_ci_low": 0.07085,
+          "td_ci_high": 0.0899,
+          "inf_dane_prob": 0.28032,
+          "ing_p50": 1905746
+        },
+        "20": {
+          "td_prob": 0.10379,
+          "td_ci_low": 0.09307,
+          "td_ci_high": 0.1156,
+          "inf_dane_prob": 0.44764,
+          "ing_p50": 1545939
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 123,
+      "support_n_oci": 114,
+      "support_n_dsi": 9,
+      "support_neff_dsi": 8.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.05101,
+      "td_ci_low": 0.03589,
+      "td_ci_high": 0.07203,
+      "td_cve_pct": 17.79,
+      "inf_dane_prob": 0.23533,
+      "inf_dane_ci_low": 0.2028,
+      "inf_dane_ci_high": 0.27131,
+      "inf_ss_prob": 0.20836,
+      "inf_ss_ci_low": 0.17756,
+      "inf_ss_ci_high": 0.24293,
+      "ops_prob": 0.04339,
+      "ops_ci_low": 0.03044,
+      "ops_ci_high": 0.06151,
+      "ing_p25": 1677475,
+      "ing_p50": 1840022,
+      "ing_p75": 2262411,
+      "ing_p50_ci_low": 1788028,
+      "ing_p50_ci_high": 1916559,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.05697,
+          "td_ci_low": 0.05074,
+          "td_ci_high": 0.06391,
+          "inf_dane_prob": 0.26792,
+          "ing_p50": 1977961
+        },
+        "73": {
+          "td_prob": 0.07898,
+          "td_ci_low": 0.07101,
+          "td_ci_high": 0.08776,
+          "inf_dane_prob": 0.25798,
+          "ing_p50": 1948214
+        },
+        "63": {
+          "td_prob": 0.06078,
+          "td_ci_low": 0.05451,
+          "td_ci_high": 0.06772,
+          "inf_dane_prob": 0.19849,
+          "ing_p50": 1918748
+        },
+        "19": {
+          "td_prob": 0.06416,
+          "td_ci_low": 0.05763,
+          "td_ci_high": 0.07137,
+          "inf_dane_prob": 0.37271,
+          "ing_p50": 1648534
+        },
+        "50": {
+          "td_prob": 0.04542,
+          "td_ci_low": 0.04026,
+          "td_ci_high": 0.05122,
+          "inf_dane_prob": 0.26647,
+          "ing_p50": 2021580
+        },
+        "20": {
+          "td_prob": 0.05971,
+          "td_ci_low": 0.05338,
+          "td_ci_high": 0.06674,
+          "inf_dane_prob": 0.43047,
+          "ing_p50": 1639903
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 169,
+      "support_n_oci": 144,
+      "support_n_dsi": 25,
+      "support_neff_dsi": 22.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.09394,
+      "td_ci_low": 0.07672,
+      "td_ci_high": 0.11453,
+      "td_cve_pct": 10.23,
+      "inf_dane_prob": 0.17843,
+      "inf_dane_ci_low": 0.15623,
+      "inf_dane_ci_high": 0.20303,
+      "inf_ss_prob": 0.11298,
+      "inf_ss_ci_low": 0.097,
+      "inf_ss_ci_high": 0.13122,
+      "ops_prob": 0.13747,
+      "ops_ci_low": 0.10943,
+      "ops_ci_high": 0.1713,
+      "ing_p25": 2091845,
+      "ing_p50": 2920363,
+      "ing_p75": 4492390,
+      "ing_p50_ci_low": 2808530,
+      "ing_p50_ci_high": 3023314,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08085,
+          "td_ci_low": 0.07271,
+          "td_ci_high": 0.0898,
+          "inf_dane_prob": 0.17804,
+          "ing_p50": 3049883
+        },
+        "73": {
+          "td_prob": 0.111,
+          "td_ci_low": 0.10057,
+          "td_ci_high": 0.12237,
+          "inf_dane_prob": 0.17065,
+          "ing_p50": 3004016
+        },
+        "63": {
+          "td_prob": 0.08612,
+          "td_ci_low": 0.07778,
+          "td_ci_high": 0.09525,
+          "inf_dane_prob": 0.12783,
+          "ing_p50": 2958580
+        },
+        "19": {
+          "td_prob": 0.09077,
+          "td_ci_low": 0.08211,
+          "td_ci_high": 0.10024,
+          "inf_dane_prob": 0.26017,
+          "ing_p50": 2541928
+        },
+        "50": {
+          "td_prob": 0.0648,
+          "td_ci_low": 0.05794,
+          "td_ci_high": 0.0724,
+          "inf_dane_prob": 0.17695,
+          "ing_p50": 3117140
+        },
+        "20": {
+          "td_prob": 0.08463,
+          "td_ci_low": 0.07612,
+          "td_ci_high": 0.094,
+          "inf_dane_prob": 0.30907,
+          "ing_p50": 2528620
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 359,
+      "support_n_oci": 339,
+      "support_n_dsi": 20,
+      "support_neff_dsi": 16.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.0464,
+      "td_ci_low": 0.0373,
+      "td_ci_high": 0.05759,
+      "td_cve_pct": 11.08,
+      "inf_dane_prob": 0.1679,
+      "inf_dane_ci_low": 0.14809,
+      "inf_dane_ci_high": 0.18976,
+      "inf_ss_prob": 0.10906,
+      "inf_ss_ci_low": 0.09423,
+      "inf_ss_ci_high": 0.1259,
+      "ops_prob": 0.13505,
+      "ops_ci_low": 0.11124,
+      "ops_ci_high": 0.16301,
+      "ing_p25": 2178946,
+      "ing_p50": 2966319,
+      "ing_p75": 4558381,
+      "ing_p50_ci_low": 2873453,
+      "ing_p50_ci_high": 3099083,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04601,
+          "td_ci_low": 0.04127,
+          "td_ci_high": 0.05126,
+          "inf_dane_prob": 0.16806,
+          "ing_p50": 3235259
+        },
+        "73": {
+          "td_prob": 0.06407,
+          "td_ci_low": 0.05779,
+          "td_ci_high": 0.07099,
+          "inf_dane_prob": 0.16101,
+          "ing_p50": 3186603
+        },
+        "63": {
+          "td_prob": 0.04913,
+          "td_ci_low": 0.04418,
+          "td_ci_high": 0.05459,
+          "inf_dane_prob": 0.12026,
+          "ing_p50": 3138406
+        },
+        "19": {
+          "td_prob": 0.05189,
+          "td_ci_low": 0.04678,
+          "td_ci_high": 0.05753,
+          "inf_dane_prob": 0.24697,
+          "ing_p50": 2696430
+        },
+        "50": {
+          "td_prob": 0.0366,
+          "td_ci_low": 0.03267,
+          "td_ci_high": 0.04098,
+          "inf_dane_prob": 0.16702,
+          "ing_p50": 3306604
+        },
+        "20": {
+          "td_prob": 0.04825,
+          "td_ci_low": 0.04322,
+          "td_ci_high": 0.05382,
+          "inf_dane_prob": 0.29438,
+          "ing_p50": 2682313
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 195,
+      "support_n_oci": 185,
+      "support_n_dsi": 10,
+      "support_neff_dsi": 7.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.06418,
+      "td_ci_low": 0.04951,
+      "td_ci_high": 0.08283,
+      "td_cve_pct": 13.14,
+      "inf_dane_prob": 0.86843,
+      "inf_dane_ci_low": 0.84647,
+      "inf_dane_ci_high": 0.88766,
+      "inf_ss_prob": 0.87985,
+      "inf_ss_ci_low": 0.85836,
+      "inf_ss_ci_high": 0.89847,
+      "ops_prob": 0.0017,
+      "ops_ci_low": 0.00061,
+      "ops_ci_high": 0.00475,
+      "ing_p25": 757069,
+      "ing_p50": 1190073,
+      "ing_p75": 1585519,
+      "ing_p50_ci_low": 1137254,
+      "ing_p50_ci_high": 1245583,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.07215,
+          "td_ci_low": 0.06418,
+          "td_ci_high": 0.08103,
+          "inf_dane_prob": 0.83364,
+          "ing_p50": 1070403
+        },
+        "73": {
+          "td_prob": 0.09942,
+          "td_ci_low": 0.08899,
+          "td_ci_high": 0.11092,
+          "inf_dane_prob": 0.8264,
+          "ing_p50": 1054305
+        },
+        "63": {
+          "td_prob": 0.0769,
+          "td_ci_low": 0.06862,
+          "td_ci_high": 0.08609,
+          "inf_dane_prob": 0.77226,
+          "ing_p50": 1038359
+        },
+        "19": {
+          "td_prob": 0.0811,
+          "td_ci_low": 0.07245,
+          "td_ci_high": 0.09068,
+          "inf_dane_prob": 0.89054,
+          "ing_p50": 892129
+        },
+        "50": {
+          "td_prob": 0.05772,
+          "td_ci_low": 0.05108,
+          "td_ci_high": 0.06517,
+          "inf_dane_prob": 0.83261,
+          "ing_p50": 1094008
+        },
+        "20": {
+          "td_prob": 0.07557,
+          "td_ci_low": 0.06737,
+          "td_ci_high": 0.08467,
+          "inf_dane_prob": 0.91189,
+          "ing_p50": 887458
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 402,
+      "support_n_oci": 386,
+      "support_n_dsi": 16,
+      "support_neff_dsi": 14.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.03119,
+      "td_ci_low": 0.02374,
+      "td_ci_high": 0.04087,
+      "td_cve_pct": 13.87,
+      "inf_dane_prob": 0.85979,
+      "inf_dane_ci_low": 0.83881,
+      "inf_dane_ci_high": 0.87843,
+      "inf_ss_prob": 0.87559,
+      "inf_ss_ci_low": 0.85552,
+      "inf_ss_ci_high": 0.89322,
+      "ops_prob": 0.00167,
+      "ops_ci_low": 0.0006,
+      "ops_ci_high": 0.00461,
+      "ing_p25": 788592,
+      "ing_p50": 1208800,
+      "ing_p75": 1608810,
+      "ing_p50_ci_low": 1165673,
+      "ing_p50_ci_high": 1265850,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04089,
+          "td_ci_low": 0.03636,
+          "td_ci_high": 0.04596,
+          "inf_dane_prob": 0.82374,
+          "ing_p50": 1135464
+        },
+        "73": {
+          "td_prob": 0.05707,
+          "td_ci_low": 0.05097,
+          "td_ci_high": 0.06386,
+          "inf_dane_prob": 0.81617,
+          "ing_p50": 1118387
+        },
+        "63": {
+          "td_prob": 0.04368,
+          "td_ci_low": 0.0389,
+          "td_ci_high": 0.04902,
+          "inf_dane_prob": 0.75976,
+          "ing_p50": 1101472
+        },
+        "19": {
+          "td_prob": 0.04616,
+          "td_ci_low": 0.04119,
+          "td_ci_high": 0.0517,
+          "inf_dane_prob": 0.88355,
+          "ing_p50": 946353
+        },
+        "50": {
+          "td_prob": 0.0325,
+          "td_ci_low": 0.02877,
+          "td_ci_high": 0.03669,
+          "inf_dane_prob": 0.82266,
+          "ing_p50": 1160503
+        },
+        "20": {
+          "td_prob": 0.0429,
+          "td_ci_low": 0.03819,
+          "td_ci_high": 0.04816,
+          "inf_dane_prob": 0.90612,
+          "ing_p50": 941399
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 111,
+      "support_n_oci": 104,
+      "support_n_dsi": 7,
+      "support_neff_dsi": 6.5,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07589,
+      "td_ci_low": 0.05773,
+      "td_ci_high": 0.09916,
+      "td_cve_pct": 13.81,
+      "inf_dane_prob": 0.51687,
+      "inf_dane_ci_low": 0.47526,
+      "inf_dane_ci_high": 0.55826,
+      "inf_ss_prob": 0.52073,
+      "inf_ss_ci_low": 0.47742,
+      "inf_ss_ci_high": 0.56372,
+      "ops_prob": 0.01559,
+      "ops_ci_low": 0.00997,
+      "ops_ci_high": 0.0243,
+      "ing_p25": 1177664,
+      "ing_p50": 1562132,
+      "ing_p75": 1823335,
+      "ing_p50_ci_low": 1491212,
+      "ing_p50_ci_high": 1599337,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06884,
+          "td_ci_low": 0.06064,
+          "td_ci_high": 0.07805,
+          "inf_dane_prob": 0.57648,
+          "ing_p50": 1405823
+        },
+        "73": {
+          "td_prob": 0.09498,
+          "td_ci_low": 0.08439,
+          "td_ci_high": 0.10674,
+          "inf_dane_prob": 0.56391,
+          "ing_p50": 1384681
+        },
+        "63": {
+          "td_prob": 0.07339,
+          "td_ci_low": 0.065,
+          "td_ci_high": 0.08277,
+          "inf_dane_prob": 0.47946,
+          "ing_p50": 1363738
+        },
+        "19": {
+          "td_prob": 0.07741,
+          "td_ci_low": 0.0685,
+          "td_ci_high": 0.08737,
+          "inf_dane_prob": 0.68846,
+          "ing_p50": 1171685
+        },
+        "50": {
+          "td_prob": 0.05503,
+          "td_ci_low": 0.04827,
+          "td_ci_high": 0.06267,
+          "inf_dane_prob": 0.57467,
+          "ing_p50": 1436825
+        },
+        "20": {
+          "td_prob": 0.07211,
+          "td_ci_low": 0.06378,
+          "td_ci_high": 0.08143,
+          "inf_dane_prob": 0.73761,
+          "ing_p50": 1165551
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 226,
+      "support_n_oci": 214,
+      "support_n_dsi": 12,
+      "support_neff_dsi": 11.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.03711,
+      "td_ci_low": 0.02787,
+      "td_ci_high": 0.04927,
+      "td_cve_pct": 14.54,
+      "inf_dane_prob": 0.49848,
+      "inf_dane_ci_low": 0.46118,
+      "inf_dane_ci_high": 0.53581,
+      "inf_ss_prob": 0.5108,
+      "inf_ss_ci_low": 0.4722,
+      "inf_ss_ci_high": 0.54926,
+      "ops_prob": 0.01527,
+      "ops_ci_low": 0.01004,
+      "ops_ci_high": 0.02318,
+      "ing_p25": 1226700,
+      "ing_p50": 1586714,
+      "ing_p75": 1850119,
+      "ing_p50_ci_low": 1525657,
+      "ing_p50_ci_high": 1620576,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.03895,
+          "td_ci_low": 0.03433,
+          "td_ci_high": 0.04417,
+          "inf_dane_prob": 0.55937,
+          "ing_p50": 1491271
+        },
+        "73": {
+          "td_prob": 0.05441,
+          "td_ci_low": 0.04828,
+          "td_ci_high": 0.06126,
+          "inf_dane_prob": 0.54669,
+          "ing_p50": 1468843
+        },
+        "63": {
+          "td_prob": 0.04162,
+          "td_ci_low": 0.03682,
+          "td_ci_high": 0.047,
+          "inf_dane_prob": 0.46209,
+          "ing_p50": 1446627
+        },
+        "19": {
+          "td_prob": 0.04398,
+          "td_ci_low": 0.03891,
+          "td_ci_high": 0.04968,
+          "inf_dane_prob": 0.67331,
+          "ing_p50": 1242901
+        },
+        "50": {
+          "td_prob": 0.03094,
+          "td_ci_low": 0.02718,
+          "td_ci_high": 0.03521,
+          "inf_dane_prob": 0.55754,
+          "ing_p50": 1524157
+        },
+        "20": {
+          "td_prob": 0.04087,
+          "td_ci_low": 0.03612,
+          "td_ci_high": 0.0462,
+          "inf_dane_prob": 0.72389,
+          "ing_p50": 1236394
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 9,
+      "support_n_oci": 9,
+      "support_n_dsi": 0,
+      "support_neff_dsi": 0.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08747,
+      "td_ci_low": 0.0587,
+      "td_ci_high": 0.12841,
+      "td_cve_pct": 20.01,
+      "inf_dane_prob": 0.24379,
+      "inf_dane_ci_low": 0.20361,
+      "inf_dane_ci_high": 0.28901,
+      "inf_ss_prob": 0.228,
+      "inf_ss_ci_low": 0.18814,
+      "inf_ss_ci_high": 0.27345,
+      "ops_prob": 0.06143,
+      "ops_ci_low": 0.03933,
+      "ops_ci_high": 0.09473,
+      "ing_p25": 1431490,
+      "ing_p50": 1809645,
+      "ing_p75": 2246191,
+      "ing_p50_ci_low": 1728871,
+      "ing_p50_ci_high": 1902247,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08294,
+          "td_ci_low": 0.07202,
+          "td_ci_high": 0.09535,
+          "inf_dane_prob": 0.35033,
+          "ing_p50": 1681886
+        },
+        "73": {
+          "td_prob": 0.11378,
+          "td_ci_low": 0.10006,
+          "td_ci_high": 0.12912,
+          "inf_dane_prob": 0.33875,
+          "ing_p50": 1656592
+        },
+        "63": {
+          "td_prob": 0.08834,
+          "td_ci_low": 0.0774,
+          "td_ci_high": 0.10064,
+          "inf_dane_prob": 0.26735,
+          "ing_p50": 1631536
+        },
+        "19": {
+          "td_prob": 0.09309,
+          "td_ci_low": 0.08159,
+          "td_ci_high": 0.10603,
+          "inf_dane_prob": 0.46681,
+          "ing_p50": 1401770
+        },
+        "50": {
+          "td_prob": 0.06651,
+          "td_ci_low": 0.05742,
+          "td_ci_high": 0.07691,
+          "inf_dane_prob": 0.34865,
+          "ing_p50": 1718976
+        },
+        "20": {
+          "td_prob": 0.08682,
+          "td_ci_low": 0.07577,
+          "td_ci_high": 0.09931,
+          "inf_dane_prob": 0.52689,
+          "ing_p50": 1394431
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 35,
+      "support_n_oci": 30,
+      "support_n_dsi": 5,
+      "support_neff_dsi": 4.6,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.04305,
+      "td_ci_low": 0.02838,
+      "td_ci_high": 0.06481,
+      "td_cve_pct": 21.1,
+      "inf_dane_prob": 0.23048,
+      "inf_dane_ci_low": 0.19338,
+      "inf_dane_ci_high": 0.27229,
+      "inf_ss_prob": 0.22108,
+      "inf_ss_ci_low": 0.18375,
+      "inf_ss_ci_high": 0.26354,
+      "ops_prob": 0.06025,
+      "ops_ci_low": 0.04011,
+      "ops_ci_high": 0.08957,
+      "ing_p25": 1491094,
+      "ing_p50": 1838121,
+      "ing_p75": 2279187,
+      "ing_p50_ci_low": 1766976,
+      "ing_p50_ci_high": 1914549,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04725,
+          "td_ci_low": 0.04104,
+          "td_ci_high": 0.05434,
+          "inf_dane_prob": 0.33463,
+          "ing_p50": 1784113
+        },
+        "73": {
+          "td_prob": 0.06577,
+          "td_ci_low": 0.05775,
+          "td_ci_high": 0.0748,
+          "inf_dane_prob": 0.3233,
+          "ing_p50": 1757282
+        },
+        "63": {
+          "td_prob": 0.05045,
+          "td_ci_low": 0.04418,
+          "td_ci_high": 0.05755,
+          "inf_dane_prob": 0.25391,
+          "ing_p50": 1730703
+        },
+        "19": {
+          "td_prob": 0.05328,
+          "td_ci_low": 0.0467,
+          "td_ci_high": 0.06074,
+          "inf_dane_prob": 0.44949,
+          "ing_p50": 1486971
+        },
+        "50": {
+          "td_prob": 0.03759,
+          "td_ci_low": 0.0325,
+          "td_ci_high": 0.04345,
+          "inf_dane_prob": 0.33298,
+          "ing_p50": 1823457
+        },
+        "20": {
+          "td_prob": 0.04954,
+          "td_ci_low": 0.04322,
+          "td_ci_high": 0.05674,
+          "inf_dane_prob": 0.50948,
+          "ing_p50": 1479186
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 39,
+      "support_n_oci": 37,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 2.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07984,
+      "td_ci_low": 0.06022,
+      "td_ci_high": 0.10514,
+      "td_cve_pct": 14.23,
+      "inf_dane_prob": 0.17448,
+      "inf_dane_ci_low": 0.14841,
+      "inf_dane_ci_high": 0.20403,
+      "inf_ss_prob": 0.12076,
+      "inf_ss_ci_low": 0.10034,
+      "inf_ss_ci_high": 0.14468,
+      "ops_prob": 0.18385,
+      "ops_ci_low": 0.13624,
+      "ops_ci_high": 0.24342,
+      "ing_p25": 1859425,
+      "ing_p50": 2917347,
+      "ing_p75": 4525701,
+      "ing_p50_ci_low": 2759918,
+      "ing_p50_ci_high": 3029965,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06734,
+          "td_ci_low": 0.05892,
+          "td_ci_high": 0.07686,
+          "inf_dane_prob": 0.22938,
+          "ing_p50": 2750983
+        },
+        "73": {
+          "td_prob": 0.09297,
+          "td_ci_low": 0.08212,
+          "td_ci_high": 0.10509,
+          "inf_dane_prob": 0.22043,
+          "ing_p50": 2709610
+        },
+        "63": {
+          "td_prob": 0.0718,
+          "td_ci_low": 0.0632,
+          "td_ci_high": 0.08147,
+          "inf_dane_prob": 0.16765,
+          "ing_p50": 2668628
+        },
+        "19": {
+          "td_prob": 0.07574,
+          "td_ci_low": 0.06672,
+          "td_ci_high": 0.08587,
+          "inf_dane_prob": 0.3258,
+          "ing_p50": 2292810
+        },
+        "50": {
+          "td_prob": 0.05382,
+          "td_ci_low": 0.04683,
+          "td_ci_high": 0.06177,
+          "inf_dane_prob": 0.22807,
+          "ing_p50": 2811649
+        },
+        "20": {
+          "td_prob": 0.07054,
+          "td_ci_low": 0.0618,
+          "td_ci_high": 0.08042,
+          "inf_dane_prob": 0.3807,
+          "ing_p50": 2280806
+        }
+      }
+    },
+    {
+      "sexo": "Hombre",
+      "grupo_edad": "55+",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 127,
+      "support_n_oci": 123,
+      "support_n_dsi": 4,
+      "support_neff_dsi": 3.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.03913,
+      "td_ci_low": 0.02918,
+      "td_ci_high": 0.0523,
+      "td_cve_pct": 14.89,
+      "inf_dane_prob": 0.16413,
+      "inf_dane_ci_low": 0.14099,
+      "inf_dane_ci_high": 0.19024,
+      "inf_ss_prob": 0.11661,
+      "inf_ss_ci_low": 0.09785,
+      "inf_ss_ci_high": 0.13841,
+      "ops_prob": 0.18079,
+      "ops_ci_low": 0.13939,
+      "ops_ci_high": 0.23119,
+      "ing_p25": 1936847,
+      "ing_p50": 2963254,
+      "ing_p75": 4592182,
+      "ing_p50_ci_low": 2812273,
+      "ing_p50_ci_high": 3076273,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.03808,
+          "td_ci_low": 0.03333,
+          "td_ci_high": 0.04348,
+          "inf_dane_prob": 0.21728,
+          "ing_p50": 2918191
+        },
+        "73": {
+          "td_prob": 0.05321,
+          "td_ci_low": 0.04693,
+          "td_ci_high": 0.06028,
+          "inf_dane_prob": 0.20868,
+          "ing_p50": 2874304
+        },
+        "63": {
+          "td_prob": 0.04069,
+          "td_ci_low": 0.03577,
+          "td_ci_high": 0.04624,
+          "inf_dane_prob": 0.15814,
+          "ing_p50": 2830831
+        },
+        "19": {
+          "td_prob": 0.043,
+          "td_ci_low": 0.03786,
+          "td_ci_high": 0.0488,
+          "inf_dane_prob": 0.31067,
+          "ing_p50": 2432169
+        },
+        "50": {
+          "td_prob": 0.03024,
+          "td_ci_low": 0.02634,
+          "td_ci_high": 0.03469,
+          "inf_dane_prob": 0.21602,
+          "ing_p50": 2982544
+        },
+        "20": {
+          "td_prob": 0.03995,
+          "td_ci_low": 0.03497,
+          "td_ci_high": 0.04561,
+          "inf_dane_prob": 0.3644,
+          "ing_p50": 2419436
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 33,
+      "support_n_oci": 24,
+      "support_n_dsi": 9,
+      "support_neff_dsi": 8.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.19232,
+      "td_ci_low": 0.15167,
+      "td_ci_high": 0.24077,
+      "td_cve_pct": 11.81,
+      "inf_dane_prob": 0.9214,
+      "inf_dane_ci_low": 0.90326,
+      "inf_dane_ci_high": 0.93638,
+      "inf_ss_prob": 0.95015,
+      "inf_ss_ci_low": 0.93719,
+      "inf_ss_ci_high": 0.96054,
+      "ops_prob": 0.00101,
+      "ops_ci_low": 0.00032,
+      "ops_ci_high": 0.00323,
+      "ing_p25": 486686,
+      "ing_p50": 829744,
+      "ing_p75": 1127244,
+      "ing_p50_ci_low": 776167,
+      "ing_p50_ci_high": 897441,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.23735,
+          "td_ci_low": 0.2154,
+          "td_ci_high": 0.26079,
+          "inf_dane_prob": 0.89757,
+          "ing_p50": 788931
+        },
+        "73": {
+          "td_prob": 0.30642,
+          "td_ci_low": 0.28049,
+          "td_ci_high": 0.33364,
+          "inf_dane_prob": 0.89275,
+          "ing_p50": 777066
+        },
+        "63": {
+          "td_prob": 0.25005,
+          "td_ci_low": 0.22745,
+          "td_ci_high": 0.27409,
+          "inf_dane_prob": 0.85569,
+          "ing_p50": 765313
+        },
+        "19": {
+          "td_prob": 0.26102,
+          "td_ci_low": 0.2376,
+          "td_ci_high": 0.28589,
+          "inf_dane_prob": 0.93432,
+          "ing_p50": 657535
+        },
+        "50": {
+          "td_prob": 0.19689,
+          "td_ci_low": 0.17824,
+          "td_ci_high": 0.21697,
+          "inf_dane_prob": 0.89688,
+          "ing_p50": 806329
+        },
+        "20": {
+          "td_prob": 0.2465,
+          "td_ci_low": 0.22359,
+          "td_ci_high": 0.27094,
+          "inf_dane_prob": 0.94763,
+          "ing_p50": 654093
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 14,
+      "support_n_oci": 11,
+      "support_n_dsi": 3,
+      "support_neff_dsi": 2.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10053,
+      "td_ci_low": 0.07538,
+      "td_ci_high": 0.13286,
+      "td_cve_pct": 14.48,
+      "inf_dane_prob": 0.9159,
+      "inf_dane_ci_low": 0.89538,
+      "inf_dane_ci_high": 0.9327,
+      "inf_ss_prob": 0.94823,
+      "inf_ss_ci_low": 0.93401,
+      "inf_ss_ci_high": 0.95952,
+      "ops_prob": 0.00099,
+      "ops_ci_low": 0.0003,
+      "ops_ci_high": 0.00322,
+      "ing_p25": 506950,
+      "ing_p50": 842801,
+      "ing_p75": 1143803,
+      "ing_p50_ci_low": 780738,
+      "ing_p50_ci_high": 919142,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.14576,
+          "td_ci_low": 0.12935,
+          "td_ci_high": 0.16387,
+          "inf_dane_prob": 0.89097,
+          "ing_p50": 836883
+        },
+        "73": {
+          "td_prob": 0.195,
+          "td_ci_low": 0.1741,
+          "td_ci_high": 0.21774,
+          "inf_dane_prob": 0.88589,
+          "ing_p50": 824297
+        },
+        "63": {
+          "td_prob": 0.15455,
+          "td_ci_low": 0.13725,
+          "td_ci_high": 0.1736,
+          "inf_dane_prob": 0.84686,
+          "ing_p50": 811830
+        },
+        "19": {
+          "td_prob": 0.16224,
+          "td_ci_low": 0.14424,
+          "td_ci_high": 0.18201,
+          "inf_dane_prob": 0.92991,
+          "ing_p50": 697501
+        },
+        "50": {
+          "td_prob": 0.11849,
+          "td_ci_low": 0.10503,
+          "td_ci_high": 0.13341,
+          "inf_dane_prob": 0.89025,
+          "ing_p50": 855338
+        },
+        "20": {
+          "td_prob": 0.15209,
+          "td_ci_low": 0.13474,
+          "td_ci_high": 0.17123,
+          "inf_dane_prob": 0.94406,
+          "ing_p50": 693849
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 186,
+      "support_n_oci": 137,
+      "support_n_dsi": 49,
+      "support_neff_dsi": 40.9,
+      "support_flag": "directo",
+      "td_prob": 0.22185,
+      "td_ci_low": 0.18668,
+      "td_ci_high": 0.26153,
+      "td_cve_pct": 8.61,
+      "inf_dane_prob": 0.65519,
+      "inf_dane_ci_low": 0.61229,
+      "inf_dane_ci_high": 0.6957,
+      "inf_ss_prob": 0.73875,
+      "inf_ss_ci_low": 0.69884,
+      "inf_ss_ci_high": 0.77507,
+      "ops_prob": 0.0093,
+      "ops_ci_low": 0.0056,
+      "ops_ci_high": 0.01541,
+      "ing_p25": 757067,
+      "ing_p50": 1089152,
+      "ing_p75": 1296322,
+      "ing_p50_ci_low": 1017890,
+      "ing_p50_ci_high": 1151377,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.22831,
+          "td_ci_low": 0.20981,
+          "td_ci_high": 0.24793,
+          "inf_dane_prob": 0.70416,
+          "ing_p50": 1036149
+        },
+        "73": {
+          "td_prob": 0.29577,
+          "td_ci_low": 0.27448,
+          "td_ci_high": 0.31799,
+          "inf_dane_prob": 0.69336,
+          "ing_p50": 1020566
+        },
+        "63": {
+          "td_prob": 0.24067,
+          "td_ci_low": 0.22221,
+          "td_ci_high": 0.26016,
+          "inf_dane_prob": 0.61696,
+          "ing_p50": 1005130
+        },
+        "19": {
+          "td_prob": 0.25138,
+          "td_ci_low": 0.23171,
+          "td_ci_high": 0.27212,
+          "inf_dane_prob": 0.79442,
+          "ing_p50": 863579
+        },
+        "50": {
+          "td_prob": 0.189,
+          "td_ci_low": 0.17364,
+          "td_ci_high": 0.2054,
+          "inf_dane_prob": 0.70261,
+          "ing_p50": 1058999
+        },
+        "20": {
+          "td_prob": 0.23722,
+          "td_ci_low": 0.21821,
+          "td_ci_high": 0.25734,
+          "inf_dane_prob": 0.83096,
+          "ing_p50": 859058
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 53,
+      "support_n_oci": 47,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 5.2,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.11803,
+      "td_ci_low": 0.09425,
+      "td_ci_high": 0.14682,
+      "td_cve_pct": 11.32,
+      "inf_dane_prob": 0.63838,
+      "inf_dane_ci_low": 0.5907,
+      "inf_dane_ci_high": 0.68347,
+      "inf_ss_prob": 0.731,
+      "inf_ss_ci_low": 0.68707,
+      "inf_ss_ci_high": 0.77082,
+      "ops_prob": 0.00911,
+      "ops_ci_low": 0.00527,
+      "ops_ci_high": 0.01571,
+      "ing_p25": 788590,
+      "ing_p50": 1106291,
+      "ing_p75": 1315364,
+      "ing_p50_ci_low": 1024011,
+      "ing_p50_ci_high": 1184174,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.13957,
+          "td_ci_low": 0.12557,
+          "td_ci_high": 0.15486,
+          "inf_dane_prob": 0.68943,
+          "ing_p50": 1099128
+        },
+        "73": {
+          "td_prob": 0.18717,
+          "td_ci_low": 0.16969,
+          "td_ci_high": 0.20602,
+          "inf_dane_prob": 0.67833,
+          "ing_p50": 1082598
+        },
+        "63": {
+          "td_prob": 0.14805,
+          "td_ci_low": 0.13359,
+          "td_ci_high": 0.16379,
+          "inf_dane_prob": 0.60035,
+          "ing_p50": 1066223
+        },
+        "19": {
+          "td_prob": 0.15548,
+          "td_ci_low": 0.14016,
+          "td_ci_high": 0.17214,
+          "inf_dane_prob": 0.7828,
+          "ing_p50": 916069
+        },
+        "50": {
+          "td_prob": 0.1133,
+          "td_ci_low": 0.10201,
+          "td_ci_high": 0.12566,
+          "inf_dane_prob": 0.68784,
+          "ing_p50": 1123366
+        },
+        "20": {
+          "td_prob": 0.14568,
+          "td_ci_low": 0.13103,
+          "td_ci_high": 0.16166,
+          "inf_dane_prob": 0.82093,
+          "ing_p50": 911273
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 61,
+      "support_n_oci": 46,
+      "support_n_dsi": 15,
+      "support_neff_dsi": 13.8,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.36997,
+      "td_ci_low": 0.30688,
+      "td_ci_high": 0.43783,
+      "td_cve_pct": 9.08,
+      "inf_dane_prob": 0.36409,
+      "inf_dane_ci_low": 0.31361,
+      "inf_dane_ci_high": 0.41775,
+      "inf_ss_prob": 0.43459,
+      "inf_ss_ci_low": 0.37827,
+      "inf_ss_ci_high": 0.49265,
+      "ops_prob": 0.03736,
+      "ops_ci_low": 0.02203,
+      "ops_ci_high": 0.06269,
+      "ing_p25": 920240,
+      "ing_p50": 1261723,
+      "ing_p75": 1596957,
+      "ing_p50_ci_low": 1203255,
+      "ing_p50_ci_high": 1327319,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.26576,
+          "td_ci_low": 0.24243,
+          "td_ci_high": 0.29048,
+          "inf_dane_prob": 0.48532,
+          "ing_p50": 1239619
+        },
+        "73": {
+          "td_prob": 0.33942,
+          "td_ci_low": 0.31417,
+          "td_ci_high": 0.36562,
+          "inf_dane_prob": 0.47252,
+          "ing_p50": 1220976
+        },
+        "63": {
+          "td_prob": 0.27942,
+          "td_ci_low": 0.25712,
+          "td_ci_high": 0.30287,
+          "inf_dane_prob": 0.38953,
+          "ing_p50": 1202509
+        },
+        "19": {
+          "td_prob": 0.29119,
+          "td_ci_low": 0.26786,
+          "td_ci_high": 0.31566,
+          "inf_dane_prob": 0.60489,
+          "ing_p50": 1033162
+        },
+        "50": {
+          "td_prob": 0.22187,
+          "td_ci_low": 0.20171,
+          "td_ci_high": 0.24341,
+          "inf_dane_prob": 0.48347,
+          "ing_p50": 1266955
+        },
+        "20": {
+          "td_prob": 0.27562,
+          "td_ci_low": 0.25207,
+          "td_ci_high": 0.30048,
+          "inf_dane_prob": 0.66072,
+          "ing_p50": 1027753
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 17,
+      "support_n_oci": 14,
+      "support_n_dsi": 3,
+      "support_neff_dsi": 3.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.21607,
+      "td_ci_low": 0.16857,
+      "td_ci_high": 0.27256,
+      "td_cve_pct": 12.28,
+      "inf_dane_prob": 0.34723,
+      "inf_dane_ci_low": 0.29463,
+      "inf_dane_ci_high": 0.40384,
+      "inf_ss_prob": 0.42485,
+      "inf_ss_ci_low": 0.36537,
+      "inf_ss_ci_high": 0.48659,
+      "ops_prob": 0.03663,
+      "ops_ci_low": 0.02102,
+      "ops_ci_high": 0.06307,
+      "ing_p25": 958557,
+      "ing_p50": 1281578,
+      "ing_p75": 1620415,
+      "ing_p50_ci_low": 1211991,
+      "ing_p50_ci_high": 1366994,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.1656,
+          "td_ci_low": 0.14798,
+          "td_ci_high": 0.18485,
+          "inf_dane_prob": 0.46793,
+          "ing_p50": 1314964
+        },
+        "73": {
+          "td_prob": 0.2198,
+          "td_ci_low": 0.19889,
+          "td_ci_high": 0.24225,
+          "inf_dane_prob": 0.45517,
+          "ing_p50": 1295188
+        },
+        "63": {
+          "td_prob": 0.17533,
+          "td_ci_low": 0.15784,
+          "td_ci_high": 0.19432,
+          "inf_dane_prob": 0.37308,
+          "ing_p50": 1275599
+        },
+        "19": {
+          "td_prob": 0.18383,
+          "td_ci_low": 0.16552,
+          "td_ci_high": 0.20368,
+          "inf_dane_prob": 0.5881,
+          "ing_p50": 1095958
+        },
+        "50": {
+          "td_prob": 0.1352,
+          "td_ci_low": 0.1206,
+          "td_ci_high": 0.15125,
+          "inf_dane_prob": 0.46608,
+          "ing_p50": 1343962
+        },
+        "20": {
+          "td_prob": 0.17261,
+          "td_ci_low": 0.15447,
+          "td_ci_high": 0.19238,
+          "inf_dane_prob": 0.64492,
+          "ing_p50": 1090221
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 94,
+      "support_n_oci": 83,
+      "support_n_dsi": 11,
+      "support_neff_dsi": 8.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.23152,
+      "td_ci_low": 0.19438,
+      "td_ci_high": 0.27334,
+      "td_cve_pct": 8.7,
+      "inf_dane_prob": 0.27293,
+      "inf_dane_ci_low": 0.2347,
+      "inf_dane_ci_high": 0.31482,
+      "inf_ss_prob": 0.26333,
+      "inf_ss_ci_low": 0.22335,
+      "inf_ss_ci_high": 0.30764,
+      "ops_prob": 0.11784,
+      "ops_ci_low": 0.07992,
+      "ops_ci_high": 0.17044,
+      "ing_p25": 1195340,
+      "ing_p50": 2034037,
+      "ing_p75": 3217602,
+      "ing_p50_ci_low": 1900721,
+      "ing_p50_ci_high": 2182089,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.22418,
+          "td_ci_low": 0.20523,
+          "td_ci_high": 0.24434,
+          "inf_dane_prob": 0.34232,
+          "ing_p50": 2027587
+        },
+        "73": {
+          "td_prob": 0.29088,
+          "td_ci_low": 0.26919,
+          "td_ci_high": 0.31357,
+          "inf_dane_prob": 0.33086,
+          "ing_p50": 1997094
+        },
+        "63": {
+          "td_prob": 0.23639,
+          "td_ci_low": 0.21759,
+          "td_ci_high": 0.25628,
+          "inf_dane_prob": 0.26047,
+          "ing_p50": 1966888
+        },
+        "19": {
+          "td_prob": 0.24696,
+          "td_ci_low": 0.22732,
+          "td_ci_high": 0.26771,
+          "inf_dane_prob": 0.458,
+          "ing_p50": 1689894
+        },
+        "50": {
+          "td_prob": 0.18542,
+          "td_ci_low": 0.16939,
+          "td_ci_high": 0.20258,
+          "inf_dane_prob": 0.34065,
+          "ing_p50": 2072300
+        },
+        "20": {
+          "td_prob": 0.23298,
+          "td_ci_low": 0.21292,
+          "td_ci_high": 0.25432,
+          "inf_dane_prob": 0.51806,
+          "ing_p50": 1681047
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "15-24",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 33,
+      "support_n_oci": 33,
+      "support_n_dsi": 0,
+      "support_neff_dsi": 0.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.12388,
+      "td_ci_low": 0.09891,
+      "td_ci_high": 0.15408,
+      "td_cve_pct": 11.32,
+      "inf_dane_prob": 0.25857,
+      "inf_dane_ci_low": 0.219,
+      "inf_dane_ci_high": 0.30252,
+      "inf_ss_prob": 0.2557,
+      "inf_ss_ci_low": 0.21363,
+      "inf_ss_ci_high": 0.30285,
+      "ops_prob": 0.11572,
+      "ops_ci_low": 0.07561,
+      "ops_ci_high": 0.17314,
+      "ing_p25": 1245112,
+      "ing_p50": 2066045,
+      "ing_p75": 3264867,
+      "ing_p50_ci_low": 1913806,
+      "ing_p50_ci_high": 2222439,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.13676,
+          "td_ci_low": 0.1226,
+          "td_ci_high": 0.15228,
+          "inf_dane_prob": 0.32679,
+          "ing_p50": 2150826
+        },
+        "73": {
+          "td_prob": 0.18361,
+          "td_ci_low": 0.16602,
+          "td_ci_high": 0.20261,
+          "inf_dane_prob": 0.31561,
+          "ing_p50": 2118479
+        },
+        "63": {
+          "td_prob": 0.1451,
+          "td_ci_low": 0.13056,
+          "td_ci_high": 0.16096,
+          "inf_dane_prob": 0.24726,
+          "ing_p50": 2086438
+        },
+        "19": {
+          "td_prob": 0.15241,
+          "td_ci_low": 0.13722,
+          "td_ci_high": 0.16895,
+          "inf_dane_prob": 0.44075,
+          "ing_p50": 1792608
+        },
+        "50": {
+          "td_prob": 0.11095,
+          "td_ci_low": 0.09938,
+          "td_ci_high": 0.12369,
+          "inf_dane_prob": 0.32516,
+          "ing_p50": 2198257
+        },
+        "20": {
+          "td_prob": 0.14276,
+          "td_ci_low": 0.12761,
+          "td_ci_high": 0.15939,
+          "inf_dane_prob": 0.50063,
+          "ing_p50": 1783223
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 44,
+      "support_n_oci": 37,
+      "support_n_dsi": 7,
+      "support_neff_dsi": 5.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.12273,
+      "td_ci_low": 0.09687,
+      "td_ci_high": 0.15432,
+      "td_cve_pct": 11.89,
+      "inf_dane_prob": 0.8915,
+      "inf_dane_ci_low": 0.87172,
+      "inf_dane_ci_high": 0.90854,
+      "inf_ss_prob": 0.91476,
+      "inf_ss_ci_low": 0.89795,
+      "inf_ss_ci_high": 0.92902,
+      "ops_prob": 0.00167,
+      "ops_ci_low": 0.0006,
+      "ops_ci_high": 0.00468,
+      "ing_p25": 560904,
+      "ing_p50": 942024,
+      "ing_p75": 1234371,
+      "ing_p50_ci_low": 901099,
+      "ing_p50_ci_high": 1002658,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.14934,
+          "td_ci_low": 0.13467,
+          "td_ci_high": 0.1653,
+          "inf_dane_prob": 0.83918,
+          "ing_p50": 894585
+        },
+        "73": {
+          "td_prob": 0.1995,
+          "td_ci_low": 0.18115,
+          "td_ci_high": 0.21921,
+          "inf_dane_prob": 0.83213,
+          "ing_p50": 881131
+        },
+        "63": {
+          "td_prob": 0.1583,
+          "td_ci_low": 0.14297,
+          "td_ci_high": 0.17495,
+          "inf_dane_prob": 0.7793,
+          "ing_p50": 867804
+        },
+        "19": {
+          "td_prob": 0.16614,
+          "td_ci_low": 0.15019,
+          "td_ci_high": 0.18343,
+          "inf_dane_prob": 0.89442,
+          "ing_p50": 745592
+        },
+        "50": {
+          "td_prob": 0.12149,
+          "td_ci_low": 0.10931,
+          "td_ci_high": 0.13481,
+          "inf_dane_prob": 0.83818,
+          "ing_p50": 914312
+        },
+        "20": {
+          "td_prob": 0.15579,
+          "td_ci_low": 0.14043,
+          "td_ci_high": 0.1725,
+          "inf_dane_prob": 0.91509,
+          "ing_p50": 741689
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 55,
+      "support_n_oci": 48,
+      "support_n_dsi": 7,
+      "support_neff_dsi": 6.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.06162,
+      "td_ci_low": 0.04681,
+      "td_ci_high": 0.08071,
+      "td_cve_pct": 13.91,
+      "inf_dane_prob": 0.88417,
+      "inf_dane_ci_low": 0.86297,
+      "inf_dane_ci_high": 0.90246,
+      "inf_ss_prob": 0.91161,
+      "inf_ss_ci_low": 0.89396,
+      "inf_ss_ci_high": 0.92656,
+      "ops_prob": 0.00164,
+      "ops_ci_low": 0.00058,
+      "ops_ci_high": 0.00465,
+      "ing_p25": 584259,
+      "ing_p50": 956848,
+      "ing_p75": 1252503,
+      "ing_p50_ci_low": 903697,
+      "ing_p50_ci_high": 1019186,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.0878,
+          "td_ci_low": 0.07807,
+          "td_ci_high": 0.09862,
+          "inf_dane_prob": 0.82954,
+          "ing_p50": 948959
+        },
+        "73": {
+          "td_prob": 0.12022,
+          "td_ci_low": 0.10736,
+          "td_ci_high": 0.13438,
+          "inf_dane_prob": 0.82216,
+          "ing_p50": 934687
+        },
+        "63": {
+          "td_prob": 0.09348,
+          "td_ci_low": 0.08311,
+          "td_ci_high": 0.105,
+          "inf_dane_prob": 0.76707,
+          "ing_p50": 920550
+        },
+        "19": {
+          "td_prob": 0.09849,
+          "td_ci_low": 0.08768,
+          "td_ci_high": 0.11046,
+          "inf_dane_prob": 0.88765,
+          "ing_p50": 790910
+        },
+        "50": {
+          "td_prob": 0.07048,
+          "td_ci_low": 0.06261,
+          "td_ci_high": 0.07925,
+          "inf_dane_prob": 0.82849,
+          "ing_p50": 969885
+        },
+        "20": {
+          "td_prob": 0.09188,
+          "td_ci_low": 0.08156,
+          "td_ci_high": 0.10336,
+          "inf_dane_prob": 0.90951,
+          "ing_p50": 786770
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 249,
+      "support_n_oci": 219,
+      "support_n_dsi": 30,
+      "support_neff_dsi": 27.4,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.14348,
+      "td_ci_low": 0.12115,
+      "td_ci_high": 0.16913,
+      "td_cve_pct": 8.52,
+      "inf_dane_prob": 0.57114,
+      "inf_dane_ci_low": 0.53612,
+      "inf_dane_ci_high": 0.60546,
+      "inf_ss_prob": 0.61423,
+      "inf_ss_ci_low": 0.57901,
+      "inf_ss_ci_high": 0.64829,
+      "ops_prob": 0.0153,
+      "ops_ci_low": 0.01045,
+      "ops_ci_high": 0.02235,
+      "ing_p25": 872517,
+      "ing_p50": 1236535,
+      "ing_p75": 1419517,
+      "ing_p50_ci_low": 1196199,
+      "ing_p50_ci_high": 1273264,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.14302,
+          "td_ci_low": 0.13065,
+          "td_ci_high": 0.15636,
+          "inf_dane_prob": 0.58634,
+          "ing_p50": 1174910
+        },
+        "73": {
+          "td_prob": 0.19154,
+          "td_ci_low": 0.17656,
+          "td_ci_high": 0.20747,
+          "inf_dane_prob": 0.57384,
+          "ing_p50": 1157240
+        },
+        "63": {
+          "td_prob": 0.15168,
+          "td_ci_low": 0.13914,
+          "td_ci_high": 0.16512,
+          "inf_dane_prob": 0.48958,
+          "ing_p50": 1139737
+        },
+        "19": {
+          "td_prob": 0.15925,
+          "td_ci_low": 0.14587,
+          "td_ci_high": 0.17361,
+          "inf_dane_prob": 0.69708,
+          "ing_p50": 979230
+        },
+        "50": {
+          "td_prob": 0.11619,
+          "td_ci_low": 0.10608,
+          "td_ci_high": 0.12712,
+          "inf_dane_prob": 0.58454,
+          "ing_p50": 1200820
+        },
+        "20": {
+          "td_prob": 0.14925,
+          "td_ci_low": 0.13654,
+          "td_ci_high": 0.16292,
+          "inf_dane_prob": 0.74538,
+          "ing_p50": 974103
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 203,
+      "support_n_oci": 190,
+      "support_n_dsi": 13,
+      "support_neff_dsi": 11.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07289,
+      "td_ci_low": 0.05908,
+      "td_ci_high": 0.08963,
+      "td_cve_pct": 10.64,
+      "inf_dane_prob": 0.55303,
+      "inf_dane_ci_low": 0.5169,
+      "inf_dane_ci_high": 0.58861,
+      "inf_ss_prob": 0.60477,
+      "inf_ss_ci_low": 0.56842,
+      "inf_ss_ci_high": 0.63999,
+      "ops_prob": 0.01499,
+      "ops_ci_low": 0.00993,
+      "ops_ci_high": 0.02257,
+      "ing_p25": 908847,
+      "ing_p50": 1255993,
+      "ing_p75": 1440369,
+      "ing_p50_ci_low": 1200232,
+      "ing_p50_ci_high": 1298259,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08383,
+          "td_ci_low": 0.07562,
+          "td_ci_high": 0.09285,
+          "inf_dane_prob": 0.56933,
+          "ing_p50": 1246323
+        },
+        "73": {
+          "td_prob": 0.11496,
+          "td_ci_low": 0.1044,
+          "td_ci_high": 0.12645,
+          "inf_dane_prob": 0.5567,
+          "ing_p50": 1227579
+        },
+        "63": {
+          "td_prob": 0.08928,
+          "td_ci_low": 0.08072,
+          "td_ci_high": 0.09865,
+          "inf_dane_prob": 0.47217,
+          "ing_p50": 1209012
+        },
+        "19": {
+          "td_prob": 0.09408,
+          "td_ci_low": 0.085,
+          "td_ci_high": 0.10403,
+          "inf_dane_prob": 0.68216,
+          "ing_p50": 1038749
+        },
+        "50": {
+          "td_prob": 0.06723,
+          "td_ci_low": 0.06068,
+          "td_ci_high": 0.07444,
+          "inf_dane_prob": 0.56751,
+          "ing_p50": 1273807
+        },
+        "20": {
+          "td_prob": 0.08775,
+          "td_ci_low": 0.07915,
+          "td_ci_high": 0.09717,
+          "inf_dane_prob": 0.73191,
+          "ing_p50": 1033311
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 115,
+      "support_n_oci": 87,
+      "support_n_dsi": 28,
+      "support_neff_dsi": 21.5,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.25651,
+      "td_ci_low": 0.20911,
+      "td_ci_high": 0.31044,
+      "td_cve_pct": 10.09,
+      "inf_dane_prob": 0.28638,
+      "inf_dane_ci_low": 0.24863,
+      "inf_dane_ci_high": 0.32736,
+      "inf_ss_prob": 0.30207,
+      "inf_ss_ci_low": 0.26178,
+      "inf_ss_ci_high": 0.34564,
+      "ops_prob": 0.06034,
+      "ops_ci_low": 0.04188,
+      "ops_ci_high": 0.08622,
+      "ing_p25": 1060574,
+      "ing_p50": 1432458,
+      "ing_p75": 1748722,
+      "ing_p50_ci_low": 1387761,
+      "ing_p50_ci_high": 1464779,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.16956,
+          "td_ci_low": 0.15359,
+          "td_ci_high": 0.18683,
+          "inf_dane_prob": 0.35961,
+          "ing_p50": 1405629
+        },
+        "73": {
+          "td_prob": 0.22472,
+          "td_ci_low": 0.20644,
+          "td_ci_high": 0.24412,
+          "inf_dane_prob": 0.34788,
+          "ing_p50": 1384489
+        },
+        "63": {
+          "td_prob": 0.17948,
+          "td_ci_low": 0.16405,
+          "td_ci_high": 0.19603,
+          "inf_dane_prob": 0.27536,
+          "ing_p50": 1363549
+        },
+        "19": {
+          "td_prob": 0.18814,
+          "td_ci_low": 0.17191,
+          "td_ci_high": 0.20551,
+          "inf_dane_prob": 0.4769,
+          "ing_p50": 1171523
+        },
+        "50": {
+          "td_prob": 0.13855,
+          "td_ci_low": 0.12511,
+          "td_ci_high": 0.15319,
+          "inf_dane_prob": 0.3579,
+          "ing_p50": 1436626
+        },
+        "20": {
+          "td_prob": 0.1767,
+          "td_ci_low": 0.16056,
+          "td_ci_high": 0.19409,
+          "inf_dane_prob": 0.53698,
+          "ing_p50": 1165389
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 86,
+      "support_n_oci": 69,
+      "support_n_dsi": 17,
+      "support_neff_dsi": 15.4,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.13937,
+      "td_ci_low": 0.10848,
+      "td_ci_high": 0.1773,
+      "td_cve_pct": 12.55,
+      "inf_dane_prob": 0.27158,
+      "inf_dane_ci_low": 0.23413,
+      "inf_dane_ci_high": 0.31257,
+      "inf_ss_prob": 0.29375,
+      "inf_ss_ci_low": 0.25317,
+      "inf_ss_ci_high": 0.33789,
+      "ops_prob": 0.05919,
+      "ops_ci_low": 0.04046,
+      "ops_ci_high": 0.08581,
+      "ing_p25": 1104734,
+      "ing_p50": 1454999,
+      "ing_p75": 1774410,
+      "ing_p50_ci_low": 1420593,
+      "ing_p50_ci_high": 1499725,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.10068,
+          "td_ci_low": 0.09013,
+          "td_ci_high": 0.11231,
+          "inf_dane_prob": 0.34371,
+          "ing_p50": 1491065
+        },
+        "73": {
+          "td_prob": 0.13713,
+          "td_ci_low": 0.12423,
+          "td_ci_high": 0.15114,
+          "inf_dane_prob": 0.33223,
+          "ing_p50": 1468640
+        },
+        "63": {
+          "td_prob": 0.10709,
+          "td_ci_low": 0.09659,
+          "td_ci_high": 0.11858,
+          "inf_dane_prob": 0.26166,
+          "ing_p50": 1446427
+        },
+        "19": {
+          "td_prob": 0.11273,
+          "td_ci_low": 0.10172,
+          "td_ci_high": 0.12478,
+          "inf_dane_prob": 0.45954,
+          "ing_p50": 1242729
+        },
+        "50": {
+          "td_prob": 0.08104,
+          "td_ci_low": 0.07243,
+          "td_ci_high": 0.09057,
+          "inf_dane_prob": 0.34204,
+          "ing_p50": 1523946
+        },
+        "20": {
+          "td_prob": 0.10529,
+          "td_ci_low": 0.09444,
+          "td_ci_high": 0.11722,
+          "inf_dane_prob": 0.5196,
+          "ing_p50": 1236223
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 274,
+      "support_n_oci": 223,
+      "support_n_dsi": 51,
+      "support_neff_dsi": 43.7,
+      "support_flag": "directo",
+      "td_prob": 0.15038,
+      "td_ci_low": 0.12647,
+      "td_ci_high": 0.17791,
+      "td_cve_pct": 8.71,
+      "inf_dane_prob": 0.2083,
+      "inf_dane_ci_low": 0.18327,
+      "inf_dane_ci_high": 0.23576,
+      "inf_ss_prob": 0.16756,
+      "inf_ss_ci_low": 0.14534,
+      "inf_ss_ci_high": 0.1924,
+      "ops_prob": 0.18103,
+      "ops_ci_low": 0.14906,
+      "ops_ci_high": 0.21808,
+      "ing_p25": 1377625,
+      "ing_p50": 2309280,
+      "ing_p75": 3523384,
+      "ing_p50_ci_low": 2216365,
+      "ing_p50_ci_high": 2411992,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.14016,
+          "td_ci_low": 0.12774,
+          "td_ci_high": 0.15356,
+          "inf_dane_prob": 0.23662,
+          "ing_p50": 2299121
+        },
+        "73": {
+          "td_prob": 0.18791,
+          "td_ci_low": 0.17302,
+          "td_ci_high": 0.20377,
+          "inf_dane_prob": 0.22747,
+          "ing_p50": 2264544
+        },
+        "63": {
+          "td_prob": 0.14867,
+          "td_ci_low": 0.1362,
+          "td_ci_high": 0.16205,
+          "inf_dane_prob": 0.17338,
+          "ing_p50": 2230294
+        },
+        "19": {
+          "td_prob": 0.15612,
+          "td_ci_low": 0.14307,
+          "td_ci_high": 0.17012,
+          "inf_dane_prob": 0.33476,
+          "ing_p50": 1916205
+        },
+        "50": {
+          "td_prob": 0.11379,
+          "td_ci_low": 0.10348,
+          "td_ci_high": 0.12498,
+          "inf_dane_prob": 0.23528,
+          "ing_p50": 2349822
+        },
+        "20": {
+          "td_prob": 0.14628,
+          "td_ci_low": 0.1331,
+          "td_ci_high": 0.16052,
+          "inf_dane_prob": 0.3903,
+          "ing_p50": 1906173
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "25-34",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 140,
+      "support_n_oci": 129,
+      "support_n_dsi": 11,
+      "support_neff_dsi": 10.2,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07671,
+      "td_ci_low": 0.06209,
+      "td_ci_high": 0.09442,
+      "td_cve_pct": 10.7,
+      "inf_dane_prob": 0.19642,
+      "inf_dane_ci_low": 0.17192,
+      "inf_dane_ci_high": 0.22348,
+      "inf_ss_prob": 0.16208,
+      "inf_ss_ci_low": 0.13962,
+      "inf_ss_ci_high": 0.18737,
+      "ops_prob": 0.178,
+      "ops_ci_low": 0.14215,
+      "ops_ci_high": 0.22056,
+      "ing_p25": 1434987,
+      "ing_p50": 2345619,
+      "ing_p75": 3575141,
+      "ing_p50_ci_low": 2245694,
+      "ing_p50_ci_high": 2447759,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08204,
+          "td_ci_low": 0.07385,
+          "td_ci_high": 0.09105,
+          "inf_dane_prob": 0.22425,
+          "ing_p50": 2438865
+        },
+        "73": {
+          "td_prob": 0.11259,
+          "td_ci_low": 0.10214,
+          "td_ci_high": 0.12395,
+          "inf_dane_prob": 0.21545,
+          "ing_p50": 2402186
+        },
+        "63": {
+          "td_prob": 0.08738,
+          "td_ci_low": 0.07892,
+          "td_ci_high": 0.09666,
+          "inf_dane_prob": 0.16361,
+          "ing_p50": 2365854
+        },
+        "19": {
+          "td_prob": 0.09209,
+          "td_ci_low": 0.08326,
+          "td_ci_high": 0.10176,
+          "inf_dane_prob": 0.31941,
+          "ing_p50": 2032674
+        },
+        "50": {
+          "td_prob": 0.06577,
+          "td_ci_low": 0.05914,
+          "td_ci_high": 0.07309,
+          "inf_dane_prob": 0.22296,
+          "ing_p50": 2492648
+        },
+        "20": {
+          "td_prob": 0.08588,
+          "td_ci_low": 0.07707,
+          "td_ci_high": 0.09559,
+          "inf_dane_prob": 0.37383,
+          "ing_p50": 2022033
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 153,
+      "support_n_oci": 143,
+      "support_n_dsi": 10,
+      "support_neff_dsi": 8.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08661,
+      "td_ci_low": 0.06862,
+      "td_ci_high": 0.10878,
+      "td_cve_pct": 11.76,
+      "inf_dane_prob": 0.88143,
+      "inf_dane_ci_low": 0.86201,
+      "inf_dane_ci_high": 0.89844,
+      "inf_ss_prob": 0.90406,
+      "inf_ss_ci_low": 0.8868,
+      "inf_ss_ci_high": 0.91893,
+      "ops_prob": 0.00133,
+      "ops_ci_low": 0.00048,
+      "ops_ci_high": 0.00368,
+      "ing_p25": 615263,
+      "ing_p50": 1027302,
+      "ing_p75": 1388668,
+      "ing_p50_ci_low": 986479,
+      "ing_p50_ci_high": 1086525,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.11023,
+          "td_ci_low": 0.09967,
+          "td_ci_high": 0.12176,
+          "inf_dane_prob": 0.81902,
+          "ing_p50": 970298
+        },
+        "73": {
+          "td_prob": 0.14956,
+          "td_ci_low": 0.13599,
+          "td_ci_high": 0.16424,
+          "inf_dane_prob": 0.81129,
+          "ing_p50": 955705
+        },
+        "63": {
+          "td_prob": 0.11717,
+          "td_ci_low": 0.10606,
+          "td_ci_high": 0.12928,
+          "inf_dane_prob": 0.75384,
+          "ing_p50": 941250
+        },
+        "19": {
+          "td_prob": 0.12327,
+          "td_ci_low": 0.11176,
+          "td_ci_high": 0.13579,
+          "inf_dane_prob": 0.8802,
+          "ing_p50": 808696
+        },
+        "50": {
+          "td_prob": 0.08891,
+          "td_ci_low": 0.08006,
+          "td_ci_high": 0.09864,
+          "inf_dane_prob": 0.81792,
+          "ing_p50": 991695
+        },
+        "20": {
+          "td_prob": 0.11522,
+          "td_ci_low": 0.10411,
+          "td_ci_high": 0.12735,
+          "inf_dane_prob": 0.90335,
+          "ing_p50": 804462
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 314,
+      "support_n_oci": 298,
+      "support_n_dsi": 16,
+      "support_neff_dsi": 14.5,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.04261,
+      "td_ci_low": 0.03292,
+      "td_ci_high": 0.05499,
+      "td_cve_pct": 13.09,
+      "inf_dane_prob": 0.87352,
+      "inf_dane_ci_low": 0.85403,
+      "inf_dane_ci_high": 0.89075,
+      "inf_ss_prob": 0.90056,
+      "inf_ss_ci_low": 0.8837,
+      "inf_ss_ci_high": 0.91521,
+      "ops_prob": 0.00131,
+      "ops_ci_low": 0.00047,
+      "ops_ci_high": 0.00363,
+      "ing_p25": 640881,
+      "ing_p50": 1043468,
+      "ing_p75": 1409067,
+      "ing_p50_ci_low": 1006958,
+      "ing_p50_ci_high": 1104784,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06361,
+          "td_ci_low": 0.05694,
+          "td_ci_high": 0.07099,
+          "inf_dane_prob": 0.80845,
+          "ing_p50": 1029274
+        },
+        "73": {
+          "td_prob": 0.08795,
+          "td_ci_low": 0.07899,
+          "td_ci_high": 0.09781,
+          "inf_dane_prob": 0.80038,
+          "ing_p50": 1013794
+        },
+        "63": {
+          "td_prob": 0.06783,
+          "td_ci_low": 0.06068,
+          "td_ci_high": 0.07576,
+          "inf_dane_prob": 0.74067,
+          "ing_p50": 998461
+        },
+        "19": {
+          "td_prob": 0.07157,
+          "td_ci_low": 0.06417,
+          "td_ci_high": 0.07975,
+          "inf_dane_prob": 0.87265,
+          "ing_p50": 857849
+        },
+        "50": {
+          "td_prob": 0.05079,
+          "td_ci_low": 0.04532,
+          "td_ci_high": 0.05687,
+          "inf_dane_prob": 0.8073,
+          "ing_p50": 1051972
+        },
+        "20": {
+          "td_prob": 0.06664,
+          "td_ci_low": 0.05954,
+          "td_ci_high": 0.07453,
+          "inf_dane_prob": 0.89708,
+          "ing_p50": 853358
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 318,
+      "support_n_oci": 289,
+      "support_n_dsi": 29,
+      "support_neff_dsi": 25.2,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.10196,
+      "td_ci_low": 0.08584,
+      "td_ci_high": 0.12071,
+      "td_cve_pct": 8.7,
+      "inf_dane_prob": 0.54648,
+      "inf_dane_ci_low": 0.51451,
+      "inf_dane_ci_high": 0.57807,
+      "inf_ss_prob": 0.583,
+      "inf_ss_ci_low": 0.55005,
+      "inf_ss_ci_high": 0.61522,
+      "ops_prob": 0.01223,
+      "ops_ci_low": 0.00844,
+      "ops_ci_high": 0.01768,
+      "ing_p25": 957076,
+      "ing_p50": 1348474,
+      "ing_p75": 1596957,
+      "ing_p50_ci_low": 1304088,
+      "ing_p50_ci_high": 1396831,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.10536,
+          "td_ci_low": 0.09611,
+          "td_ci_high": 0.11539,
+          "inf_dane_prob": 0.55143,
+          "ing_p50": 1274349
+        },
+        "73": {
+          "td_prob": 0.14324,
+          "td_ci_low": 0.13175,
+          "td_ci_high": 0.15555,
+          "inf_dane_prob": 0.53871,
+          "ing_p50": 1255184
+        },
+        "63": {
+          "td_prob": 0.11204,
+          "td_ci_low": 0.1026,
+          "td_ci_high": 0.12222,
+          "inf_dane_prob": 0.45411,
+          "ing_p50": 1236199
+        },
+        "19": {
+          "td_prob": 0.11791,
+          "td_ci_low": 0.10789,
+          "td_ci_high": 0.12871,
+          "inf_dane_prob": 0.6662,
+          "ing_p50": 1062107
+        },
+        "50": {
+          "td_prob": 0.0849,
+          "td_ci_low": 0.07721,
+          "td_ci_high": 0.09327,
+          "inf_dane_prob": 0.54959,
+          "ing_p50": 1302451
+        },
+        "20": {
+          "td_prob": 0.11016,
+          "td_ci_low": 0.10063,
+          "td_ci_high": 0.12047,
+          "inf_dane_prob": 0.71742,
+          "ing_p50": 1056547
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 453,
+      "support_n_oci": 433,
+      "support_n_dsi": 20,
+      "support_neff_dsi": 17.2,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.0506,
+      "td_ci_low": 0.04151,
+      "td_ci_high": 0.06154,
+      "td_cve_pct": 10.05,
+      "inf_dane_prob": 0.52819,
+      "inf_dane_ci_low": 0.49882,
+      "inf_dane_ci_high": 0.55736,
+      "inf_ss_prob": 0.5733,
+      "inf_ss_ci_low": 0.54357,
+      "inf_ss_ci_high": 0.60252,
+      "ops_prob": 0.01198,
+      "ops_ci_low": 0.00819,
+      "ops_ci_high": 0.01749,
+      "ing_p25": 996927,
+      "ing_p50": 1369694,
+      "ing_p75": 1620416,
+      "ing_p50_ci_low": 1328410,
+      "ing_p50_ci_high": 1406564,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.06066,
+          "td_ci_low": 0.05486,
+          "td_ci_high": 0.06702,
+          "inf_dane_prob": 0.53412,
+          "ing_p50": 1351805
+        },
+        "73": {
+          "td_prob": 0.08397,
+          "td_ci_low": 0.07642,
+          "td_ci_high": 0.09219,
+          "inf_dane_prob": 0.52133,
+          "ing_p50": 1331475
+        },
+        "63": {
+          "td_prob": 0.0647,
+          "td_ci_low": 0.05864,
+          "td_ci_high": 0.07134,
+          "inf_dane_prob": 0.43688,
+          "ing_p50": 1311337
+        },
+        "19": {
+          "td_prob": 0.06828,
+          "td_ci_low": 0.06189,
+          "td_ci_high": 0.07528,
+          "inf_dane_prob": 0.65051,
+          "ing_p50": 1126663
+        },
+        "50": {
+          "td_prob": 0.0484,
+          "td_ci_low": 0.04369,
+          "td_ci_high": 0.0536,
+          "inf_dane_prob": 0.53228,
+          "ing_p50": 1381616
+        },
+        "20": {
+          "td_prob": 0.06356,
+          "td_ci_low": 0.05749,
+          "td_ci_high": 0.07023,
+          "inf_dane_prob": 0.70307,
+          "ing_p50": 1120765
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 137,
+      "support_n_oci": 114,
+      "support_n_dsi": 23,
+      "support_neff_dsi": 18.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.18953,
+      "td_ci_low": 0.15216,
+      "td_ci_high": 0.23355,
+      "td_cve_pct": 10.94,
+      "inf_dane_prob": 0.26637,
+      "inf_dane_ci_low": 0.23102,
+      "inf_dane_ci_high": 0.305,
+      "inf_ss_prob": 0.27538,
+      "inf_ss_ci_low": 0.23793,
+      "inf_ss_ci_high": 0.31628,
+      "ops_prob": 0.04867,
+      "ops_ci_low": 0.03347,
+      "ops_ci_high": 0.07029,
+      "ing_p25": 1163358,
+      "ing_p50": 1562133,
+      "ing_p75": 1967314,
+      "ing_p50_ci_low": 1500259,
+      "ing_p50_ci_high": 1611721,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.12594,
+          "td_ci_low": 0.11344,
+          "td_ci_high": 0.1396,
+          "inf_dane_prob": 0.32751,
+          "ing_p50": 1524594
+        },
+        "73": {
+          "td_prob": 0.16981,
+          "td_ci_low": 0.15501,
+          "td_ci_high": 0.18571,
+          "inf_dane_prob": 0.31631,
+          "ing_p50": 1501665
+        },
+        "63": {
+          "td_prob": 0.13372,
+          "td_ci_low": 0.12152,
+          "td_ci_high": 0.14694,
+          "inf_dane_prob": 0.24787,
+          "ing_p50": 1478953
+        },
+        "19": {
+          "td_prob": 0.14055,
+          "td_ci_low": 0.12778,
+          "td_ci_high": 0.15436,
+          "inf_dane_prob": 0.44155,
+          "ing_p50": 1270674
+        },
+        "50": {
+          "td_prob": 0.10193,
+          "td_ci_low": 0.09135,
+          "td_ci_high": 0.11358,
+          "inf_dane_prob": 0.32588,
+          "ing_p50": 1558215
+        },
+        "20": {
+          "td_prob": 0.13154,
+          "td_ci_low": 0.11885,
+          "td_ci_high": 0.14535,
+          "inf_dane_prob": 0.50145,
+          "ing_p50": 1264022
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 147,
+      "support_n_oci": 130,
+      "support_n_dsi": 17,
+      "support_neff_dsi": 14.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.09891,
+      "td_ci_low": 0.077,
+      "td_ci_high": 0.12619,
+      "td_cve_pct": 12.61,
+      "inf_dane_prob": 0.25224,
+      "inf_dane_ci_low": 0.21888,
+      "inf_dane_ci_high": 0.28881,
+      "inf_ss_prob": 0.26752,
+      "inf_ss_ci_low": 0.23189,
+      "inf_ss_ci_high": 0.30644,
+      "ops_prob": 0.04773,
+      "ops_ci_low": 0.03303,
+      "ops_ci_high": 0.0685,
+      "ing_p25": 1211797,
+      "ing_p50": 1586715,
+      "ing_p75": 1996213,
+      "ing_p50_ci_low": 1539269,
+      "ing_p50_ci_high": 1636044,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.07322,
+          "td_ci_low": 0.06546,
+          "td_ci_high": 0.08181,
+          "inf_dane_prob": 0.31234,
+          "ing_p50": 1617261
+        },
+        "73": {
+          "td_prob": 0.10084,
+          "td_ci_low": 0.09118,
+          "td_ci_high": 0.1114,
+          "inf_dane_prob": 0.30142,
+          "ing_p50": 1592939
+        },
+        "63": {
+          "td_prob": 0.07803,
+          "td_ci_low": 0.07028,
+          "td_ci_high": 0.08656,
+          "inf_dane_prob": 0.2351,
+          "ing_p50": 1568846
+        },
+        "19": {
+          "td_prob": 0.08228,
+          "td_ci_low": 0.0742,
+          "td_ci_high": 0.09117,
+          "inf_dane_prob": 0.42443,
+          "ing_p50": 1347908
+        },
+        "50": {
+          "td_prob": 0.05858,
+          "td_ci_low": 0.05218,
+          "td_ci_high": 0.06573,
+          "inf_dane_prob": 0.31075,
+          "ing_p50": 1652925
+        },
+        "20": {
+          "td_prob": 0.07668,
+          "td_ci_low": 0.06869,
+          "td_ci_high": 0.08551,
+          "inf_dane_prob": 0.48402,
+          "ing_p50": 1340851
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 304,
+      "support_n_oci": 265,
+      "support_n_dsi": 39,
+      "support_neff_dsi": 32.8,
+      "support_flag": "directo",
+      "td_prob": 0.10712,
+      "td_ci_low": 0.08927,
+      "td_ci_high": 0.12804,
+      "td_cve_pct": 9.21,
+      "inf_dane_prob": 0.19228,
+      "inf_dane_ci_low": 0.16971,
+      "inf_dane_ci_high": 0.21706,
+      "inf_ss_prob": 0.15019,
+      "inf_ss_ci_low": 0.13084,
+      "inf_ss_ci_high": 0.17185,
+      "ops_prob": 0.14973,
+      "ops_ci_low": 0.12249,
+      "ops_ci_high": 0.18179,
+      "ing_p25": 1511136,
+      "ing_p50": 2518331,
+      "ing_p75": 3963809,
+      "ing_p50_ci_low": 2416196,
+      "ing_p50_ci_high": 2626013,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.10316,
+          "td_ci_low": 0.09379,
+          "td_ci_high": 0.11334,
+          "inf_dane_prob": 0.21186,
+          "ing_p50": 2493708
+        },
+        "73": {
+          "td_prob": 0.14037,
+          "td_ci_low": 0.12883,
+          "td_ci_high": 0.15276,
+          "inf_dane_prob": 0.20342,
+          "ing_p50": 2456204
+        },
+        "63": {
+          "td_prob": 0.10971,
+          "td_ci_low": 0.10024,
+          "td_ci_high": 0.11995,
+          "inf_dane_prob": 0.15391,
+          "ing_p50": 2419055
+        },
+        "19": {
+          "td_prob": 0.11547,
+          "td_ci_low": 0.10563,
+          "td_ci_high": 0.12611,
+          "inf_dane_prob": 0.30383,
+          "ing_p50": 2078383
+        },
+        "50": {
+          "td_prob": 0.08308,
+          "td_ci_low": 0.07518,
+          "td_ci_high": 0.09173,
+          "inf_dane_prob": 0.21063,
+          "ing_p50": 2548700
+        },
+        "20": {
+          "td_prob": 0.10787,
+          "td_ci_low": 0.09789,
+          "td_ci_high": 0.11874,
+          "inf_dane_prob": 0.35699,
+          "ing_p50": 2067502
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "35-54",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 254,
+      "support_n_oci": 240,
+      "support_n_dsi": 14,
+      "support_neff_dsi": 12.4,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.05331,
+      "td_ci_low": 0.04343,
+      "td_ci_high": 0.06528,
+      "td_cve_pct": 10.4,
+      "inf_dane_prob": 0.18111,
+      "inf_dane_ci_low": 0.16065,
+      "inf_dane_ci_high": 0.20354,
+      "inf_ss_prob": 0.14519,
+      "inf_ss_ci_low": 0.12712,
+      "inf_ss_ci_high": 0.16534,
+      "ops_prob": 0.14714,
+      "ops_ci_low": 0.1203,
+      "ops_ci_high": 0.17874,
+      "ing_p25": 1574057,
+      "ing_p50": 2557960,
+      "ing_p75": 4022036,
+      "ing_p50_ci_low": 2470870,
+      "ing_p50_ci_high": 2664740,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.05933,
+          "td_ci_low": 0.05349,
+          "td_ci_high": 0.06575,
+          "inf_dane_prob": 0.20045,
+          "ing_p50": 2645279
+        },
+        "73": {
+          "td_prob": 0.08217,
+          "td_ci_low": 0.07464,
+          "td_ci_high": 0.09039,
+          "inf_dane_prob": 0.19236,
+          "ing_p50": 2605496
+        },
+        "63": {
+          "td_prob": 0.06329,
+          "td_ci_low": 0.05724,
+          "td_ci_high": 0.06993,
+          "inf_dane_prob": 0.14504,
+          "ing_p50": 2566088
+        },
+        "19": {
+          "td_prob": 0.0668,
+          "td_ci_low": 0.06053,
+          "td_ci_high": 0.07366,
+          "inf_dane_prob": 0.28928,
+          "ing_p50": 2204710
+        },
+        "50": {
+          "td_prob": 0.04733,
+          "td_ci_low": 0.04252,
+          "td_ci_high": 0.05265,
+          "inf_dane_prob": 0.19927,
+          "ing_p50": 2703613
+        },
+        "20": {
+          "td_prob": 0.06217,
+          "td_ci_low": 0.05588,
+          "td_ci_high": 0.06913,
+          "inf_dane_prob": 0.34114,
+          "ing_p50": 2193168
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 96,
+      "support_n_oci": 88,
+      "support_n_dsi": 8,
+      "support_neff_dsi": 7.3,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.07353,
+      "td_ci_low": 0.05601,
+      "td_ci_high": 0.09597,
+      "td_cve_pct": 13.75,
+      "inf_dane_prob": 0.87856,
+      "inf_dane_ci_low": 0.85719,
+      "inf_dane_ci_high": 0.89712,
+      "inf_ss_prob": 0.91041,
+      "inf_ss_ci_low": 0.89297,
+      "inf_ss_ci_high": 0.92524,
+      "ops_prob": 0.00188,
+      "ops_ci_low": 0.00068,
+      "ops_ci_high": 0.00524,
+      "ing_p25": 546902,
+      "ing_p50": 1026241,
+      "ing_p75": 1398965,
+      "ing_p50_ci_low": 974643,
+      "ing_p50_ci_high": 1081419,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.09231,
+          "td_ci_low": 0.08243,
+          "td_ci_high": 0.10324,
+          "inf_dane_prob": 0.86148,
+          "ing_p50": 875205
+        },
+        "73": {
+          "td_prob": 0.12616,
+          "td_ci_low": 0.11356,
+          "td_ci_high": 0.13992,
+          "inf_dane_prob": 0.85524,
+          "ing_p50": 862043
+        },
+        "63": {
+          "td_prob": 0.09825,
+          "td_ci_low": 0.08804,
+          "td_ci_high": 0.1095,
+          "inf_dane_prob": 0.808,
+          "ing_p50": 849004
+        },
+        "19": {
+          "td_prob": 0.10348,
+          "td_ci_low": 0.0928,
+          "td_ci_high": 0.11523,
+          "inf_dane_prob": 0.90988,
+          "ing_p50": 729440
+        },
+        "50": {
+          "td_prob": 0.07417,
+          "td_ci_low": 0.06595,
+          "td_ci_high": 0.08332,
+          "inf_dane_prob": 0.86059,
+          "ing_p50": 894505
+        },
+        "20": {
+          "td_prob": 0.09658,
+          "td_ci_low": 0.08629,
+          "td_ci_high": 0.10795,
+          "inf_dane_prob": 0.92777,
+          "ing_p50": 725622
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Básica o menos",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 294,
+      "support_n_oci": 288,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 5.1,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.03591,
+      "td_ci_low": 0.02685,
+      "td_ci_high": 0.04789,
+      "td_cve_pct": 14.77,
+      "inf_dane_prob": 0.87049,
+      "inf_dane_ci_low": 0.84955,
+      "inf_dane_ci_high": 0.88889,
+      "inf_ss_prob": 0.90711,
+      "inf_ss_ci_low": 0.89054,
+      "inf_ss_ci_high": 0.9214,
+      "ops_prob": 0.00185,
+      "ops_ci_low": 0.00066,
+      "ops_ci_high": 0.00513,
+      "ing_p25": 569674,
+      "ing_p50": 1042390,
+      "ing_p75": 1419515,
+      "ing_p50_ci_low": 998026,
+      "ing_p50_ci_high": 1099708,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.05282,
+          "td_ci_low": 0.04689,
+          "td_ci_high": 0.05945,
+          "inf_dane_prob": 0.85294,
+          "ing_p50": 928401
+        },
+        "73": {
+          "td_prob": 0.07335,
+          "td_ci_low": 0.06551,
+          "td_ci_high": 0.08205,
+          "inf_dane_prob": 0.84639,
+          "ing_p50": 914439
+        },
+        "63": {
+          "td_prob": 0.05637,
+          "td_ci_low": 0.05014,
+          "td_ci_high": 0.06333,
+          "inf_dane_prob": 0.79695,
+          "ing_p50": 900608
+        },
+        "19": {
+          "td_prob": 0.05952,
+          "td_ci_low": 0.05302,
+          "td_ci_high": 0.06676,
+          "inf_dane_prob": 0.904,
+          "ing_p50": 773777
+        },
+        "50": {
+          "td_prob": 0.04208,
+          "td_ci_low": 0.03723,
+          "td_ci_high": 0.04752,
+          "inf_dane_prob": 0.85201,
+          "ing_p50": 948874
+        },
+        "20": {
+          "td_prob": 0.05537,
+          "td_ci_low": 0.04912,
+          "td_ci_high": 0.06236,
+          "inf_dane_prob": 0.92295,
+          "ing_p50": 769726
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Media",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 68,
+      "support_n_oci": 66,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 2.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08678,
+      "td_ci_low": 0.06656,
+      "td_ci_high": 0.11241,
+      "td_cve_pct": 13.38,
+      "inf_dane_prob": 0.53974,
+      "inf_dane_ci_low": 0.49733,
+      "inf_dane_ci_high": 0.58157,
+      "inf_ss_prob": 0.60121,
+      "inf_ss_ci_low": 0.55825,
+      "inf_ss_ci_high": 0.64267,
+      "ops_prob": 0.0172,
+      "ops_ci_low": 0.01117,
+      "ops_ci_high": 0.02639,
+      "ing_p25": 850737,
+      "ing_p50": 1347081,
+      "ing_p75": 1608799,
+      "ing_p50_ci_low": 1277855,
+      "ing_p50_ci_high": 1395263,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08816,
+          "td_ci_low": 0.07823,
+          "td_ci_high": 0.09921,
+          "inf_dane_prob": 0.62816,
+          "ing_p50": 1149458
+        },
+        "73": {
+          "td_prob": 0.12068,
+          "td_ci_low": 0.10821,
+          "td_ci_high": 0.13437,
+          "inf_dane_prob": 0.6161,
+          "ing_p50": 1132171
+        },
+        "63": {
+          "td_prob": 0.09385,
+          "td_ci_low": 0.08377,
+          "td_ci_high": 0.10501,
+          "inf_dane_prob": 0.5334,
+          "ing_p50": 1115047
+        },
+        "19": {
+          "td_prob": 0.09888,
+          "td_ci_low": 0.08815,
+          "td_ci_high": 0.11075,
+          "inf_dane_prob": 0.73281,
+          "ing_p50": 958017
+        },
+        "50": {
+          "td_prob": 0.07077,
+          "td_ci_low": 0.06259,
+          "td_ci_high": 0.07993,
+          "inf_dane_prob": 0.62642,
+          "ing_p50": 1174806
+        },
+        "20": {
+          "td_prob": 0.09225,
+          "td_ci_low": 0.08206,
+          "td_ci_high": 0.10357,
+          "inf_dane_prob": 0.77723,
+          "ing_p50": 953001
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Media",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 129,
+      "support_n_oci": 123,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 3.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.0427,
+      "td_ci_low": 0.03215,
+      "td_ci_high": 0.05651,
+      "td_cve_pct": 14.39,
+      "inf_dane_prob": 0.52141,
+      "inf_dane_ci_low": 0.48236,
+      "inf_dane_ci_high": 0.56019,
+      "inf_ss_prob": 0.59164,
+      "inf_ss_ci_low": 0.5526,
+      "inf_ss_ci_high": 0.62956,
+      "ops_prob": 0.01685,
+      "ops_ci_low": 0.01101,
+      "ops_ci_high": 0.02571,
+      "ing_p25": 886160,
+      "ing_p50": 1368279,
+      "ing_p75": 1632431,
+      "ing_p50_ci_low": 1311694,
+      "ing_p50_ci_high": 1408893,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.05034,
+          "td_ci_low": 0.04446,
+          "td_ci_high": 0.05695,
+          "inf_dane_prob": 0.61173,
+          "ing_p50": 1219323
+        },
+        "73": {
+          "td_prob": 0.06998,
+          "td_ci_low": 0.06234,
+          "td_ci_high": 0.07849,
+          "inf_dane_prob": 0.59947,
+          "ing_p50": 1200986
+        },
+        "63": {
+          "td_prob": 0.05374,
+          "td_ci_low": 0.04767,
+          "td_ci_high": 0.06053,
+          "inf_dane_prob": 0.51601,
+          "ing_p50": 1182821
+        },
+        "19": {
+          "td_prob": 0.05675,
+          "td_ci_low": 0.05031,
+          "td_ci_high": 0.06395,
+          "inf_dane_prob": 0.71893,
+          "ing_p50": 1016246
+        },
+        "50": {
+          "td_prob": 0.04008,
+          "td_ci_low": 0.03532,
+          "td_ci_high": 0.04546,
+          "inf_dane_prob": 0.60996,
+          "ing_p50": 1246212
+        },
+        "20": {
+          "td_prob": 0.05278,
+          "td_ci_low": 0.04668,
+          "td_ci_high": 0.05963,
+          "inf_dane_prob": 0.76492,
+          "ing_p50": 1010926
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 9,
+      "support_n_oci": 7,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 2.0,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.16369,
+      "td_ci_low": 0.12066,
+      "td_ci_high": 0.21825,
+      "td_cve_pct": 15.15,
+      "inf_dane_prob": 0.2611,
+      "inf_dane_ci_low": 0.21975,
+      "inf_dane_ci_high": 0.30715,
+      "inf_ss_prob": 0.29068,
+      "inf_ss_ci_low": 0.24477,
+      "inf_ss_ci_high": 0.34131,
+      "ops_prob": 0.06744,
+      "ops_ci_low": 0.04381,
+      "ops_ci_high": 0.10245,
+      "ing_p25": 1034099,
+      "ing_p50": 1560519,
+      "ing_p75": 1981902,
+      "ing_p50_ci_low": 1479651,
+      "ing_p50_ci_high": 1608991,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.10577,
+          "td_ci_low": 0.09286,
+          "td_ci_high": 0.12024,
+          "inf_dane_prob": 0.40093,
+          "ing_p50": 1375178
+        },
+        "73": {
+          "td_prob": 0.14377,
+          "td_ci_low": 0.12808,
+          "td_ci_high": 0.16102,
+          "inf_dane_prob": 0.38867,
+          "ing_p50": 1354496
+        },
+        "63": {
+          "td_prob": 0.11246,
+          "td_ci_low": 0.09971,
+          "td_ci_high": 0.12662,
+          "inf_dane_prob": 0.31171,
+          "ing_p50": 1334010
+        },
+        "19": {
+          "td_prob": 0.11835,
+          "td_ci_low": 0.10492,
+          "td_ci_high": 0.13325,
+          "inf_dane_prob": 0.52074,
+          "ing_p50": 1146143
+        },
+        "50": {
+          "td_prob": 0.08523,
+          "td_ci_low": 0.07444,
+          "td_ci_high": 0.09742,
+          "inf_dane_prob": 0.39915,
+          "ing_p50": 1405504
+        },
+        "20": {
+          "td_prob": 0.11058,
+          "td_ci_low": 0.09745,
+          "td_ci_high": 0.12524,
+          "inf_dane_prob": 0.58022,
+          "ing_p50": 1140143
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Técnica/Tecnológica",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 32,
+      "support_n_oci": 26,
+      "support_n_dsi": 6,
+      "support_neff_dsi": 5.6,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.08414,
+      "td_ci_low": 0.0603,
+      "td_ci_high": 0.11624,
+      "td_cve_pct": 16.77,
+      "inf_dane_prob": 0.24715,
+      "inf_dane_ci_low": 0.20861,
+      "inf_dane_ci_high": 0.29019,
+      "inf_ss_prob": 0.28255,
+      "inf_ss_ci_low": 0.23931,
+      "inf_ss_ci_high": 0.33022,
+      "ops_prob": 0.06616,
+      "ops_ci_low": 0.0438,
+      "ops_ci_high": 0.09876,
+      "ing_p25": 1077157,
+      "ing_p50": 1585076,
+      "ing_p75": 2011015,
+      "ing_p50_ci_low": 1518288,
+      "ing_p50_ci_high": 1635984,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.0609,
+          "td_ci_low": 0.05324,
+          "td_ci_high": 0.06959,
+          "inf_dane_prob": 0.3843,
+          "ing_p50": 1458763
+        },
+        "73": {
+          "td_prob": 0.0843,
+          "td_ci_low": 0.07463,
+          "td_ci_high": 0.09509,
+          "inf_dane_prob": 0.37223,
+          "ing_p50": 1436824
+        },
+        "63": {
+          "td_prob": 0.06496,
+          "td_ci_low": 0.05728,
+          "td_ci_high": 0.0736,
+          "inf_dane_prob": 0.29695,
+          "ing_p50": 1415093
+        },
+        "19": {
+          "td_prob": 0.06856,
+          "td_ci_low": 0.06048,
+          "td_ci_high": 0.07763,
+          "inf_dane_prob": 0.50332,
+          "ing_p50": 1215808
+        },
+        "50": {
+          "td_prob": 0.0486,
+          "td_ci_low": 0.04232,
+          "td_ci_high": 0.05576,
+          "inf_dane_prob": 0.38255,
+          "ing_p50": 1490932
+        },
+        "20": {
+          "td_prob": 0.06382,
+          "td_ci_low": 0.05594,
+          "td_ci_high": 0.07272,
+          "inf_dane_prob": 0.56314,
+          "ing_p50": 1209442
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "No jefe",
+      "support_n_ft": 64,
+      "support_n_oci": 60,
+      "support_n_dsi": 4,
+      "support_neff_dsi": 3.7,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.09125,
+      "td_ci_low": 0.07022,
+      "td_ci_high": 0.11779,
+      "td_cve_pct": 13.21,
+      "inf_dane_prob": 0.18809,
+      "inf_dane_ci_low": 0.16101,
+      "inf_dane_ci_high": 0.21854,
+      "inf_ss_prob": 0.16008,
+      "inf_ss_ci_low": 0.13503,
+      "inf_ss_ci_high": 0.18876,
+      "ops_prob": 0.19931,
+      "ops_ci_low": 0.15181,
+      "ops_ci_high": 0.25715,
+      "ing_p25": 1343237,
+      "ing_p50": 2515730,
+      "ing_p75": 3993201,
+      "ing_p50_ci_low": 2366538,
+      "ing_p50_ci_high": 2625011,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.08628,
+          "td_ci_low": 0.07643,
+          "td_ci_high": 0.09726,
+          "inf_dane_prob": 0.26976,
+          "ing_p50": 2249315
+        },
+        "73": {
+          "td_prob": 0.1182,
+          "td_ci_low": 0.10591,
+          "td_ci_high": 0.13171,
+          "inf_dane_prob": 0.25977,
+          "ing_p50": 2215487
+        },
+        "63": {
+          "td_prob": 0.09187,
+          "td_ci_low": 0.08192,
+          "td_ci_high": 0.10288,
+          "inf_dane_prob": 0.19999,
+          "ing_p50": 2181978
+        },
+        "19": {
+          "td_prob": 0.09679,
+          "td_ci_low": 0.08635,
+          "td_ci_high": 0.10835,
+          "inf_dane_prob": 0.3749,
+          "ing_p50": 1874694
+        },
+        "50": {
+          "td_prob": 0.06923,
+          "td_ci_low": 0.06104,
+          "td_ci_high": 0.07843,
+          "inf_dane_prob": 0.2683,
+          "ing_p50": 2298918
+        },
+        "20": {
+          "td_prob": 0.09029,
+          "td_ci_low": 0.07996,
+          "td_ci_high": 0.10181,
+          "inf_dane_prob": 0.43276,
+          "ing_p50": 1864879
+        }
+      }
+    },
+    {
+      "sexo": "Mujer",
+      "grupo_edad": "55+",
+      "nivel_edu": "Universitaria/Posgrado",
+      "jefe_hogar": "Jefe",
+      "support_n_ft": 87,
+      "support_n_oci": 85,
+      "support_n_dsi": 2,
+      "support_neff_dsi": 1.9,
+      "support_flag": "modelo_parametrico",
+      "td_prob": 0.04501,
+      "td_ci_low": 0.03406,
+      "td_ci_high": 0.05926,
+      "td_cve_pct": 14.13,
+      "inf_dane_prob": 0.17711,
+      "inf_dane_ci_low": 0.15278,
+      "inf_dane_ci_high": 0.20439,
+      "inf_ss_prob": 0.1548,
+      "inf_ss_ci_low": 0.13172,
+      "inf_ss_ci_high": 0.18109,
+      "ops_prob": 0.19604,
+      "ops_ci_low": 0.1517,
+      "ops_ci_high": 0.24954,
+      "ing_p25": 1399167,
+      "ing_p50": 2555317,
+      "ing_p75": 4051860,
+      "ing_p50_ci_low": 2413835,
+      "ing_p50_ci_high": 2656425,
+      "city_mirror": {
+        "41": {
+          "td_prob": 0.04922,
+          "td_ci_low": 0.04341,
+          "td_ci_high": 0.05577,
+          "inf_dane_prob": 0.25624,
+          "ing_p50": 2386031
+        },
+        "73": {
+          "td_prob": 0.06846,
+          "td_ci_low": 0.06095,
+          "td_ci_high": 0.07683,
+          "inf_dane_prob": 0.24659,
+          "ing_p50": 2350147
+        },
+        "63": {
+          "td_prob": 0.05255,
+          "td_ci_low": 0.04658,
+          "td_ci_high": 0.05923,
+          "inf_dane_prob": 0.18906,
+          "ing_p50": 2314601
+        },
+        "19": {
+          "td_prob": 0.0555,
+          "td_ci_low": 0.04925,
+          "td_ci_high": 0.06249,
+          "inf_dane_prob": 0.3587,
+          "ing_p50": 1988640
+        },
+        "50": {
+          "td_prob": 0.03918,
+          "td_ci_low": 0.03443,
+          "td_ci_high": 0.04457,
+          "inf_dane_prob": 0.25483,
+          "ing_p50": 2438649
+        },
+        "20": {
+          "td_prob": 0.05161,
+          "td_ci_low": 0.04544,
+          "td_ci_high": 0.05857,
+          "inf_dane_prob": 0.41573,
+          "ing_p50": 1978229
+        }
+      }
+    }
+  ]
+}

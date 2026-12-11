@@ -1,0 +1,96 @@
+:root {
+  /* Paleta observatorio diurno — papel mineral + pizarra río Magdalena */
+  --ground: #f5f6f3;
+  --surface: #ffffff;
+  --surface-subtle: #eff2ee;
+  --surface-tint-neiva: #edf4f7;
+  --surface-tint-alert: #fdf3ee;
+  --surface-tint-peer: #faf4e8;
+
+  /* Cabecera institucional */
+  --masthead-bg: #12262f;
+  --masthead-ink: #f4f7f8;
+  --masthead-muted: #b6c7cf;
+  --masthead-rule: #c68b2c;
+
+  /* Tintas y contraste WCAG AA >= 4.5:1 */
+  --ink: #111c21;
+  --ink-secondary: #3c4d55;
+  --ink-muted: #586a72;
+
+  /* Bordes */
+  --border: #d7deda;
+  --border-strong: #b6c2bc;
+  --border-alert: #e3b4a2;
+
+  /* Acentos de datos (contraste WCAG AA >= 4.5:1 sobre fondos claros) */
+  --accent-neiva: #195872;
+  --accent-neiva-dark: #103e52;
+  --accent-peer: #b07319;
+  --accent-peer-text: #7e4b08;
+  --accent-alert: #9a3219;
+  --accent-formal: #1d664e;
+  --accent-slate: #64757d;
+
+  /* Tipografía */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radios y sombras sobrias */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-sheet: 0 1px 2px rgba(17, 28, 33, 0.04), 0 4px 12px rgba(17, 28, 33, 0.03);
+  --shadow-modal: 0 16px 40px rgba(17, 28, 33, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  accent-color: var(--accent-neiva);
+}
+
+::selection {
+  background-color: #d3e5ed;
+  color: #0d242e;
+}
+
+a {
+  color: var(--accent-neiva);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-neiva-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-neiva);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

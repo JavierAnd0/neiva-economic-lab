@@ -1,0 +1,20 @@
+# Datos crudos y procesados pesados
+data/raw/*
+data/raw/geih_zips/
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema y editor
+.DS_Store
+.env
+
+# Frontend estático (web/src/data/*.json sí se versiona)
+web/node_modules/
+web/dist/
