@@ -184,7 +184,8 @@ def find_module_files(month_dir: Path) -> dict[str, Path]:
     for path in csv_files:
         norm = normalize_text(path.name)
         for key, needle in targets.items():
-            if norm.startswith(needle):
+            matched = (needle in norm) if key == "cg" else norm.startswith(needle)
+            if matched:
                 mapping[key] = path
                 break
     missing = [k for k in targets if k not in mapping]

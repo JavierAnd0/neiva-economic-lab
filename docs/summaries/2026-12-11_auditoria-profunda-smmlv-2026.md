@@ -1,0 +1,25 @@
+# Resumen: Ingesta de Abril 2026 (`geih_2026_9m.parquet`) y Auditoría Econométrica Profunda del Choque SMMLV 2026
+
+## 1. Qué se hizo
+
+- **Integración de `Abril 2026.zip` y regeneración de 9 meses (`Ene–Sep 2026`):**
+  - Se extrajo `Abril 2026.zip` en `data/raw/geih/2026_04/` (8 CSVs, 51,48 MB, gitignored).
+  - Se ajustó `find_module_files` en [build_geih_parquet.py](file:///Users/javier/neiva-economic-lab/src/etl/build_geih_parquet.py) para tolerar el prefijo `"Capítulos de "` que DANE incluyó en el archivo de Características Generales de abril 2026 (`Capítulos de características generales...CSV`) sin tocar `data/raw/`.
+  - Se generó `data/processed/geih_2026_9m.parquet` (**600.275 filas × 77 columnas**, 10,95 MB, **0 discrepancias de esquema** entre los 9 meses y paridad exacta 77/77 frente a `geih_2025_anual.parquet`) y se eliminó el intermedio obsoleto `geih_2026_8m.parquet`.
+  - Se actualizó [analyze_smmlv_2026.py](file:///Users/javier/neiva-economic-lab/src/models/analyze_smmlv_2026.py) y se regeneró [analisis_choque_smmlv_2026.md](file:///Users/javier/neiva-economic-lab/docs/analisis_choque_smmlv_2026.md) sobre los 9 meses consecutivos (`Ene–Sep`, incluyendo `Q1`, `Q2` y `Q3` completos).
+- **Auditoría econométrica profunda (4 controles):**
+  - Script reproducible: [audit_smmlv_2026_deep.py](file:///Users/javier/neiva-economic-lab/src/models/audit_smmlv_2026_deep.py)
+  - Reporte completo: [auditoria_profunda_smmlv_2026.md](file:///Users/javier/neiva-economic-lab/docs/auditoria_profunda_smmlv_2026.md)
+  - **Control 1 (Privado no-OPS vs. Público/Educ./Salud/OPS en Neiva):** La caída de `-4,37 pp` en `Informal DANE Proxy` ($p < 0,0001$) **sí se sostiene** en el sector estrictamente privado no-OPS (`-2,94 pp`, EE = `1,13 pp`, $p = 0,0097$; en `Inf SS`: `-3,57 pp`, $p = 0,0016$). Por Kitagawa exacto, **52,8% (`-2,31 pp`)** proviene de formalización intra-sector privado no-OPS, **11,9% (`-0,52 pp`)** intra-público/educ./salud/OPS y **35,3% (`-1,54 pp`)** de recomposición hacia empleo público/OPS (`+3,39 pp` de peso).
+  - **Control 2 (Efecto composición en independientes informales de Neiva):** La caída incondicional de `-16,7%` (\$1.200.000 → \$1.000.000) responde en gran parte a recomposición y cola izquierda de horas: la mediana de `P6800` siguió en `40 h/sem`, pero `< 20 h/sem` saltó `+3,56 pp` ($p < 0,0001$), mayores `55+` subió `+5,38 pp` ($p < 0,0001$) y Construcción cayó `-5,45 pp` ($p < 0,0001$). El ingreso mediano por hora (`INGLABO / (P6800 * 4.33)`) cayó solo **-4,8%** (\$6.928 → \$6.598/h, $p = 0,0489$). En la regresión cuantílica (p50) de `ln(INGLABO)` (`n = 4.655`, `3.908` viviendas-año), `anio_2026` pasa de `-16,7%` ($p = 0,0061$) sin controles a **-4,6%** ($p = 0,0398$) con `P6800` + sexo + edad + educación + rama, y a **-2,0%** ($p = 0,3192$) usando `ln(P6800)`.
+  - **Control 3 (Espejo de las 6 ciudades):** El traspaso cercano al +23% en asalariados formales es generalizado en las 6 ciudades, pero **Neiva es un *outlier* en independientes informales**: mientras las 5 ciudades pares registraron variaciones nominales positivas (`+11,1%` en Armenia a `+38,9%` en Popayán) y saltos moderados en informales `< 0,95 SMMLV` (máximo `+3,44 pp` en Armenia), Neiva fue la única ciudad con caída nominal (`-16,7%`, $p = 0,0116$) y salto de `+12,29 pp` ($p < 0,0001$) en informales `< 0,95 SMMLV`.
+  - **Control 4 (Potencia de `Mujer × Técnica/Tecnológica`):** En el total ($n_{\text{FT},26} = 532$, $n_{\text{eff,DSI},26} = 54,7$), la caída de TD (**-8,46 pp**, IC 95% `[-13,45, -3,46] pp`, $p = 0,0009$, MDE 80% = `7,13 pp`) es estadísticamente robusta; en cambio, el alza en informalidad (`+5,54 pp`, $p = 0,1047$) y la subcelda **jóvenes 15–24** ($n_{\text{FT},26} = 74$, TD `-7,73 pp`, $p = 0,2572$, MDE 80% = `19,11 pp`) carecen de potencia suficiente para afirmarse como cambios concluyentes.
+- **Pruebas y bitácora:** Se actualizó `TestGeih2026ParquetIntegrity` a 9 meses en [test_geih_etl.py](file:///Users/javier/neiva-economic-lab/tests/test_geih_etl.py), se creó [test_audit_smmlv_2026.py](file:///Users/javier/neiva-economic-lab/tests/test_audit_smmlv_2026.py) y se actualizó [ai_log.md](file:///Users/javier/neiva-economic-lab/docs/ai_log.md).
+
+## 2. Cómo se hizo
+
+- **Extracción y ETL:** `extract_geih_zips.py` (fuera del sandbox solo para leer `~/Downloads/Abril 2026.zip`) y `build_geih_parquet.py --year 2026 --output data/processed/geih_2026_9m.parquet`.
+- **Inferencia econométrica:** Ventana exacta de 9 meses (`w_9m = FEX_C18 / 9.0`); EE conglomerados por `(MES, DIRECTORIO)` vía `clustered_ratio_se` (Taylor + verificación bootstrap `B = 1.000`), bootstrap conglomerado por vivienda para medianas (`B = 400`), y `fit_survey_quantreg` (`B = 200`, conglomerado por `(ANIO, MES, DIRECTORIO)`) con transformación exacta `(exp(beta) - 1) * 100`.
+- **Validaciones:**
+  - `.venv/bin/python -m unittest discover -s tests -v`: **34/34 OK** (`5.786s`).
+  - `git status -uall --short`: confirmado que ningún CSV crudo ni archivo `.parquet` es rastreado.

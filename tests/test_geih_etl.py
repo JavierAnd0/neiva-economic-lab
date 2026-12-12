@@ -30,7 +30,9 @@ from src.etl.build_geih_parquet import JOIN_KEYS, apply_cleaning_and_flags
 ROOT = Path(__file__).resolve().parents[1]
 Q4_PARQUET_PATH = ROOT / "data" / "processed" / "geih_2025_trim_oct_dic.parquet"
 ANNUAL_PARQUET_PATH = ROOT / "data" / "processed" / "geih_2025_anual.parquet"
+PARQUET_2026_9M_PATH = ROOT / "data" / "processed" / "geih_2026_9m.parquet"
 ALL_12_MONTHS = [f"{m:02d}" for m in range(1, 13)]
+MONTHS_2026_9M = [f"{m:02d}" for m in range(1, 10)]
 
 
 class TestGeihParquetIntegrity(unittest.TestCase):
@@ -128,6 +130,56 @@ class TestGeihAnnualParquetIntegrity(unittest.TestCase):
         df_q4 = pl.read_parquet(Q4_PARQUET_PATH)
         annual_q4 = self.df.filter(pl.col("MES").is_in(["10", "11", "12"]))
         self.assertEqual(df_q4.height, annual_q4.height)
+
+
+class TestGeih2026ParquetIntegrity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not PARQUET_2026_9M_PATH.exists():
+            raise FileNotFoundError(f"Parquet 2026 (9m) no encontrado: {PARQUET_2026_9M_PATH}")
+        cls.df = pl.read_parquet(PARQUET_2026_9M_PATH)
+
+    def test_nine_consecutive_months_present(self) -> None:
+        months = sorted(self.df["MES"].unique().to_list())
+        self.assertEqual(months, MONTHS_2026_9M)
+
+    def test_global_key_uniqueness_2026(self) -> None:
+        n_unique = self.df.select(JOIN_KEYS).unique().height
+        self.assertEqual(n_unique, self.df.height)
+
+    def test_zero_overlap_and_exact_identities_each_month_2026(self) -> None:
+        for mes in MONTHS_2026_9M:
+            sub = self.df.filter(pl.col("MES") == mes)
+            self.assertGreater(sub.height, 50000, f"Conteo anormalmente bajo en 2026_{mes}")
+            overlap = int(((sub["OCI"] == 1) & (sub["DSI"] == 1)).sum())
+            bad_ft = int(((sub["OCI"] + sub["DSI"]) != sub["FT"]).sum())
+            bad_pet = int(((sub["FT"] + sub["FFT"]) != sub["PET"]).sum())
+            self.assertEqual(overlap, 0, f"Solapamiento OCI/DSI en 2026_{mes}")
+            self.assertEqual(bad_ft, 0, f"Fallo OCI + DSI == FT en 2026_{mes}")
+            self.assertEqual(bad_pet, 0, f"Fallo FT + FFT == PET en 2026_{mes}")
+
+    def test_p7250_nsni_cleaned_2026(self) -> None:
+        ge_998 = int((self.df["P7250"] >= 998).fill_null(False).sum())
+        self.assertEqual(ge_998, 0)
+
+    def test_inglabo_unpaid_family_workers_2026(self) -> None:
+        unpaid = self.df.filter((pl.col("OCI") == 1) & (pl.col("P6430") == 6))
+        self.assertGreater(unpaid.height, 0)
+        self.assertEqual(unpaid["INGLABO"].null_count(), unpaid.height)
+        self.assertEqual(unpaid["inglabo_estado"].unique().to_list(), ["sin_remuneracion"])
+        self.assertEqual(unpaid["informal_dane_proxy"].unique().to_list(), [True])
+
+    def test_flags_and_ops_non_null_on_oci_and_null_otherwise_2026(self) -> None:
+        oci = self.df.filter(pl.col("OCI") == 1)
+        non_oci = self.df.filter(pl.col("OCI") == 0)
+        for col in ("informal_ss", "informal_dane_proxy", "es_ops_independiente"):
+            self.assertEqual(oci[col].null_count(), 0, f"Nulos inesperados en {col} para OCI==1")
+            self.assertEqual(non_oci[col].null_count(), non_oci.height, f"No nulos en {col} para OCI==0")
+
+    def test_schema_parity_with_2025_annual(self) -> None:
+        schema_2025 = pl.read_parquet_schema(ANNUAL_PARQUET_PATH)
+        schema_2026 = pl.read_parquet_schema(PARQUET_2026_9M_PATH)
+        self.assertEqual(schema_2026, schema_2025)
 
 
 class TestGeihCleaningRulesUnit(unittest.TestCase):
