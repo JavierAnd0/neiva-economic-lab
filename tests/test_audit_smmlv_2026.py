@@ -14,10 +14,16 @@ Verifica las identidades matemáticas y cobertura de los 4 controles en
 
 from __future__ import annotations
 
+import json
 import math
 import unittest
+from pathlib import Path
 
 from src.models.audit_smmlv_2026_deep import run_full_audit
+
+ROOT = Path(__file__).resolve().parents[1]
+JSON_2026_PATH = ROOT / "web" / "src" / "data" / "choque_smmlv_2026.json"
+AUDIT_MD_PATH = ROOT / "docs" / "auditoria_profunda_smmlv_2026.md"
 
 
 class TestAuditSmmlv2026Deep(unittest.TestCase):
@@ -98,6 +104,87 @@ class TestAuditSmmlv2026Deep(unittest.TestCase):
             self.assertLess(row["td"]["diff_pp"], row["td"]["ci_high"])
             self.assertTrue(0.0 <= row["td"]["p_val"] <= 1.0)
             self.assertTrue(0.0 <= row["inf_dane"]["p_val"] <= 1.0)
+
+
+class TestChoqueSmmlv2026Json(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not JSON_2026_PATH.exists():
+            raise FileNotFoundError(f"JSON v0.2 no encontrado: {JSON_2026_PATH}")
+        cls.data = json.loads(JSON_2026_PATH.read_text(encoding="utf-8"))
+        cls.md_text = AUDIT_MD_PATH.read_text(encoding="utf-8")
+
+    def test_schema_structure_and_no_microdata(self) -> None:
+        required_top = {
+            "metadata",
+            "neiva_macro",
+            "kitagawa",
+            "wage_fracture",
+            "peer_cities",
+            "mujer_tecnica",
+        }
+        self.assertTrue(required_top.issubset(set(self.data.keys())))
+        self.assertEqual(self.data["metadata"]["version"], "0.2")
+        self.assertEqual(len(self.data["metadata"]["months"]), 9)
+        self.assertEqual(len(self.data["peer_cities"]), 6)
+        self.assertEqual(len(self.data["wage_fracture"]["segments"]), 3)
+        self.assertEqual(len(self.data["wage_fracture"]["informal_indep_composition"]["quantreg_p50"]), 5)
+        self.assertEqual(len(self.data["mujer_tecnica"]), 3)
+        # Asegurar que no haya columnas de microdatos personales
+        raw_str = json.dumps(self.data)
+        for forbidden in ("DIRECTORIO", "SECUENCIA_P", "ORDEN"):
+            # DIRECTORIO solo puede aparecer en variance_note metodológica
+            if forbidden != "DIRECTORIO":
+                self.assertNotIn(forbidden, raw_str)
+
+    def test_kitagawa_and_power_flags_in_json(self) -> None:
+        kd = self.data["kitagawa"]["decomposition_dane"]
+        self.assertAlmostEqual(
+            kd["intra_priv_pp"] + kd["intra_pub_pp"] + kd["recomb_pp"],
+            kd["total_diff_pp"],
+            places=2,
+        )
+        # Neiva es único outlier negativo en independientes informales
+        outliers = [c["area"] for c in self.data["peer_cities"] if c["is_outlier_indep_informal"]]
+        self.assertEqual(outliers, ["41"])
+
+        mt_by_id = {m["id"]: m for m in self.data["mujer_tecnica"]}
+        self.assertTrue(mt_by_id["total"]["td"]["has_sufficient_power"])
+        self.assertFalse(mt_by_id["total"]["inf_dane"]["has_sufficient_power"])
+        self.assertFalse(mt_by_id["jovenes_15_24"]["td"]["has_sufficient_power"])
+        self.assertFalse(mt_by_id["jovenes_15_24"]["inf_dane"]["has_sufficient_power"])
+
+    def test_exact_consistency_against_audit_markdown(self) -> None:
+        nm = self.data["neiva_macro"]
+        kd = self.data["kitagawa"]["decomposition_dane"]
+        priv = self.data["kitagawa"]["segments"]["privado_no_ops"]
+        wf = self.data["wage_fracture"]
+        comp = wf["informal_indep_composition"]
+        qr = {m["id"]: m for m in comp["quantreg_p50"]}
+        mt = {m["id"]: m for m in self.data["mujer_tecnica"]}
+
+        expected_snippets = [
+            f"{nm['inf_dane']['diff_pp']:+.2f} pp",
+            f"{priv['inf_dane']['diff_pp']:+.2f} pp",
+            f"{kd['share_intra_priv_pct']:.1f}%",
+            f"{kd['share_recomb_pct']:.1f}%",
+            f"{wf['segments'][2]['dpct']:+.1f}%",
+            f"{comp['hourly_all']['dpct_p50']:+.1f}%",
+            f"{qr['M2']['pct_effect']:+.1f}%",
+            f"{qr['M2b']['pct_effect']:+.1f}%",
+            f"{nm['inf_lt095']['diff_pp']:+.2f} pp",
+            f"{mt['total']['td']['diff_pp']:+.2f} pp",
+            f"{mt['total']['td']['p_val']:.4f}",
+            f"{mt['total']['inf_dane']['p_val']:.4f}",
+            f"{mt['jovenes_15_24']['td']['p_val']:.4f}",
+            f"{mt['jovenes_15_24']['td']['mde_80_pp']:.2f} pp",
+        ]
+        for snippet in expected_snippets:
+            self.assertIn(
+                snippet,
+                self.md_text,
+                f"Discrepancia entre JSON y auditoria_profunda_smmlv_2026.md: falta '{snippet}'",
+            )
 
 
 if __name__ == "__main__":

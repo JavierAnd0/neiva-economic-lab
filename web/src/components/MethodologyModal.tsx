@@ -123,9 +123,46 @@ export function MethodologyModal({ open, onClose, metadata }: MethodologyModalPr
         </div>
 
         <div className="modal-section">
+          <h3>Auditoría Choque SMMLV 2026 (Ene–Sep 2025 vs. 2026)</h3>
+          <ul>
+            <li>
+              <strong>Ventana exacta de 9 meses consecutivos:</strong> compara{" "}
+              <span className="mono">Ene–Sep 2025</span> contra{" "}
+              <span className="mono">Ene–Sep 2026</span> (Q1, Q2 y Q3 completos;{" "}
+              <span className="mono">600,275</span> registros nacionales en 2026 con paridad exacta
+              de 77/77 columnas frente a 2025) usando <span className="mono">w_9m = FEX_C18 / 9</span>{" "}
+              para eliminar sesgos estacionales.
+            </li>
+            <li>
+              <strong>Descomposición exacta de Kitagawa:</strong> particiona el 100% de ocupados de
+              Neiva en <em>Público + Educación + Salud + OPS</em> (<span className="mono">P6430 == 2</span>,{" "}
+              <span className="mono">RAMA2D_R4 ∈ 84..88</span> o <span className="mono">es_ops_independiente</span>)
+              frente a <em>Privado estricto no-OPS</em>, separando exactamente el cambio intra-sector
+              del efecto de recomposición de pesos.
+            </li>
+            <li>
+              <strong>Control de composición salarial (QuantReg p50):</strong> regresión cuantílica
+              ponderada sobre <span className="mono">ln(INGLABO)</span> (<span className="mono">n = 4,655</span>{" "}
+              independientes/patronos informales en Neiva, 2025 + 2026) con bootstrap conglomerado por
+              vivienda-año <span className="mono">(ANIO, MES, DIRECTORIO)</span> (B = 200) y
+              transformación exacta <span className="mono">(exp(β) - 1) × 100</span>, controlando por
+              horas (<span className="mono">P6800</span> y <span className="mono">ln P6800</span>), sexo,
+              edad, educación y rama CIIU. Las medianas de las 6 ciudades usan bootstrap conglomerado por{" "}
+              <span className="mono">(MES, DIRECTORIO)</span> (B = 400).
+            </li>
+            <li>
+              <strong>Potencia estadística y MDE 80%:</strong> para evitar sobreinterpretar subceldas
+              con muestra reducida (como <em>Mujer × Técnica/Tecnológica</em> jóvenes 15–24), solo se
+              clasifica un cambio como robusto cuando <span className="mono">p &lt; 0.05</span> y{" "}
+              <span className="mono">|Δ| ≥ MDE 80%</span> (<span className="mono">2.80 × EE_diff</span>).
+            </li>
+          </ul>
+        </div>
+
+        <div className="modal-section">
           <h3>Reproducibilidad y código abierto</h3>
           <p>
-            El ETL, el diccionario verificado, las 23 pruebas automatizadas y los scripts de
+            El ETL, el diccionario verificado, las 37 pruebas automatizadas y los scripts de
             estimación viven en el repositorio{" "}
             {REPO_URL ? (
               <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
@@ -135,9 +172,10 @@ export function MethodologyModal({ open, onClose, metadata }: MethodologyModalPr
               <strong>neiva-economic-lab</strong>
             )}{" "}
             (<span className="mono">src/etl/build_geih_parquet.py</span>,{" "}
-            <span className="mono">src/models/train_labor_models.py</span> y{" "}
-            <span className="mono">docs/modelos_econometricos_m1.md</span>). Esta aplicación web es
-            100% estática y solo embebe agregados estadísticos precalculados (cero microdatos
+            <span className="mono">src/models/train_labor_models.py</span>,{" "}
+            <span className="mono">src/models/audit_smmlv_2026_deep.py</span> y{" "}
+            <span className="mono">src/models/export_smmlv_2026_json.py</span>). Esta aplicación web
+            es 100% estática y solo embebe agregados estadísticos precalculados (cero microdatos
             personales).
           </p>
         </div>

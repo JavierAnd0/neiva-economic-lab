@@ -15,6 +15,7 @@ interface RealityCardsProps {
   metadata: OraculoMetadata;
   cityBenchmarks: CityBenchmark[];
   viewMode: ViewMode;
+  onOpenSmmlv2026: () => void;
 }
 
 type MirrorMetric = "td" | "inf" | "ing";
@@ -47,6 +48,7 @@ export function RealityCards({
   metadata,
   cityBenchmarks,
   viewMode,
+  onOpenSmmlv2026,
 }: RealityCardsProps) {
   const [mirrorMetric, setMirrorMetric] = useState<MirrorMetric>("td");
   const isTech = viewMode === "tecnica";
@@ -492,11 +494,16 @@ export function RealityCards({
           </div>
         </div>
 
-        <p className="smmlv-note">
-          Cifras observadas de la GEIH Anual 2025 en pesos de 2025 (SMMLV: $1.423.500). En 2026 el
-          salario mínimo subió 23% a $1.750.905; no ajustamos estos valores automáticamente porque
-          cerca de la mitad del empleo en Neiva es informal y no recibe ese aumento por decreto.
-        </p>
+        <div className="smmlv-note">
+          <p style={{ margin: 0 }}>
+            Cifras observadas de la GEIH Anual 2025 en pesos de 2025 (SMMLV: $1.423.500). En 2026 el
+            salario mínimo subió 23% a $1.750.905; no ajustamos estos valores automáticamente porque
+            cerca de la mitad del empleo en Neiva es informal y no recibe ese aumento por decreto.
+          </p>
+          <button type="button" className="smmlv-cta-btn" onClick={onOpenSmmlv2026}>
+            Ver qué pasó realmente en Ene–Sep 2026 →
+          </button>
+        </div>
 
         <div className="context-grid">
           <div className="context-col">

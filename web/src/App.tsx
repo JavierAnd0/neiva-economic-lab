@@ -1,21 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen } from "lucide-react";
 import rawPayload from "./data/oraculo_laboral_neiva_2025.json";
+import rawShock2026 from "./data/choque_smmlv_2026.json";
 import {
+  ChoqueSmmlv2026Payload,
   EdadOption,
   EduOption,
   JefeOption,
   OraculoPayload,
   PeerCityCode,
   SexoOption,
+  TabId,
   ViewMode,
 } from "./types";
 import { ProfileSidebar } from "./components/ProfileSidebar";
 import { PrecisionRibbon } from "./components/PrecisionRibbon";
 import { RealityCards } from "./components/RealityCards";
+import { SmmlvShock2026View } from "./components/SmmlvShock2026View";
 import { MethodologyModal } from "./components/MethodologyModal";
 
 const payload = rawPayload as unknown as OraculoPayload;
+const shock2026 = rawShock2026 as unknown as ChoqueSmmlv2026Payload;
 
 const EDU_FROM_PARAM: Record<string, EduOption> = {
   basica: "Básica o menos",
@@ -57,7 +62,10 @@ function readInitialState() {
   const vistaParam = params.get("vista");
   const viewMode: ViewMode = vistaParam === "tecnica" ? "tecnica" : "ciudadana";
 
-  return { sexo, edad, edu, jefe, peerCity, viewMode };
+  const tabParam = params.get("tab");
+  const activeTab: TabId = tabParam === "smmlv2026" ? "smmlv2026" : "oraculo";
+
+  return { sexo, edad, edu, jefe, peerCity, viewMode, activeTab };
 }
 
 export function App() {
@@ -68,20 +76,29 @@ export function App() {
   const [jefe, setJefe] = useState<JefeOption>(initial.jefe);
   const [peerCity, setPeerCity] = useState<PeerCityCode>(initial.peerCity);
   const [viewMode, setViewMode] = useState<ViewMode>(initial.viewMode);
+  const [activeTab, setActiveTab] = useState<TabId>(initial.activeTab);
   const [modalOpen, setModalOpen] = useState(false);
   const modalTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams();
-    params.set("sexo", sexo === "Hombre" ? "H" : "M");
-    params.set("edad", edad);
-    params.set("edu", EDU_TO_PARAM[edu]);
-    params.set("jefe", jefe === "Jefe" ? "1" : "0");
-    params.set("par", peerCity);
+    params.set("tab", activeTab);
+    if (activeTab === "oraculo") {
+      params.set("sexo", sexo === "Hombre" ? "H" : "M");
+      params.set("edad", edad);
+      params.set("edu", EDU_TO_PARAM[edu]);
+      params.set("jefe", jefe === "Jefe" ? "1" : "0");
+      params.set("par", peerCity);
+    }
     params.set("vista", viewMode);
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [sexo, edad, edu, jefe, peerCity, viewMode]);
+  }, [activeTab, sexo, edad, edu, jefe, peerCity, viewMode]);
+
+  const handleOpenSmmlv2026 = () => {
+    setActiveTab("smmlv2026");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const activeProfile = useMemo(() => {
     const match = payload.profiles.find(
@@ -147,65 +164,110 @@ export function App() {
         </div>
       </header>
 
-      <main className="workspace">
-        <ProfileSidebar
-          sexo={sexo}
-          edad={edad}
-          edu={edu}
-          jefe={jefe}
-          peerCity={peerCity}
-          viewMode={viewMode}
-          profile={activeProfile}
-          onSexoChange={setSexo}
-          onEdadChange={setEdad}
-          onEduChange={setEdu}
-          onJefeChange={setJefe}
-          onPeerCityChange={setPeerCity}
-          onApplyPreset={(preset) => {
-            setSexo(preset.sexo);
-            setEdad(preset.edad);
-            setEdu(preset.edu);
-            setJefe(preset.jefe);
-          }}
-        />
-
-        <div className="canvas">
-          <PrecisionRibbon
-            profile={activeProfile}
-            metadata={payload.metadata}
-            viewMode={viewMode}
-          />
-
-          <RealityCards
-            profile={activeProfile}
-            peerCity={peerCity}
-            metadata={payload.metadata}
-            cityBenchmarks={payload.city_benchmarks}
-            viewMode={viewMode}
-          />
-
-          <footer className="footer-rigor">
-            <p style={{ margin: 0 }}>
-              <strong>Rigor y transparencia:</strong>{" "}
-              {viewMode === "ciudadana"
-                ? "Estimaciones construidas con los 12 meses de la encuesta oficial GEIH 2025 del DANE. Los márgenes de error son aproximados (agrupados por vivienda) y muestran tendencias del mercado, no causas ni predicciones individuales."
-                : `${payload.metadata.variance_note} ${payload.metadata.informality_note}`}
-            </p>
-            <div className="footer-links">
-              <button
-                type="button"
-                className="btn-link"
-                onClick={(e) => handleOpenModal(e.currentTarget)}
-              >
-                Abrir ficha metodológica completa
-              </button>
-              <span className="mono">
-                neiva-economic-lab · Módulo 1 (GEIH DANE 2025)
-              </span>
-            </div>
-          </footer>
+      <nav className="tabbar" aria-label="Módulos del observatorio">
+        <div className="tabbar-inner" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-oraculo"
+            aria-selected={activeTab === "oraculo"}
+            aria-controls="panel-oraculo"
+            className="tabbar-btn"
+            onClick={() => setActiveTab("oraculo")}
+          >
+            <span className="tabbar-label">Oráculo Laboral 2025</span>
+            <span className="tabbar-meta">64 perfiles · 12 meses</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-smmlv2026"
+            aria-selected={activeTab === "smmlv2026"}
+            aria-controls="panel-smmlv2026"
+            className="tabbar-btn"
+            onClick={() => setActiveTab("smmlv2026")}
+          >
+            <span className="tabbar-label">Choque SMMLV 2026 (Ene–Sep)</span>
+            <span className="tabbar-meta">Auditoría +23% · 6 ciudades</span>
+          </button>
         </div>
-      </main>
+      </nav>
+
+      {activeTab === "oraculo" ? (
+        <main className="workspace" id="panel-oraculo" role="tabpanel" aria-labelledby="tab-btn-oraculo">
+          <ProfileSidebar
+            sexo={sexo}
+            edad={edad}
+            edu={edu}
+            jefe={jefe}
+            peerCity={peerCity}
+            viewMode={viewMode}
+            profile={activeProfile}
+            onSexoChange={setSexo}
+            onEdadChange={setEdad}
+            onEduChange={setEdu}
+            onJefeChange={setJefe}
+            onPeerCityChange={setPeerCity}
+            onApplyPreset={(preset) => {
+              setSexo(preset.sexo);
+              setEdad(preset.edad);
+              setEdu(preset.edu);
+              setJefe(preset.jefe);
+            }}
+          />
+
+          <div className="canvas">
+            <PrecisionRibbon
+              profile={activeProfile}
+              metadata={payload.metadata}
+              viewMode={viewMode}
+            />
+
+            <RealityCards
+              profile={activeProfile}
+              peerCity={peerCity}
+              metadata={payload.metadata}
+              cityBenchmarks={payload.city_benchmarks}
+              viewMode={viewMode}
+              onOpenSmmlv2026={handleOpenSmmlv2026}
+            />
+
+            <footer className="footer-rigor">
+              <p style={{ margin: 0 }}>
+                <strong>Rigor y transparencia:</strong>{" "}
+                {viewMode === "ciudadana"
+                  ? "Estimaciones construidas con los 12 meses de la encuesta oficial GEIH 2025 del DANE. Los márgenes de error son aproximados (agrupados por vivienda) y muestran tendencias del mercado, no causas ni predicciones individuales."
+                  : `${payload.metadata.variance_note} ${payload.metadata.informality_note}`}
+              </p>
+              <div className="footer-links">
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={(e) => handleOpenModal(e.currentTarget)}
+                >
+                  Abrir ficha metodológica completa
+                </button>
+                <span className="mono">
+                  neiva-economic-lab · Módulo 1 (GEIH DANE 2025)
+                </span>
+              </div>
+            </footer>
+          </div>
+        </main>
+      ) : (
+        <main
+          className="shock-workspace"
+          id="panel-smmlv2026"
+          role="tabpanel"
+          aria-labelledby="tab-btn-smmlv2026"
+        >
+          <SmmlvShock2026View
+            data={shock2026}
+            viewMode={viewMode}
+            onOpenModal={(el) => handleOpenModal(el)}
+          />
+        </main>
+      )}
 
       <MethodologyModal
         open={modalOpen}

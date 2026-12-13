@@ -1,0 +1,1307 @@
+{
+  "metadata": {
+    "version": "0.2",
+    "source": "GEIH DANE — Microdatos oficiales Ene–Sep 2025 vs. Ene–Sep 2026 (9 meses consecutivos, w_9m = FEX_C18 / 9)",
+    "window": "Ene–Sep (9 meses consecutivos)",
+    "months": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    "smmlv_2025": 1423500,
+    "smmlv_2026": 1750905,
+    "smmlv_pct_change": 23.0,
+    "variance_note": "Errores estándar conglomerados por vivienda (MES, DIRECTORIO) dentro de cada año y por (ANIO, MES, DIRECTORIO) en regresiones cuantílicas agrupadas (B = 200). Constituyen una cota inferior de la varianza (estimación ligeramente optimista frente al diseño multietápico completo del DANE).",
+    "causal_disclaimer": "Comparaciones interanuales descriptivas y de descomposición sobre cortes transversales repetidos de la GEIH; no constituyen identificación causal del decreto del salario mínimo.",
+    "power_rule": "Se clasifica como cambio con potencia estadística robusta únicamente cuando p < 0.05 y |Δ| >= MDE 80% (2.80 × EE_diff)."
+  },
+  "neiva_macro": {
+    "td": {
+      "est_25": 9.46,
+      "est_26": 9.19,
+      "diff_pp": -0.27,
+      "se_diff": 0.52,
+      "ci_low": -1.28,
+      "ci_high": 0.74,
+      "z": -0.52,
+      "p_val": 0.602111
+    },
+    "tgp": {
+      "est_25": 58.43,
+      "est_26": 62.13,
+      "diff_pp": 3.69,
+      "se_diff": 0.65,
+      "ci_low": 2.41,
+      "ci_high": 4.97,
+      "z": 5.64,
+      "p_val": 0.0
+    },
+    "to": {
+      "est_25": 52.91,
+      "est_26": 56.42,
+      "diff_pp": 3.51,
+      "se_diff": 0.65,
+      "ci_low": 2.24,
+      "ci_high": 4.78,
+      "z": 5.4,
+      "p_val": 0.0
+    },
+    "inf_dane": {
+      "est_25": 51.19,
+      "est_26": 46.82,
+      "diff_pp": -4.37,
+      "se_diff": 1.04,
+      "ci_low": -6.41,
+      "ci_high": -2.32,
+      "z": -4.18,
+      "p_val": 2.9e-05
+    },
+    "inf_ss": {
+      "est_25": 51.19,
+      "est_26": 46.64,
+      "diff_pp": -4.56,
+      "se_diff": 1.06,
+      "ci_low": -6.64,
+      "ci_high": -2.48,
+      "z": -4.3,
+      "p_val": 1.7e-05
+    },
+    "ops": {
+      "est_25": 5.14,
+      "est_26": 7.07,
+      "diff_pp": 1.93,
+      "se_diff": 0.47,
+      "ci_low": 1.02,
+      "ci_high": 2.85,
+      "z": 4.14,
+      "p_val": 3.5e-05
+    },
+    "inf_lt095": {
+      "est_25": 59.27,
+      "est_26": 71.55,
+      "diff_pp": 12.29,
+      "se_diff": 1.35,
+      "ci_low": 9.64,
+      "ci_high": 14.93,
+      "z": 9.1,
+      "p_val": 0.0
+    },
+    "med_ing_25": 1424500,
+    "med_ing_26": 1750905,
+    "med_ing_dpct": 22.9,
+    "mean_ing_25": 1905376,
+    "mean_ing_26": 2357370,
+    "mean_ing_dpct": 23.7,
+    "oci_25": 142990,
+    "oci_26": 153876,
+    "clusters_25": 5848,
+    "clusters_26": 5813,
+    "quarters": [
+      {
+        "id": "Q1",
+        "label": "Q1 (Ene–Mar)",
+        "td_25": 9.48,
+        "td_26": 9.06,
+        "td_dpp": -0.42,
+        "inf_dane_25": 52.03,
+        "inf_dane_26": 45.12,
+        "inf_dane_dpp": -6.91,
+        "ops_25": 3.96,
+        "ops_26": 7.83,
+        "med_ing_25": 1423500,
+        "med_ing_26": 1750905,
+        "med_ing_dpct": 23.0
+      },
+      {
+        "id": "Q2",
+        "label": "Q2 (Abr–Jun)",
+        "td_25": 9.47,
+        "td_26": 7.96,
+        "td_dpp": -1.51,
+        "inf_dane_25": 49.26,
+        "inf_dane_26": 48.62,
+        "inf_dane_dpp": -0.64,
+        "ops_25": 5.92,
+        "ops_26": 6.56,
+        "med_ing_25": 1500000,
+        "med_ing_26": 1750905,
+        "med_ing_dpct": 16.7
+      },
+      {
+        "id": "Q3",
+        "label": "Q3 (Jul–Sep)",
+        "td_25": 9.42,
+        "td_26": 10.48,
+        "td_dpp": 1.05,
+        "inf_dane_25": 52.25,
+        "inf_dane_26": 46.64,
+        "inf_dane_dpp": -5.61,
+        "ops_25": 5.54,
+        "ops_26": 6.86,
+        "med_ing_25": 1424500,
+        "med_ing_26": 1750905,
+        "med_ing_dpct": 22.9
+      }
+    ]
+  },
+  "kitagawa": {
+    "segments": {
+      "total": {
+        "label": "Total Neiva (OCI)",
+        "n25": 6546,
+        "n26": 6871,
+        "oci_25": 142990,
+        "oci_26": 153876,
+        "oci_dpct": 7.6,
+        "share_25": 100.0,
+        "share_26": 100.0,
+        "share_dpp": 0.0,
+        "inf_dane": {
+          "est_25": 51.19,
+          "est_26": 46.82,
+          "diff_pp": -4.37,
+          "se_diff": 1.04,
+          "ci_low": -6.41,
+          "ci_high": -2.32,
+          "z": -4.18,
+          "p_val": 2.9e-05
+        },
+        "inf_ss": {
+          "est_25": 51.19,
+          "est_26": 46.64,
+          "diff_pp": -4.56,
+          "se_diff": 1.06,
+          "ci_low": -6.64,
+          "ci_high": -2.48,
+          "z": -4.3,
+          "p_val": 1.7e-05
+        },
+        "med_25": 1424500,
+        "med_26": 1750905,
+        "med_dpct": 22.9
+      },
+      "publico_ops": {
+        "label": "Público + Educ. + Salud + OPS",
+        "n25": 1306,
+        "n26": 1613,
+        "oci_25": 28256,
+        "oci_26": 35627,
+        "oci_dpct": 26.1,
+        "share_25": 19.8,
+        "share_26": 23.2,
+        "share_dpp": 3.39,
+        "inf_dane": {
+          "est_25": 14.51,
+          "est_26": 12.09,
+          "diff_pp": -2.41,
+          "se_diff": 1.39,
+          "ci_low": -5.14,
+          "ci_high": 0.32,
+          "z": -1.73,
+          "p_val": 0.082958
+        },
+        "inf_ss": {
+          "est_25": 7.21,
+          "est_26": 7.4,
+          "diff_pp": 0.19,
+          "se_diff": 1.06,
+          "ci_low": -1.88,
+          "ci_high": 2.26,
+          "z": 0.18,
+          "p_val": 0.858907
+        },
+        "med_25": 2500000,
+        "med_26": 3000000,
+        "med_dpct": 20.0
+      },
+      "privado_no_ops": {
+        "label": "Privado estricto no-OPS",
+        "n25": 5240,
+        "n26": 5258,
+        "oci_25": 114734,
+        "oci_26": 118249,
+        "oci_dpct": 3.1,
+        "share_25": 80.2,
+        "share_26": 76.8,
+        "share_dpp": -3.39,
+        "inf_dane": {
+          "est_25": 60.22,
+          "est_26": 57.29,
+          "diff_pp": -2.94,
+          "se_diff": 1.13,
+          "ci_low": -5.16,
+          "ci_high": -0.71,
+          "z": -2.59,
+          "p_val": 0.009688
+        },
+        "inf_ss": {
+          "est_25": 62.03,
+          "est_26": 58.46,
+          "diff_pp": -3.57,
+          "se_diff": 1.13,
+          "ci_low": -5.79,
+          "ci_high": -1.35,
+          "z": -3.15,
+          "p_val": 0.001646
+        },
+        "med_25": 1423500,
+        "med_26": 1750000,
+        "med_dpct": 22.9
+      },
+      "privado_ampliado_sens": {
+        "label": "Sensibilidad: Privado excl. Gob.+OPS",
+        "n25": 5794,
+        "n26": 5895,
+        "oci_25": 126629,
+        "oci_26": 132133,
+        "oci_dpct": 4.3,
+        "share_25": 88.6,
+        "share_26": 85.9,
+        "share_dpp": -2.69,
+        "inf_dane": {
+          "est_25": 55.81,
+          "est_26": 52.44,
+          "diff_pp": -3.37,
+          "se_diff": 1.1,
+          "ci_low": -5.53,
+          "ci_high": -1.21,
+          "z": -3.06,
+          "p_val": 0.002187
+        },
+        "inf_ss": {
+          "est_25": 57.35,
+          "est_26": 53.33,
+          "diff_pp": -4.02,
+          "se_diff": 1.11,
+          "ci_low": -6.18,
+          "ci_high": -1.85,
+          "z": -3.63,
+          "p_val": 0.000279
+        },
+        "med_25": 1423500,
+        "med_26": 1750000,
+        "med_dpct": 22.9
+      }
+    },
+    "decomposition_dane": {
+      "total_diff_pp": -4.37,
+      "intra_priv_pp": -2.31,
+      "intra_pub_pp": -0.52,
+      "recomb_pp": -1.54,
+      "share_intra_priv_pct": 52.8,
+      "share_intra_pub_pct": 11.9,
+      "share_recomb_pct": 35.3,
+      "sum_check_pp": -4.37
+    },
+    "decomposition_ss": {
+      "total_diff_pp": -4.56,
+      "intra_priv_pp": -2.8,
+      "intra_pub_pp": 0.04,
+      "recomb_pp": -1.8,
+      "share_intra_priv_pct": 61.5,
+      "share_intra_pub_pct": -0.9,
+      "share_recomb_pct": 39.4,
+      "sum_check_pp": -4.56
+    }
+  },
+  "wage_fracture": {
+    "segments": [
+      {
+        "id": "asalariados_formales",
+        "label": "Asalariados formales",
+        "short_label": "Asal. formales",
+        "m25": 1623500,
+        "m26": 2000000,
+        "dpct": 23.2,
+        "se_dpct": 3.6,
+        "p_val": 0.0,
+        "passthrough_pct": 100.8,
+        "n25": 2688,
+        "n26": 3014
+      },
+      {
+        "id": "asalariados_informales",
+        "label": "Asalariados informales",
+        "short_label": "Asal. informales",
+        "m25": 1300000,
+        "m26": 1400000,
+        "dpct": 7.7,
+        "se_dpct": 5.1,
+        "p_val": 0.135208,
+        "passthrough_pct": 33.4,
+        "n25": 830,
+        "n26": 930
+      },
+      {
+        "id": "independientes_informales",
+        "label": "Independientes informales",
+        "short_label": "Indep. informales",
+        "m25": 1200000,
+        "m26": 1000000,
+        "dpct": -16.7,
+        "se_dpct": 6.6,
+        "p_val": 0.011587,
+        "passthrough_pct": -72.5,
+        "n25": 2468,
+        "n26": 2193
+      }
+    ],
+    "informal_indep_composition": {
+      "hourly_all": {
+        "y25": {
+          "n": 2468,
+          "p25": 4811,
+          "p50": 6928,
+          "p75": 8219,
+          "mean": 7680
+        },
+        "y26": {
+          "n": 2193,
+          "p25": 4619,
+          "p50": 6598,
+          "p75": 9238,
+          "mean": 8578
+        },
+        "dpct_p50": -4.8,
+        "se_dpct": 2.4,
+        "p_val": 0.048926
+      },
+      "hourly_pos": {
+        "y25": {
+          "n": 2466,
+          "p25": 4811,
+          "p50": 6928,
+          "p75": 8219,
+          "mean": 7685
+        },
+        "y26": {
+          "n": 2189,
+          "p25": 4619,
+          "p50": 6598,
+          "p75": 9238,
+          "mean": 8593
+        },
+        "dpct_p50": -4.8,
+        "se_dpct": 2.5,
+        "p_val": 0.053516
+      },
+      "hours_p6800": {
+        "p25_25": 30,
+        "p50_25": 40,
+        "p75_25": 48,
+        "p25_26": 30,
+        "p50_26": 40,
+        "p75_26": 48,
+        "mean_25": 38.3,
+        "mean_26": 38.3,
+        "mean_diff_p": 0.958712,
+        "lt_20h": {
+          "est_25": 5.71,
+          "est_26": 9.27,
+          "diff_pp": 3.56,
+          "se_diff": 0.86,
+          "ci_low": 1.88,
+          "ci_high": 5.23,
+          "z": 4.15,
+          "p_val": 3.3e-05
+        },
+        "lt_40h": {
+          "est_25": 34.61,
+          "est_26": 37.59,
+          "diff_pp": 2.97,
+          "se_diff": 1.6,
+          "ci_low": -0.16,
+          "ci_high": 6.1,
+          "z": 1.86,
+          "p_val": 0.062565
+        }
+      },
+      "key_shifts": [
+        {
+          "label": "Mayores 55+",
+          "est_25": 23.23,
+          "est_26": 28.61,
+          "diff_pp": 5.38,
+          "se_diff": 1.34,
+          "ci_low": 2.76,
+          "ci_high": 8.0,
+          "z": 4.03,
+          "p_val": 5.6e-05
+        },
+        {
+          "label": "Rama: Construcción",
+          "est_25": 23.05,
+          "est_26": 17.61,
+          "diff_pp": -5.45,
+          "se_diff": 1.33,
+          "ci_low": -8.04,
+          "ci_high": -2.85,
+          "z": -4.11,
+          "p_val": 4e-05
+        },
+        {
+          "label": "Jornada parcial (< 20 h/sem)",
+          "est_25": 5.71,
+          "est_26": 9.27,
+          "diff_pp": 3.56,
+          "se_diff": 0.86,
+          "ci_low": 1.88,
+          "ci_high": 5.23,
+          "z": 4.15,
+          "p_val": 3.3e-05
+        },
+        {
+          "label": "Educación: Técnica/Tecnológica",
+          "est_25": 3.81,
+          "est_26": 6.93,
+          "diff_pp": 3.13,
+          "se_diff": 0.71,
+          "ci_low": 1.73,
+          "ci_high": 4.53,
+          "z": 4.38,
+          "p_val": 1.2e-05
+        },
+        {
+          "label": "Educación: Media",
+          "est_25": 39.34,
+          "est_26": 34.44,
+          "diff_pp": -4.9,
+          "se_diff": 1.57,
+          "ci_low": -7.97,
+          "ci_high": -1.83,
+          "z": -3.13,
+          "p_val": 0.001771
+        },
+        {
+          "label": "Rama: Activ. profesionales y admin.",
+          "est_25": 20.75,
+          "est_26": 17.25,
+          "diff_pp": -3.5,
+          "se_diff": 1.19,
+          "ci_low": -5.84,
+          "ci_high": -1.16,
+          "z": -2.93,
+          "p_val": 0.003341
+        },
+        {
+          "label": "Mujer (P3271 == 2)",
+          "est_25": 38.43,
+          "est_26": 38.66,
+          "diff_pp": 0.23,
+          "se_diff": 1.42,
+          "ci_low": -2.56,
+          "ci_high": 3.01,
+          "z": 0.16,
+          "p_val": 0.873058
+        },
+        {
+          "label": "Jóvenes 15–24",
+          "est_25": 7.24,
+          "est_26": 7.62,
+          "diff_pp": 0.38,
+          "se_diff": 0.86,
+          "ci_low": -1.3,
+          "ci_high": 2.07,
+          "z": 0.44,
+          "p_val": 0.657132
+        }
+      ],
+      "quantreg_p50": [
+        {
+          "id": "M0",
+          "label": "M0: Incondicional (solo anio_2026)",
+          "beta": -0.1823,
+          "se": 0.0665,
+          "pct_effect": -16.7,
+          "pct_ci_low": -16.7,
+          "pct_ci_high": 0.0,
+          "z": -2.74,
+          "p_val": 0.006134,
+          "pseudo_r1": 0.0036,
+          "n_obs": 4655,
+          "n_clusters": 3908
+        },
+        {
+          "id": "M1",
+          "label": "M1: + Horas semanales (P6800)",
+          "beta": -0.069,
+          "se": 0.0333,
+          "pct_effect": -6.7,
+          "pct_ci_low": -12.9,
+          "pct_ci_high": -0.8,
+          "z": -2.07,
+          "p_val": 0.038575,
+          "pseudo_r1": 0.1753,
+          "n_obs": 4655,
+          "n_clusters": 3908
+        },
+        {
+          "id": "M1b",
+          "label": "M1b: + Log horas (ln P6800)",
+          "beta": -0.048,
+          "se": 0.0242,
+          "pct_effect": -4.7,
+          "pct_ci_low": -9.4,
+          "pct_ci_high": -0.6,
+          "z": -1.98,
+          "p_val": 0.047427,
+          "pseudo_r1": 0.1897,
+          "n_obs": 4655,
+          "n_clusters": 3908
+        },
+        {
+          "id": "M2",
+          "label": "M2: Controles completos (P6800 + sexo + edad + edu + rama)",
+          "beta": -0.0469,
+          "se": 0.0228,
+          "pct_effect": -4.6,
+          "pct_ci_low": -8.6,
+          "pct_ci_high": -0.6,
+          "z": -2.06,
+          "p_val": 0.039843,
+          "pseudo_r1": 0.2555,
+          "n_obs": 4655,
+          "n_clusters": 3908
+        },
+        {
+          "id": "M2b",
+          "label": "M2b: Controles completos (ln P6800 + sexo + edad + edu + rama)",
+          "beta": -0.0206,
+          "se": 0.0206,
+          "pct_effect": -2.0,
+          "pct_ci_low": -6.4,
+          "pct_ci_high": 2.5,
+          "z": -1.0,
+          "p_val": 0.319198,
+          "pseudo_r1": 0.2689,
+          "n_obs": 4655,
+          "n_clusters": 3908
+        }
+      ]
+    }
+  },
+  "peer_cities": [
+    {
+      "area": "41",
+      "name": "Neiva",
+      "label": "Neiva (41)",
+      "is_neiva": true,
+      "is_outlier_indep_informal": true,
+      "td": {
+        "est_25": 9.46,
+        "est_26": 9.19,
+        "diff_pp": -0.27,
+        "se_diff": 0.52,
+        "ci_low": -1.28,
+        "ci_high": 0.74,
+        "z": -0.52,
+        "p_val": 0.602111
+      },
+      "tgp": {
+        "est_25": 58.43,
+        "est_26": 62.13,
+        "diff_pp": 3.69,
+        "se_diff": 0.65,
+        "ci_low": 2.41,
+        "ci_high": 4.97,
+        "z": 5.64,
+        "p_val": 0.0
+      },
+      "to": {
+        "est_25": 52.91,
+        "est_26": 56.42,
+        "diff_pp": 3.51,
+        "se_diff": 0.65,
+        "ci_low": 2.24,
+        "ci_high": 4.78,
+        "z": 5.4,
+        "p_val": 0.0
+      },
+      "inf_dane": {
+        "est_25": 51.19,
+        "est_26": 46.82,
+        "diff_pp": -4.37,
+        "se_diff": 1.04,
+        "ci_low": -6.41,
+        "ci_high": -2.32,
+        "z": -4.18,
+        "p_val": 2.9e-05
+      },
+      "ops": {
+        "est_25": 5.14,
+        "est_26": 7.07,
+        "diff_pp": 1.93,
+        "se_diff": 0.47,
+        "ci_low": 1.02,
+        "ci_high": 2.85,
+        "z": 4.14,
+        "p_val": 3.5e-05
+      },
+      "inf_lt095": {
+        "est_25": 59.27,
+        "est_26": 71.55,
+        "diff_pp": 12.29,
+        "se_diff": 1.35,
+        "ci_low": 9.64,
+        "ci_high": 14.93,
+        "z": 9.1,
+        "p_val": 0.0
+      },
+      "wage_asal_formal": {
+        "m25": 1623500,
+        "m26": 2000000,
+        "dpct": 23.2,
+        "se_dpct": 3.6,
+        "p_val": 0.0,
+        "passthrough_pct": 100.8,
+        "n25": 2688,
+        "n26": 3014
+      },
+      "wage_asal_informal": {
+        "m25": 1300000,
+        "m26": 1400000,
+        "dpct": 7.7,
+        "se_dpct": 5.1,
+        "p_val": 0.135208,
+        "passthrough_pct": 33.4,
+        "n25": 830,
+        "n26": 930
+      },
+      "wage_indep_informal": {
+        "m25": 1200000,
+        "m26": 1000000,
+        "dpct": -16.7,
+        "se_dpct": 6.6,
+        "p_val": 0.011587,
+        "passthrough_pct": -72.5,
+        "n25": 2468,
+        "n26": 2193
+      }
+    },
+    {
+      "area": "73",
+      "name": "Ibagué",
+      "label": "Ibagué (73)",
+      "is_neiva": false,
+      "is_outlier_indep_informal": false,
+      "td": {
+        "est_25": 13.33,
+        "est_26": 12.08,
+        "diff_pp": -1.25,
+        "se_diff": 0.64,
+        "ci_low": -2.51,
+        "ci_high": 0.0,
+        "z": -1.96,
+        "p_val": 0.050322
+      },
+      "tgp": {
+        "est_25": 60.02,
+        "est_26": 57.84,
+        "diff_pp": -2.18,
+        "se_diff": 0.7,
+        "ci_low": -3.56,
+        "ci_high": -0.81,
+        "z": -3.11,
+        "p_val": 0.001858
+      },
+      "to": {
+        "est_25": 52.02,
+        "est_26": 50.85,
+        "diff_pp": -1.17,
+        "se_diff": 0.72,
+        "ci_low": -2.57,
+        "ci_high": 0.24,
+        "z": -1.63,
+        "p_val": 0.103205
+      },
+      "inf_dane": {
+        "est_25": 47.7,
+        "est_26": 45.46,
+        "diff_pp": -2.24,
+        "se_diff": 1.13,
+        "ci_low": -4.45,
+        "ci_high": -0.02,
+        "z": -1.98,
+        "p_val": 0.047654
+      },
+      "ops": {
+        "est_25": 4.41,
+        "est_26": 5.26,
+        "diff_pp": 0.85,
+        "se_diff": 0.48,
+        "ci_low": -0.08,
+        "ci_high": 1.79,
+        "z": 1.78,
+        "p_val": 0.074496
+      },
+      "inf_lt095": {
+        "est_25": 60.31,
+        "est_26": 62.57,
+        "diff_pp": 2.25,
+        "se_diff": 1.56,
+        "ci_low": -0.8,
+        "ci_high": 5.31,
+        "z": 1.45,
+        "p_val": 0.148286
+      },
+      "wage_asal_formal": {
+        "m25": 1623000,
+        "m26": 2000000,
+        "dpct": 23.2,
+        "se_dpct": 1.9,
+        "p_val": 0.0,
+        "passthrough_pct": 101.0,
+        "n25": 2368,
+        "n26": 2168
+      },
+      "wage_asal_informal": {
+        "m25": 1300000,
+        "m26": 1540000,
+        "dpct": 18.5,
+        "se_dpct": 5.0,
+        "p_val": 0.0002,
+        "passthrough_pct": 80.3,
+        "n25": 1231,
+        "n26": 1126
+      },
+      "wage_indep_informal": {
+        "m25": 1000000,
+        "m26": 1280000,
+        "dpct": 28.0,
+        "se_dpct": 7.3,
+        "p_val": 0.000132,
+        "passthrough_pct": 121.7,
+        "n25": 1411,
+        "n26": 1165
+      }
+    },
+    {
+      "area": "63",
+      "name": "Armenia",
+      "label": "Armenia (63)",
+      "is_neiva": false,
+      "is_outlier_indep_informal": false,
+      "td": {
+        "est_25": 10.0,
+        "est_26": 10.62,
+        "diff_pp": 0.62,
+        "se_diff": 0.54,
+        "ci_low": -0.44,
+        "ci_high": 1.67,
+        "z": 1.15,
+        "p_val": 0.250227
+      },
+      "tgp": {
+        "est_25": 60.23,
+        "est_26": 60.37,
+        "diff_pp": 0.13,
+        "se_diff": 0.62,
+        "ci_low": -1.08,
+        "ci_high": 1.34,
+        "z": 0.21,
+        "p_val": 0.831702
+      },
+      "to": {
+        "est_25": 54.21,
+        "est_26": 53.96,
+        "diff_pp": -0.26,
+        "se_diff": 0.64,
+        "ci_low": -1.51,
+        "ci_high": 0.99,
+        "z": -0.4,
+        "p_val": 0.688571
+      },
+      "inf_dane": {
+        "est_25": 43.16,
+        "est_26": 40.64,
+        "diff_pp": -2.51,
+        "se_diff": 0.96,
+        "ci_low": -4.39,
+        "ci_high": -0.64,
+        "z": -2.63,
+        "p_val": 0.008504
+      },
+      "ops": {
+        "est_25": 6.01,
+        "est_26": 6.99,
+        "diff_pp": 0.99,
+        "se_diff": 0.46,
+        "ci_low": 0.09,
+        "ci_high": 1.89,
+        "z": 2.16,
+        "p_val": 0.030869
+      },
+      "inf_lt095": {
+        "est_25": 67.19,
+        "est_26": 70.64,
+        "diff_pp": 3.44,
+        "se_diff": 1.32,
+        "ci_low": 0.85,
+        "ci_high": 6.03,
+        "z": 2.61,
+        "p_val": 0.009155
+      },
+      "wage_asal_formal": {
+        "m25": 1500000,
+        "m26": 2000000,
+        "dpct": 33.3,
+        "se_dpct": 3.8,
+        "p_val": 0.0,
+        "passthrough_pct": 144.9,
+        "n25": 3149,
+        "n26": 3139
+      },
+      "wage_asal_informal": {
+        "m25": 1320000,
+        "m26": 1470000,
+        "dpct": 11.4,
+        "se_dpct": 4.7,
+        "p_val": 0.015963,
+        "passthrough_pct": 49.4,
+        "n25": 813,
+        "n26": 911
+      },
+      "wage_indep_informal": {
+        "m25": 900000,
+        "m26": 1000000,
+        "dpct": 11.1,
+        "se_dpct": 3.2,
+        "p_val": 0.000477,
+        "passthrough_pct": 48.3,
+        "n25": 2498,
+        "n26": 1950
+      }
+    },
+    {
+      "area": "19",
+      "name": "Popayán",
+      "label": "Popayán (19)",
+      "is_neiva": false,
+      "is_outlier_indep_informal": false,
+      "td": {
+        "est_25": 10.25,
+        "est_26": 9.53,
+        "diff_pp": -0.72,
+        "se_diff": 0.52,
+        "ci_low": -1.74,
+        "ci_high": 0.3,
+        "z": -1.39,
+        "p_val": 0.165636
+      },
+      "tgp": {
+        "est_25": 60.92,
+        "est_26": 61.15,
+        "diff_pp": 0.23,
+        "se_diff": 0.65,
+        "ci_low": -1.04,
+        "ci_high": 1.51,
+        "z": 0.36,
+        "p_val": 0.719314
+      },
+      "to": {
+        "est_25": 54.68,
+        "est_26": 55.33,
+        "diff_pp": 0.65,
+        "se_diff": 0.66,
+        "ci_low": -0.65,
+        "ci_high": 1.95,
+        "z": 0.98,
+        "p_val": 0.32737
+      },
+      "inf_dane": {
+        "est_25": 56.8,
+        "est_26": 51.32,
+        "diff_pp": -5.48,
+        "se_diff": 1.02,
+        "ci_low": -7.47,
+        "ci_high": -3.49,
+        "z": -5.4,
+        "p_val": 0.0
+      },
+      "ops": {
+        "est_25": 8.59,
+        "est_26": 9.53,
+        "diff_pp": 0.94,
+        "se_diff": 0.56,
+        "ci_low": -0.17,
+        "ci_high": 2.05,
+        "z": 1.67,
+        "p_val": 0.095632
+      },
+      "inf_lt095": {
+        "est_25": 78.97,
+        "est_26": 77.75,
+        "diff_pp": -1.21,
+        "se_diff": 1.11,
+        "ci_low": -3.39,
+        "ci_high": 0.96,
+        "z": -1.1,
+        "p_val": 0.272982
+      },
+      "wage_asal_formal": {
+        "m25": 2000000,
+        "m26": 2500000,
+        "dpct": 25.0,
+        "se_dpct": 5.6,
+        "p_val": 8e-06,
+        "passthrough_pct": 108.7,
+        "n25": 2011,
+        "n26": 2217
+      },
+      "wage_asal_informal": {
+        "m25": 1000000,
+        "m26": 1200000,
+        "dpct": 20.0,
+        "se_dpct": 2.0,
+        "p_val": 0.0,
+        "passthrough_pct": 87.0,
+        "n25": 1273,
+        "n26": 1216
+      },
+      "wage_indep_informal": {
+        "m25": 720000,
+        "m26": 1000000,
+        "dpct": 38.9,
+        "se_dpct": 8.1,
+        "p_val": 2e-06,
+        "passthrough_pct": 169.1,
+        "n25": 2496,
+        "n26": 2162
+      }
+    },
+    {
+      "area": "50",
+      "name": "Villavicencio",
+      "label": "Villavicencio (50)",
+      "is_neiva": false,
+      "is_outlier_indep_informal": false,
+      "td": {
+        "est_25": 7.89,
+        "est_26": 7.88,
+        "diff_pp": -0.01,
+        "se_diff": 0.45,
+        "ci_low": -0.89,
+        "ci_high": 0.88,
+        "z": -0.01,
+        "p_val": 0.989244
+      },
+      "tgp": {
+        "est_25": 66.18,
+        "est_26": 67.58,
+        "diff_pp": 1.4,
+        "se_diff": 0.61,
+        "ci_low": 0.2,
+        "ci_high": 2.6,
+        "z": 2.28,
+        "p_val": 0.022496
+      },
+      "to": {
+        "est_25": 60.96,
+        "est_26": 62.26,
+        "diff_pp": 1.29,
+        "se_diff": 0.64,
+        "ci_low": 0.04,
+        "ci_high": 2.55,
+        "z": 2.02,
+        "p_val": 0.042878
+      },
+      "inf_dane": {
+        "est_25": 52.27,
+        "est_26": 51.96,
+        "diff_pp": -0.31,
+        "se_diff": 0.92,
+        "ci_low": -2.13,
+        "ci_high": 1.5,
+        "z": -0.34,
+        "p_val": 0.733867
+      },
+      "ops": {
+        "est_25": 5.95,
+        "est_26": 7.1,
+        "diff_pp": 1.15,
+        "se_diff": 0.44,
+        "ci_low": 0.28,
+        "ci_high": 2.01,
+        "z": 2.59,
+        "p_val": 0.009535
+      },
+      "inf_lt095": {
+        "est_25": 60.71,
+        "est_26": 62.23,
+        "diff_pp": 1.52,
+        "se_diff": 1.21,
+        "ci_low": -0.84,
+        "ci_high": 3.88,
+        "z": 1.26,
+        "p_val": 0.207469
+      },
+      "wage_asal_formal": {
+        "m25": 1623500,
+        "m26": 2000000,
+        "dpct": 23.2,
+        "se_dpct": 1.0,
+        "p_val": 0.0,
+        "passthrough_pct": 100.8,
+        "n25": 2834,
+        "n26": 2735
+      },
+      "wage_asal_informal": {
+        "m25": 1300000,
+        "m26": 1500000,
+        "dpct": 15.4,
+        "se_dpct": 4.5,
+        "p_val": 0.00055,
+        "passthrough_pct": 66.9,
+        "n25": 1625,
+        "n26": 1652
+      },
+      "wage_indep_informal": {
+        "m25": 1000000,
+        "m26": 1200000,
+        "dpct": 20.0,
+        "se_dpct": 5.4,
+        "p_val": 0.000233,
+        "passthrough_pct": 87.0,
+        "n25": 2389,
+        "n26": 2289
+      }
+    },
+    {
+      "area": "20",
+      "name": "Valledupar",
+      "label": "Valledupar (20)",
+      "is_neiva": false,
+      "is_outlier_indep_informal": false,
+      "td": {
+        "est_25": 9.86,
+        "est_26": 10.01,
+        "diff_pp": 0.15,
+        "se_diff": 0.55,
+        "ci_low": -0.92,
+        "ci_high": 1.22,
+        "z": 0.27,
+        "p_val": 0.783993
+      },
+      "tgp": {
+        "est_25": 58.47,
+        "est_26": 58.23,
+        "diff_pp": -0.23,
+        "se_diff": 0.65,
+        "ci_low": -1.5,
+        "ci_high": 1.03,
+        "z": -0.36,
+        "p_val": 0.716855
+      },
+      "to": {
+        "est_25": 52.7,
+        "est_26": 52.4,
+        "diff_pp": -0.3,
+        "se_diff": 0.66,
+        "ci_low": -1.59,
+        "ci_high": 1.0,
+        "z": -0.45,
+        "p_val": 0.650735
+      },
+      "inf_dane": {
+        "est_25": 63.84,
+        "est_26": 60.06,
+        "diff_pp": -3.78,
+        "se_diff": 1.05,
+        "ci_low": -5.85,
+        "ci_high": -1.72,
+        "z": -3.59,
+        "p_val": 0.000333
+      },
+      "ops": {
+        "est_25": 5.45,
+        "est_26": 5.94,
+        "diff_pp": 0.49,
+        "se_diff": 0.49,
+        "ci_low": -0.46,
+        "ci_high": 1.45,
+        "z": 1.01,
+        "p_val": 0.310768
+      },
+      "inf_lt095": {
+        "est_25": 76.11,
+        "est_26": 75.77,
+        "diff_pp": -0.34,
+        "se_diff": 1.13,
+        "ci_low": -2.55,
+        "ci_high": 1.86,
+        "z": -0.3,
+        "p_val": 0.760376
+      },
+      "wage_asal_formal": {
+        "m25": 1700000,
+        "m26": 2000000,
+        "dpct": 17.6,
+        "se_dpct": 3.1,
+        "p_val": 0.0,
+        "passthrough_pct": 76.7,
+        "n25": 1774,
+        "n26": 2028
+      },
+      "wage_asal_informal": {
+        "m25": 1000000,
+        "m26": 1200000,
+        "dpct": 20.0,
+        "se_dpct": 1.0,
+        "p_val": 0.0,
+        "passthrough_pct": 87.0,
+        "n25": 1525,
+        "n26": 1703
+      },
+      "wage_indep_informal": {
+        "m25": 800000,
+        "m26": 1000000,
+        "dpct": 25.0,
+        "se_dpct": 3.7,
+        "p_val": 0.0,
+        "passthrough_pct": 108.7,
+        "n25": 2298,
+        "n26": 1990
+      }
+    }
+  ],
+  "mujer_tecnica": [
+    {
+      "id": "total",
+      "label": "Total Mujer × Técnica/Tecnológica",
+      "n_ft_25": 428,
+      "n_ft_26": 532,
+      "n_dsi_25": 86,
+      "n_dsi_26": 61,
+      "neff_dsi_25": 73.1,
+      "neff_dsi_26": 54.7,
+      "n_oci_25": 342,
+      "n_oci_26": 471,
+      "neff_oci_25": 296.4,
+      "neff_oci_26": 416.5,
+      "td": {
+        "est_25": 20.05,
+        "est_26": 11.59,
+        "diff_pp": -8.46,
+        "se_diff": 2.55,
+        "ci_low": -13.45,
+        "ci_high": -3.46,
+        "z": -3.32,
+        "p_val": 0.000899,
+        "boot_se_diff": 2.49,
+        "mde_80_pp": 7.13,
+        "has_sufficient_power": true
+      },
+      "inf_dane": {
+        "est_25": 25.91,
+        "est_26": 31.45,
+        "diff_pp": 5.54,
+        "se_diff": 3.42,
+        "ci_low": -1.15,
+        "ci_high": 12.23,
+        "z": 1.62,
+        "p_val": 0.10471,
+        "boot_se_diff": 3.34,
+        "mde_80_pp": 9.57,
+        "has_sufficient_power": false
+      },
+      "inf_ss": {
+        "diff_pp": 6.33,
+        "p_val": 0.068329
+      }
+    },
+    {
+      "id": "jovenes_15_24",
+      "label": "Jóvenes (15–24) Mujer × Técnica/Tecnológica",
+      "n_ft_25": 57,
+      "n_ft_26": 74,
+      "n_dsi_25": 13,
+      "n_dsi_26": 12,
+      "neff_dsi_25": 12.7,
+      "neff_dsi_26": 10.8,
+      "n_oci_25": 44,
+      "n_oci_26": 62,
+      "neff_oci_25": 38.6,
+      "neff_oci_26": 54.2,
+      "td": {
+        "est_25": 22.02,
+        "est_26": 14.29,
+        "diff_pp": -7.73,
+        "se_diff": 6.82,
+        "ci_low": -21.09,
+        "ci_high": 5.64,
+        "z": -1.13,
+        "p_val": 0.257206,
+        "boot_se_diff": 7.0,
+        "mde_80_pp": 19.11,
+        "has_sufficient_power": false
+      },
+      "inf_dane": {
+        "est_25": 36.71,
+        "est_26": 37.54,
+        "diff_pp": 0.84,
+        "se_diff": 10.18,
+        "ci_low": -19.12,
+        "ci_high": 20.79,
+        "z": 0.08,
+        "p_val": 0.934573,
+        "boot_se_diff": 10.34,
+        "mde_80_pp": 28.52,
+        "has_sufficient_power": false
+      },
+      "inf_ss": {
+        "diff_pp": -0.62,
+        "p_val": 0.952132
+      }
+    },
+    {
+      "id": "no_jovenes_25_mas",
+      "label": "No jóvenes (25+) Mujer × Técnica/Tecnológica",
+      "n_ft_25": 371,
+      "n_ft_26": 458,
+      "n_dsi_25": 73,
+      "n_dsi_26": 49,
+      "neff_dsi_25": 61.1,
+      "neff_dsi_26": 44.1,
+      "n_oci_25": 298,
+      "n_oci_26": 409,
+      "neff_oci_25": 258.0,
+      "neff_oci_26": 362.6,
+      "td": {
+        "est_25": 19.77,
+        "est_26": 11.15,
+        "diff_pp": -8.62,
+        "se_diff": 2.75,
+        "ci_low": -14.01,
+        "ci_high": -3.23,
+        "z": -3.13,
+        "p_val": 0.00172,
+        "boot_se_diff": 2.71,
+        "mde_80_pp": 7.7,
+        "has_sufficient_power": true
+      },
+      "inf_dane": {
+        "est_25": 24.42,
+        "est_26": 30.48,
+        "diff_pp": 6.06,
+        "se_diff": 3.62,
+        "ci_low": -1.03,
+        "ci_high": 13.15,
+        "z": 1.68,
+        "p_val": 0.093764,
+        "boot_se_diff": 3.59,
+        "mde_80_pp": 10.13,
+        "has_sufficient_power": false
+      },
+      "inf_ss": {
+        "diff_pp": 7.21,
+        "p_val": 0.050458
+      }
+    }
+  ]
+}

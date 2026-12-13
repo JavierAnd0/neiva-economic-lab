@@ -1,60 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#f5f6f3" />
-  <rect width="1200" height="168" fill="#12262f" />
-  <rect y="168" width="1200" height="6" fill="#c68b2c" />
+  <rect width="1200" height="172" fill="#12262f" />
+  <rect y="172" width="1200" height="6" fill="#c68b2c" />
 
-  <text x="72" y="76" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#f4f7f8">
-    Neiva Economic Lab — Oráculo Laboral
+  <text x="72" y="76" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f4f7f8">
+    Neiva Economic Lab — Oráculo 2025 + Choque SMMLV 2026
   </text>
-  <text x="72" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#b6c7cf">
-    Observatorio anónimo del mercado laboral de Neiva · Microdatos oficiales GEIH DANE 2025 (12 meses)
+  <text x="72" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#b6c7cf">
+    Observatorio anónimo del mercado laboral de Neiva · Microdatos oficiales GEIH DANE 2025 y Ene–Sep 2026
   </text>
 
-  <!-- 3 columnas de cifras ancla -->
+  <!-- 3 columnas de cifras ancla v0.2 -->
   <rect x="72" y="226" width="328" height="252" rx="8" fill="#ffffff" stroke="#d7deda" stroke-width="2" />
-  <text x="102" y="276" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
-    Desempleo anual Neiva
+  <text x="102" y="274" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
+    Oráculo 2025 · Desempleo
   </text>
-  <text x="102" y="362" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#195872">
+  <text x="102" y="360" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#195872">
     9.16%
   </text>
-  <text x="102" y="410" font-family="monospace" font-size="17" fill="#3c4d55">
-    IC 95%: 8.54% – 9.79%
+  <text x="102" y="408" font-family="monospace" font-size="17" fill="#3c4d55">
+    64 perfiles · 12 meses 2025
   </text>
-  <text x="102" y="444" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
-    Cerca de 9 de cada 100 en FT
+  <text x="102" y="442" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
+    Bandas salariales e IC 95%
   </text>
 
   <rect x="436" y="226" width="328" height="252" rx="8" fill="#ffffff" stroke="#d7deda" stroke-width="2" />
-  <text x="466" y="276" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
-    Informalidad (Proxy DANE)
+  <text x="466" y="274" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
+    Choque 2026 · Informalidad
   </text>
-  <text x="466" y="362" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#9a3219">
-    51.2%
+  <text x="466" y="360" font-family="Georgia, serif" font-size="66" font-weight="700" fill="#1d664e">
+    -4.37 pp
   </text>
-  <text x="466" y="410" font-family="monospace" font-size="17" fill="#3c4d55">
-    IC 95%: 50.0% – 52.5%
+  <text x="466" y="408" font-family="monospace" font-size="17" fill="#3c4d55">
+    52.8% privada · 35.3% Estado
   </text>
-  <text x="466" y="444" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
-    Más de la mitad de ocupados
+  <text x="466" y="442" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
+    Descomposición Kitagawa (Ene–Sep)
   </text>
 
   <rect x="800" y="226" width="328" height="252" rx="8" fill="#ffffff" stroke="#d7deda" stroke-width="2" />
-  <text x="830" y="276" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
-    Mediana salarial mensual
+  <text x="830" y="274" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#586a72">
+    Fractura salarial SMMLV +23%
   </text>
-  <text x="830" y="362" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#111c21">
-    $1.42M
+  <text x="830" y="360" font-family="Georgia, serif" font-size="60" font-weight="700" fill="#9a3219">
+    +12.3 pp
   </text>
-  <text x="830" y="410" font-family="monospace" font-size="17" fill="#3c4d55">
-    COP 2025 · 1.00× SMMLV
+  <text x="830" y="408" font-family="monospace" font-size="17" fill="#3c4d55">
+    Informales &lt; 0.95 SMMLV
   </text>
-  <text x="830" y="444" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
-    64 perfiles + 5 ciudades pares
+  <text x="830" y="442" font-family="system-ui, sans-serif" font-size="16" fill="#586a72">
+    Único outlier entre 6 ciudades
   </text>
 
   <line x1="72" y1="534" x2="1128" y2="534" stroke="#b6c2bc" stroke-width="1.5" />
   <text x="72" y="576" font-family="system-ui, sans-serif" font-size="18" fill="#3c4d55">
-    Cero datos personales · Modelos ponderados FEX_C18 / 12 · Neiva vs. Ibagué, Armenia, Popayán, Villavicencio y Valledupar
+    Cero datos personales · Vista ciudadana y Vista técnica · Neiva vs. Ibagué, Armenia, Popayán, Villavicencio y Valledupar
   </text>
 </svg>
