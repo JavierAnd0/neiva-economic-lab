@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
 import {
   CITY_META,
@@ -12,8 +13,10 @@ import {
 
 export interface ProfilePreset {
   id: string;
-  label: string;
-  caption: string;
+  citizenLabel: string;
+  citizenCaption: string;
+  techLabel: string;
+  techCaption: string;
   sexo: SexoOption;
   edad: EdadOption;
   edu: EduOption;
@@ -22,41 +25,55 @@ export interface ProfilePreset {
 
 const NEIVA_PRESETS: ProfilePreset[] = [
   {
-    id: "joven-tecnica",
-    label: "Joven técnica",
-    caption: "Mujer · 15-24 · Técnica",
+    id: "camila-21",
+    citizenLabel: "Camila, 21",
+    citizenCaption: "Salió del técnico con diploma en mano",
+    techLabel: "Joven técnica",
+    techCaption: "Mujer · 15-24 · Técnica · No jefe",
     sexo: "Mujer",
     edad: "15-24",
     edu: "Técnica/Tecnológica",
     jefe: "No jefe",
   },
   {
-    id: "profesional-joven",
-    label: "Profesional joven",
-    caption: "Mujer · 25-34 · Univ.",
-    sexo: "Mujer",
+    id: "andres-28",
+    citizenLabel: "Andrés, 28",
+    citizenCaption: "Profesional esquivando la eterna OPS",
+    techLabel: "Profesional joven",
+    techCaption: "Hombre · 25-34 · Univ. · No jefe",
+    sexo: "Hombre",
     edad: "25-34",
     edu: "Universitaria/Posgrado",
     jefe: "No jefe",
   },
   {
-    id: "jefe-basica",
-    label: "Jefe sin bachillerato",
-    caption: "Hombre · 35-54 · Básica",
+    id: "don-carlos-45",
+    citizenLabel: "Don Carlos, 45",
+    citizenCaption: "Jefe de hogar remándola sin cartón",
+    techLabel: "Jefe sin bachillerato",
+    techCaption: "Hombre · 35-54 · Básica · Jefe",
     sexo: "Hombre",
     edad: "35-54",
     edu: "Básica o menos",
     jefe: "Jefe",
   },
   {
-    id: "joven-bachiller",
-    label: "Joven bachiller",
-    caption: "Hombre · 15-24 · Media",
-    sexo: "Hombre",
+    id: "sofia-22",
+    citizenLabel: "Sofía, 22",
+    citizenCaption: "Bachiller buscando su primer contrato",
+    techLabel: "Joven bachiller",
+    techCaption: "Mujer · 15-24 · Media · No jefe",
+    sexo: "Mujer",
     edad: "15-24",
     edu: "Media",
     jefe: "No jefe",
   },
+];
+
+const PALANCA_MESSAGES = [
+  "Trámite rechazado: el DANE no mide familiares en nómina ni padrinos políticos. Este simulador solo funciona para mortales sin palanca.",
+  "Ventanilla cerrada (Error 403): la GEIH pregunta por título y horas trabajadas, pero misteriosamente omite la casilla «conocido en campaña».",
+  "Solicitud devuelta sin radicado: si tuvieras palanca asegurada no estarías consultando microdatos oficiales. Vuelve a intentar en época electoral.",
 ];
 
 interface ProfileSidebarProps {
@@ -102,6 +119,23 @@ export function ProfileSidebar({
   onApplyPreset,
 }: ProfileSidebarProps) {
   const isTech = viewMode === "tecnica";
+  const [palancaBouncing, setPalancaBouncing] = useState(false);
+  const [palancaClicks, setPalancaClicks] = useState(0);
+  const bounceTimerRef = useRef<number | null>(null);
+
+  const handlePalancaClick = () => {
+    setPalancaBouncing(true);
+    setPalancaClicks((prev) => prev + 1);
+    if (bounceTimerRef.current !== null) {
+      window.clearTimeout(bounceTimerRef.current);
+    }
+    bounceTimerRef.current = window.setTimeout(() => {
+      setPalancaBouncing(false);
+    }, 320);
+  };
+
+  const activePalancaMsg =
+    palancaClicks > 0 ? PALANCA_MESSAGES[(palancaClicks - 1) % PALANCA_MESSAGES.length] : null;
 
   return (
     <aside className="sidebar" aria-label="Selector de perfil estructural">
@@ -115,8 +149,13 @@ export function ProfileSidebar({
 
       <div className="presets-block" role="group" aria-labelledby="lbl-presets">
         <span id="lbl-presets" className="control-label">
-          Casos reales de Neiva (1 clic)
+          {isTech ? "Casos de referencia (1 clic)" : "Historias cotidianas de Neiva (1 clic)"}
         </span>
+        {!isTech && (
+          <p className="preset-disclaimer">
+            Casos ilustrativos construidos con perfiles reales del DANE
+          </p>
+        )}
         <div className="presets-grid">
           {NEIVA_PRESETS.map((preset) => {
             const isActive =
@@ -132,8 +171,8 @@ export function ProfileSidebar({
                 aria-pressed={isActive}
                 onClick={() => onApplyPreset(preset)}
               >
-                <strong>{preset.label}</strong>
-                <span>{preset.caption}</span>
+                <strong>{isTech ? preset.techLabel : preset.citizenLabel}</strong>
+                <span>{isTech ? preset.techCaption : preset.citizenCaption}</span>
               </button>
             );
           })}
@@ -243,13 +282,12 @@ export function ProfileSidebar({
           <button
             type="button"
             role="switch"
-            aria-checked="false"
-            aria-disabled="true"
+            aria-checked={palancaBouncing}
             aria-labelledby="lbl-palanca"
             aria-describedby="desc-palanca"
-            disabled
-            className="switch-disabled"
-            title="Variable no medida por la GEIH del DANE"
+            className={`switch-palanca ${palancaBouncing ? "is-bouncing" : ""}`}
+            onClick={handlePalancaClick}
+            title="Intentar activar palanca política"
           >
             <span className="switch-knob" />
           </button>
@@ -257,6 +295,14 @@ export function ProfileSidebar({
         <p id="desc-palanca" className="satire-caption">
           Variable no medida por la GEIH del DANE (invalida el modelo).
         </p>
+        <div className="palanca-live-region" role="status" aria-live="polite">
+          {activePalancaMsg && (
+            <div key={palancaClicks} className="palanca-notice">
+              <span className="palanca-stamp">VENTANILLA BUROCRÁTICA · RAD. #{palancaClicks}</span>
+              <p style={{ margin: 0 }}>{activePalancaMsg}</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {isTech && (

@@ -145,15 +145,19 @@ export function SmmlvShock2026View({
         <div className="shock-hero-top">
           <div>
             <span className="shock-kicker">
-              AUDITORÍA EMPÍRICA · GEIH DANE ENE–SEP 2025 vs. ENE–SEP 2026 (9 MESES)
+              {isTech
+                ? "AUDITORÍA EMPÍRICA · GEIH DANE ENE–SEP 2025 vs. ENE–SEP 2026 (9 MESES)"
+                : "LO QUE PASÓ EN LA CALLE · ENE–SEP 2025 vs. ENE–SEP 2026 (9 MESES)"}
             </span>
             <h1 className="shock-title">
-              Choque del salario mínimo 2026 (+{data.metadata.smmlv_pct_change.toFixed(0)}%) en Neiva
+              {isTech
+                ? `Choque del salario mínimo 2026 (+${data.metadata.smmlv_pct_change.toFixed(0)}%) en Neiva`
+                : `El salario mínimo subió ${data.metadata.smmlv_pct_change.toFixed(0)}% en 2026: así le pegó a Neiva`}
             </h1>
             <p className="shock-lead">
               {isTech
                 ? `Evaluación interanual sobre exactamente los mismos 9 meses consecutivos (Q1–Q3 completos, w_9m = FEX_C18 / 9; viviendas-mes en Neiva: ${nm.clusters_25.toLocaleString("es-CO")} en 2025 y ${nm.clusters_26.toLocaleString("es-CO")} en 2026) tras el alza del SMMLV de ${fmtCop(data.metadata.smmlv_2025)} a ${fmtCop(data.metadata.smmlv_2026)}.`
-                : `¿Qué pasó realmente en la calle cuando el salario mínimo subió 23% (de ${fmtCop(data.metadata.smmlv_2025)} a ${fmtCop(data.metadata.smmlv_2026)})? Comparamos los primeros 9 meses de 2026 contra exactamente los mismos 9 meses de 2025 en Neiva y 5 ciudades pares.`}
+                : `Cuando el salario mínimo subió de ${fmtCop(data.metadata.smmlv_2025)} a ${fmtCop(data.metadata.smmlv_2026)}, ¿qué pasó de verdad en la calle? Comparamos los primeros 9 meses de 2026 contra los mismos 9 meses de 2025 en Neiva y 5 ciudades vecinas.`}
             </p>
           </div>
           <button type="button" className="btn-share-inline" onClick={handleCopyLink}>
@@ -185,7 +189,9 @@ export function SmmlvShock2026View({
             </span>
           </div>
           <div className="shock-kpi">
-            <span className="shock-kpi-label">Informalidad DANE Proxy</span>
+            <span className="shock-kpi-label">
+              {isTech ? "Informalidad DANE Proxy" : "Trabajo informal en Neiva"}
+            </span>
             <span className="shock-kpi-val accent-formal num">
               {fmtSignedPp(nm.inf_dane.diff_pp)}
             </span>
@@ -196,18 +202,22 @@ export function SmmlvShock2026View({
             </span>
           </div>
           <div className="shock-kpi">
-            <span className="shock-kpi-label">Asalariados formales (mediana)</span>
+            <span className="shock-kpi-label">
+              {isTech ? "Asalariados formales (mediana)" : "Trabajadores con contrato formal"}
+            </span>
             <span className="shock-kpi-val accent-neiva num">
               {fmtSignedPct(wf.segments[0].dpct)}
             </span>
             <span className="shock-kpi-sub">
               {isTech
                 ? `${fmtCop(wf.segments[0].m25)} → ${fmtCop(wf.segments[0].m26)} (traspaso ${wf.segments[0].passthrough_pct.toFixed(0)}%)`
-                : "Recibieron el alza completa del mínimo"}
+                : "Sí recibieron el aumento completo del 23%"}
             </span>
           </div>
           <div className="shock-kpi">
-            <span className="shock-kpi-label">Informales &lt; 0,95 SMMLV</span>
+            <span className="shock-kpi-label">
+              {isTech ? "Informales < 0,95 SMMLV" : "Informales ganando menos del mínimo"}
+            </span>
             <span className="shock-kpi-val accent-alert num">
               {fmtSignedPp(nm.inf_lt095.diff_pp)}
             </span>
@@ -224,7 +234,9 @@ export function SmmlvShock2026View({
       <article className="sheet" aria-labelledby="shock-title-1">
         <div className="sheet-header">
           <h2 id="shock-title-1" className="sheet-title">
-            1. La fractura salarial: +23% en el papel vs. la calle
+            {isTech
+              ? "1. La fractura salarial: +23% en el papel vs. la calle"
+              : "1. El mínimo subió 23% por decreto... pero en la calle no le llegó a todos"}
           </h2>
           {isTech && <span className="sheet-tag">Traspaso + QuantReg p50</span>}
         </div>
@@ -372,14 +384,14 @@ export function SmmlvShock2026View({
             ) : (
               <>
                 No significa que cada hora trabajada se haya desplomado un 17%: el{" "}
-                <strong>pago mediano por hora</strong> bajó apenas{" "}
-                <strong className="num">{fmtSignedPct(comp.hourly_all.dpct_p50)}</strong> (de{" "}
-                {fmtCop(comp.hourly_all.y25.p50)} a {fmtCop(comp.hourly_all.y26.p50)} la hora). La
-                caída mensual más fuerte ocurre porque en 2026 cambió <em>quiénes y cuántas horas</em>{" "}
-                trabajan por cuenta propia informal: subieron las jornadas cortas de menos de 20
-                horas semanales (
+                <strong>pago mediano por hora</strong> de quienes trabajan por cuenta propia informal
+                quedó en <strong>{fmtCop(comp.hourly_all.y26.p50)}/hora</strong> (apenas{" "}
+                <strong className="num">{fmtSignedPct(comp.hourly_all.dpct_p50)}</strong> frente a{" "}
+                {fmtCop(comp.hourly_all.y25.p50)} en 2025). La caída mensual más fuerte ocurrió porque
+                en 2026 cambió <em>quiénes y cuántas horas</em> trabajan en el rebusque: subieron las
+                jornadas cortas de menos de 20 horas semanales (
                 <strong className="num">{fmtSignedPp(comp.hours_p6800.lt_20h.diff_pp)}</strong>),
-                creció la participación de personas mayores de 55 años (
+                creció el peso de mayores de 55 años (
                 <strong className="num">{fmtSignedPp(shiftMap["Mayores 55+"].diff_pp)}</strong>) y
                 cayó el empleo en Construcción (
                 <strong className="num">
@@ -436,7 +448,9 @@ export function SmmlvShock2026View({
       <article className="sheet" aria-labelledby="shock-title-2">
         <div className="sheet-header">
           <h2 id="shock-title-2" className="sheet-title">
-            2. Neiva, el único outlier entre 6 ciudades intermedias
+            {isTech
+              ? "2. Neiva, el único outlier entre 6 ciudades intermedias"
+              : "2. Neiva, la única de 6 ciudades donde el rebusque perdió terreno"}
           </h2>
           {isTech && <span className="sheet-tag">Control 3 · 6 ciudades</span>}
         </div>
@@ -444,14 +458,16 @@ export function SmmlvShock2026View({
         <p className="sheet-prose">
           {isTech
             ? "Mientras el traspaso en asalariados formales fue generalizado en las 6 ciudades (+17,6% a +33,3%), Neiva fue la única ciudad con caída nominal significativa en independientes informales (-16,7%, p = 0.0116) y un salto de +12,29 pp (p < 0.0001) en informales por debajo de 0,95 SMMLV."
-            : "Al comparar a Neiva con Ibagué, Armenia, Popayán, Villavicencio y Valledupar, aparece una diferencia llamativa: en las otras 5 ciudades los ingresos nominales de independientes informales subieron entre +11% y +39%, mientras Neiva fue la única ciudad donde bajaron y donde más creció la proporción de informales ganando menos del mínimo."}
+            : "Al comparar a Neiva con Ibagué, Armenia, Popayán, Villavicencio y Valledupar, la diferencia salta a la vista: en las otras 5 ciudades los ingresos mensuales de independientes informales subieron entre +11% y +39%, mientras Neiva fue la única donde retrocedieron y donde más creció la gente informal ganando por debajo del mínimo."}
         </p>
 
         <div className="shock-grid-2">
           {/* Panel 2A */}
           <div className="subpanel">
             <h3 className="subpanel-title">
-              Independientes informales: cambio en mediana nominal (25 → 26)
+              {isTech
+                ? "Independientes informales: cambio en mediana nominal (25 → 26)"
+                : "Cuenta propia informal: cambio en ingreso mensual (25 → 26)"}
             </h3>
             <svg
               className="viz-svg"
@@ -512,7 +528,9 @@ export function SmmlvShock2026View({
           {/* Panel 2B */}
           <div className="subpanel">
             <h3 className="subpanel-title">
-              Informales ganando &lt; 0,95 SMMLV: cambio en puntos porcentuales
+              {isTech
+                ? "Informales ganando < 0,95 SMMLV: cambio en puntos porcentuales"
+                : "Informales ganando menos del mínimo: cuánto aumentó (en puntos)"}
             </h3>
             <svg
               className="viz-svg"
@@ -626,7 +644,9 @@ export function SmmlvShock2026View({
       <article className="sheet" aria-labelledby="shock-title-3">
         <div className="sheet-header">
           <h2 id="shock-title-3" className="sheet-title">
-            3. ¿Se formalizó Neiva o creció el Estado? (Descomposición Kitagawa)
+            {isTech
+              ? "3. ¿Se formalizó Neiva o creció el Estado? (Descomposición Kitagawa)"
+              : "3. ¿Se formalizó Neiva o creció el empleo público y las OPS?"}
           </h2>
           {isTech && <span className="sheet-tag">Control 1 · Kitagawa</span>}
         </div>
@@ -634,7 +654,7 @@ export function SmmlvShock2026View({
         <p className="sheet-prose">
           {isTech
             ? `La caída de ${fmtSignedPp(kitD.total_diff_pp)} en informalidad DANE Proxy en Neiva se descompone exactamente en tres fuerzas: ${kitD.share_intra_priv_pct.toFixed(1)}% (${fmtSignedPp(kitD.intra_priv_pp)}) por formalización intra-sector privado no-OPS, ${kitD.share_recomb_pct.toFixed(1)}% (${fmtSignedPp(kitD.recomb_pp)}) por recomposición hacia empleo público/educación/salud/OPS, y ${kitD.share_intra_pub_pct.toFixed(1)}% (${fmtSignedPp(kitD.intra_pub_pp)}) dentro de ese bloque.`
-            : `La informalidad en Neiva bajó ${Math.abs(kitD.total_diff_pp).toFixed(2)} puntos porcentuales en 2026. Para saber si fue empleo privado real o solo contratos públicos y OPS, partimos ese cambio en tres piezas exactas: más de la mitad (${kitD.share_intra_priv_pct.toFixed(1)}%) sí ocurrió dentro del sector privado no-OPS, mientras cerca de un tercio (${kitD.share_recomb_pct.toFixed(1)}%) vino del crecimiento de empleo público, educación, salud y OPS.`}
+            : `La informalidad en Neiva bajó ${Math.abs(kitD.total_diff_pp).toFixed(2)} puntos en 2026. Para saber si eso fue empleo privado de verdad o solo contratos del Estado y OPS, partimos la mejora en tres piezas: más de la mitad (${kitD.share_intra_priv_pct.toFixed(1)}%) sí ocurrió dentro de empresas privadas sin OPS, mientras cerca de un tercio (${kitD.share_recomb_pct.toFixed(1)}%) llegó por el crecimiento de empleo público, educación, salud y OPS.`}
         </p>
 
         <div className="viz-block">
@@ -703,12 +723,12 @@ export function SmmlvShock2026View({
 
             <rect x="216" y="64" width="11" height="11" rx="2" fill="#b07319" />
             <text x="232" y="74" fontSize="11" fill="#111c21" fontFamily="Public Sans, sans-serif">
-              Recomposición hacia Público/Educ/Salud/OPS
+              {isTech ? "Recomposición hacia Público/Educ/Salud/OPS" : "Más empleo público, educación, salud y OPS"}
             </text>
 
             <rect x="498" y="64" width="11" height="11" rx="2" fill="#195872" />
             <text x="514" y="74" fontSize="11" fill="#111c21" fontFamily="Public Sans, sans-serif">
-              Intra-público/OPS
+              {isTech ? "Intra-público/OPS" : "Mejora interna estatal"}
             </text>
 
             <text
@@ -718,8 +738,9 @@ export function SmmlvShock2026View({
               fill="#586a72"
               fontFamily="JetBrains Mono, monospace"
             >
-              Suma exacta: {fmtSignedPp(kitD.intra_priv_pp)} + {fmtSignedPp(kitD.recomb_pp)} +{" "}
-              {fmtSignedPp(kitD.intra_pub_pp)} = {fmtSignedPp(kitD.sum_check_pp)}
+              {isTech
+                ? `Suma exacta Kitagawa: ${fmtSignedPp(kitD.intra_priv_pp)} + ${fmtSignedPp(kitD.recomb_pp)} + ${fmtSignedPp(kitD.intra_pub_pp)} = ${fmtSignedPp(kitD.sum_check_pp)}`
+                : `Total mejora en informalidad: ${fmtSignedPp(kitD.sum_check_pp)} (privado + sector público y OPS)`}
             </text>
           </svg>
         </div>
@@ -770,7 +791,9 @@ export function SmmlvShock2026View({
       <article className="sheet" aria-labelledby="shock-title-4">
         <div className="sheet-header">
           <h2 id="shock-title-4" className="sheet-title">
-            4. Lupa de rigor: Mujer × Técnica/Tecnológica (qué es real y qué no tiene potencia)
+            {isTech
+              ? "4. Lupa de rigor: Mujer × Técnica/Tecnológica (qué es real y qué no tiene potencia)"
+              : "4. Ojo con celebrar antes de tiempo (Mujeres con título técnico)"}
           </h2>
           {isTech && <span className="sheet-tag">Control 4 · Potencia y MDE 80%</span>}
         </div>
@@ -778,7 +801,7 @@ export function SmmlvShock2026View({
         <p className="sheet-prose">
           {isTech
             ? "Auditoría de potencia estadística con errores estándar conglomerados por vivienda y MDE al 80% (α = 0.05). Solo se marca como hallazgo robusto cuando p < 0.05 y |Δ| ≥ MDE 80%. La caída de TD en el total de mujeres técnicas es sólida, pero el repunte en informalidad y toda la subcelda 15–24 carecen de potencia."
-            : "En 2025 detectamos que las mujeres con formación técnica o tecnológica sufrían uno de los desempleos más altos de Neiva. En 2026 esa tasa cayó con fuerza en el grupo total, pero somos estrictos: cuando hay pocos encuestados en un subgrupo (como jóvenes de 15 a 24 años) o el margen de error cruza el cero, lo marcamos explícitamente como «Sin potencia estadística suficiente» para no vender humo."}
+            : "En 2025 vimos que las mujeres con título técnico o tecnológico sufrían uno de los desempleos más duros de Neiva. En 2026 esa tasa cayó con claridad en el grupo total (-8,46 puntos), y ese dato sí es sólido. Pero hay que ser honestos: en la submuestra de jóvenes de 15 a 24 años y en informalidad no hay suficientes personas encuestadas para cantar victoria ni prender alarmas."}
         </p>
 
         <div className="viz-block">
@@ -877,10 +900,12 @@ export function SmmlvShock2026View({
         <div className="power-grid">
           <div className="power-card is-robust">
             <div className="power-card-head">
-              <strong>Total Mujer × Técnica — Desempleo</strong>
+              <strong>
+                {isTech ? "Total Mujer × Técnica — Desempleo" : "Todas las mujeres técnicas — Desempleo"}
+              </strong>
               <span className="power-badge badge-robust">
                 <CheckCircle2 size={13} aria-hidden="true" />
-                Cambio estadísticamente robusto
+                {isTech ? "Cambio estadísticamente robusto" : "Mejora sólida en la encuesta"}
               </span>
             </div>
             <p className="power-card-body">
@@ -889,16 +914,20 @@ export function SmmlvShock2026View({
               <strong className="num">{fmtSignedPp(mtTotal.td.diff_pp)}</strong>).{" "}
               {isTech
                 ? `IC 95%: [${mtTotal.td.ci_low.toFixed(2)}, ${mtTotal.td.ci_high.toFixed(2)}] pp · p = ${fmtP(mtTotal.td.p_val)} · MDE 80% = ${mtTotal.td.mde_80_pp.toFixed(2)} pp.`
-                : "El rango completo está claramente por debajo de cero: es una mejora real en la muestra de Neiva."}
+                : "Aquí sí hay suficientes encuestadas: la mejora de 20 a 12 de cada 100 es real."}
             </p>
           </div>
 
           <div className="power-card is-underpowered">
             <div className="power-card-head">
-              <strong>Total Mujer × Técnica — Informalidad</strong>
+              <strong>
+                {isTech
+                  ? "Total Mujer × Técnica — Informalidad"
+                  : "Todas las mujeres técnicas — Informalidad"}
+              </strong>
               <span className="power-badge badge-lowpower">
                 <AlertTriangle size={13} aria-hidden="true" />
-                Sin potencia estadística suficiente
+                {isTech ? "Sin potencia estadística suficiente" : "Sin muestra suficiente para concluir"}
               </span>
             </div>
             <p className="power-card-body">
@@ -906,28 +935,42 @@ export function SmmlvShock2026View({
               <span className="num">{fmtSignedPp(mtTotal.inf_dane.diff_pp)}</span>), pero{" "}
               {isTech
                 ? `p = ${fmtP(mtTotal.inf_dane.p_val)} y el IC 95% [${mtTotal.inf_dane.ci_low.toFixed(2)}, ${mtTotal.inf_dane.ci_high.toFixed(2)}] pp cruza cero (MDE 80% = ${mtTotal.inf_dane.mde_80_pp.toFixed(2)} pp).`
-                : "el margen de error cruza el cero: no puede afirmarse como un aumento concluyente."}
+                : "el margen de error es muy ancho: no alcanza para afirmar que haya subido de verdad."}
             </p>
           </div>
 
           <div className="power-card is-underpowered">
             <div className="power-card-head">
-              <strong>Jóvenes 15–24 Mujer × Técnica — Desempleo e Informalidad</strong>
+              <strong>
+                {isTech
+                  ? "Jóvenes 15–24 Mujer × Técnica — Desempleo e Informalidad"
+                  : "Jóvenes de 15 a 24 años con título técnico"}
+              </strong>
               <span className="power-badge badge-lowpower">
                 <AlertTriangle size={13} aria-hidden="true" />
-                Sin potencia estadística suficiente
+                {isTech ? "Sin potencia estadística suficiente" : "Sin muestra suficiente para concluir"}
               </span>
             </div>
             <p className="power-card-body">
-              Con solo <strong className="num">{mtJov.n_ft_26}</strong> mujeres jóvenes técnicas en
-              fuerza de trabajo en 2026 (<span className="mono">n_eff DSI = {mtJov.neff_dsi_26.toFixed(1)}</span>),
-              el cambio aparente en TD ({fmtSignedPp(mtJov.td.diff_pp)},{" "}
-              <span className="mono">p = {fmtP(mtJov.td.p_val)}</span>) requiere al menos{" "}
-              <strong className="num">{mtJov.td.mde_80_pp.toFixed(2)} pp</strong> para detectarse
-              con 80% de potencia.{" "}
-              {isTech
-                ? `Informalidad 15–24: ${fmtSignedPp(mtJov.inf_dane.diff_pp)} (p = ${fmtP(mtJov.inf_dane.p_val)}, MDE 80% = ${mtJov.inf_dane.mde_80_pp.toFixed(2)} pp).`
-                : "No hacemos afirmaciones concluyentes sobre este subgrupo en 2026."}
+              {isTech ? (
+                <>
+                  Con solo <strong className="num">{mtJov.n_ft_26}</strong> mujeres jóvenes técnicas en
+                  fuerza de trabajo en 2026 (
+                  <span className="mono">n_eff DSI = {mtJov.neff_dsi_26.toFixed(1)}</span>), el cambio
+                  aparente en TD ({fmtSignedPp(mtJov.td.diff_pp)},{" "}
+                  <span className="mono">p = {fmtP(mtJov.td.p_val)}</span>) requiere al menos{" "}
+                  <strong className="num">{mtJov.td.mde_80_pp.toFixed(2)} pp</strong> para detectarse
+                  con 80% de potencia. Informalidad 15–24: {fmtSignedPp(mtJov.inf_dane.diff_pp)} (p ={" "}
+                  {fmtP(mtJov.inf_dane.p_val)}, MDE 80% = {mtJov.inf_dane.mde_80_pp.toFixed(2)} pp).
+                </>
+              ) : (
+                <>
+                  En los 9 meses de 2026 la encuesta solo alcanzó a entrevistar a{" "}
+                  <strong className="num">{mtJov.n_ft_26}</strong> jóvenes de este grupo buscando o
+                  con trabajo: son muy pocas personas para cantar victoria o prender alarmas sobre su
+                  desempleo o informalidad.
+                </>
+              )}
             </p>
           </div>
         </div>

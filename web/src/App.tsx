@@ -15,6 +15,7 @@ import {
 } from "./types";
 import { ProfileSidebar } from "./components/ProfileSidebar";
 import { PrecisionRibbon } from "./components/PrecisionRibbon";
+import { VerdictBanner } from "./components/VerdictBanner";
 import { RealityCards } from "./components/RealityCards";
 import { SmmlvShock2026View } from "./components/SmmlvShock2026View";
 import { MethodologyModal } from "./components/MethodologyModal";
@@ -109,6 +110,17 @@ export function App() {
         p.jefe_hogar === jefe
     );
     return match ?? payload.profiles[0];
+  }, [sexo, edad, edu, jefe]);
+
+  const oppositeSexProfile = useMemo(() => {
+    const oppSexo: SexoOption = sexo === "Mujer" ? "Hombre" : "Mujer";
+    return payload.profiles.find(
+      (p) =>
+        p.sexo === oppSexo &&
+        p.grupo_edad === edad &&
+        p.nivel_edu === edu &&
+        p.jefe_hogar === jefe
+    );
   }, [sexo, edad, edu, jefe]);
 
   const handleOpenModal = (el: HTMLButtonElement | null) => {
@@ -219,9 +231,18 @@ export function App() {
           <div className="canvas">
             <PrecisionRibbon
               profile={activeProfile}
+              oppositeSexProfile={oppositeSexProfile}
               metadata={payload.metadata}
               viewMode={viewMode}
             />
+
+            {viewMode === "ciudadana" && (
+              <VerdictBanner
+                profile={activeProfile}
+                oppositeSexProfile={oppositeSexProfile}
+                metadata={payload.metadata}
+              />
+            )}
 
             <RealityCards
               profile={activeProfile}

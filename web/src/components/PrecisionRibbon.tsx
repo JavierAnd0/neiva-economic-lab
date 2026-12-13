@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, Info, Link2 } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, Download, Info, Link2 } from "lucide-react";
 import { OraculoMetadata, ProfileRecord, ViewMode } from "../types";
+import { downloadShareCardPng } from "../utils/exportShareCard";
 
 interface PrecisionRibbonProps {
   profile: ProfileRecord;
+  oppositeSexProfile: ProfileRecord | undefined;
   metadata: OraculoMetadata;
   viewMode: ViewMode;
 }
@@ -33,10 +35,29 @@ export function getPrecisionAssessment(profile: ProfileRecord, metadata: Oraculo
   };
 }
 
-export function PrecisionRibbon({ profile, metadata, viewMode }: PrecisionRibbonProps) {
+export function PrecisionRibbon({
+  profile,
+  oppositeSexProfile,
+  metadata,
+  viewMode,
+}: PrecisionRibbonProps) {
   const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const precision = getPrecisionAssessment(profile, metadata);
   const isTech = viewMode === "tecnica";
+
+  const handleDownloadCard = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadShareCardPng(profile, oppositeSexProfile, metadata);
+      setDownloaded(true);
+      window.setTimeout(() => setDownloaded(false), 2600);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handleCopyLink = async () => {
     const url = window.location.href;
@@ -109,6 +130,26 @@ export function PrecisionRibbon({ profile, metadata, viewMode }: PrecisionRibbon
               <>
                 <Link2 size={14} strokeWidth={2} aria-hidden="true" />
                 Copiar enlace de este perfil
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`btn-download-card ${downloaded ? "downloaded" : ""}`}
+            onClick={handleDownloadCard}
+            disabled={downloading}
+            aria-live="polite"
+          >
+            {downloaded ? (
+              <>
+                <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                Tarjeta PNG descargada
+              </>
+            ) : (
+              <>
+                <Download size={14} strokeWidth={2} aria-hidden="true" />
+                {downloading ? "Generando PNG…" : "Descargar tarjeta para WhatsApp / IG"}
               </>
             )}
           </button>

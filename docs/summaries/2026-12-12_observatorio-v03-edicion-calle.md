@@ -1,0 +1,17 @@
+# Resumen: Observatorio Web v0.3 — Edición Mediática y de Calle
+
+## 1. Qué se hizo
+
+Se actualizó `web/` a la **versión v0.3** manteniendo **100% intacta `Vista técnica`** y leyendo todas las cifras dinámicamente desde `web/src/data/oraculo_laboral_neiva_2025.json` y `web/src/data/choque_smmlv_2026.json` (cero números inventados ni costos de vida inventados):
+
+1. **Veredicto Editorial dinámico ([verdictEngine.ts](file:///Users/javier/neiva-economic-lab/web/src/utils/verdictEngine.ts) + [VerdictBanner.tsx](file:///Users/javier/neiva-economic-lab/web/src/components/VerdictBanner.tsx)):** visible en `Vista ciudadana` encima de `RealityCards.tsx`, genera dinámicamente un titular mordaz dirigido al mercado laboral (nunca a la persona), bajada de 2–3 líneas comparando contra el promedio de Neiva (`9,16%`), brecha de género contra el perfil del sexo opuesto, informalidad (`> 50%`) y múltiplo del SMMLV 2025 (`$1.423.500`), más 3 traducciones cotidianas (sin incapacidad/prima/pensión, bolsillo OPS y horas equivalentes hacia 1 SMMLV 2025 con jornada legal de `44 h/sem`).
+2. **4 historias cotidianas de Neiva ([ProfileSidebar.tsx](file:///Users/javier/neiva-economic-lab/web/src/components/ProfileSidebar.tsx)):** *Camila, 21*, *Andrés, 28*, *Don Carlos, 45* y *Sofía, 22* con la nota *"Casos ilustrativos construidos con perfiles reales del DANE"* en `Vista ciudadana`, conservando rótulos demográficos estándar en `Vista técnica`.
+3. **Interruptor interactivo de "Palanca" ([ProfileSidebar.tsx](file:///Users/javier/neiva-economic-lab/web/src/components/ProfileSidebar.tsx) + [app.css](file:///Users/javier/neiva-economic-lab/web/src/styles/app.css)):** switch clickeable que rebota suavemente a OFF (`prefers-reduced-motion` respetado) y rota 3 avisos de ventanilla burocrática en una región accesible `aria-live="polite"`.
+4. **Certificado descargable PNG `1080×1350` ([exportShareCard.ts](file:///Users/javier/neiva-economic-lab/web/src/utils/exportShareCard.ts) + [PrecisionRibbon.tsx](file:///Users/javier/neiva-economic-lab/web/src/components/PrecisionRibbon.tsx)):** botón *"Descargar tarjeta para WhatsApp / IG"* 100% cliente con HTML5 Canvas (cero dependencias) que exporta el *"Certificado de Realidad Laboral — Neiva"* vertical con perfil anónimo, veredicto, 3 KPIs clave, sello rotado *"VERIFICADO CON MICRODATOS DANE · NO INCLUYE PALANCA"* y URL pública (`VITE_SITE_URL`).
+5. **Limpieza total de jerga en Pestaña 2 para `Vista ciudadana` ([SmmlvShock2026View.tsx](file:///Users/javier/neiva-economic-lab/web/src/components/SmmlvShock2026View.tsx)):** los 4 bloques usan titulares directos de periódico local (cero `QuantReg`, `Kitagawa`, `outlier`, `IC 95%`, `MDE 80%` ni `p-valor` en `Vista ciudadana`), preservando toda la capa econométrica intacta en `Vista técnica`.
+6. Bitácora actualizada en [ai_log.md](file:///Users/javier/neiva-economic-lab/docs/ai_log.md).
+
+## 2. Cómo se hizo
+
+- **Build y pruebas:** `npm --prefix web run build` (`tsc --noEmit && vite build`, 0 errores, `660ms`) y `.venv/bin/python -m unittest discover -s tests -v` (**37/37 OK** en `5.238s`).
+- **QA visual e interactivo real (`browser` subagent):** verificado sobre `vite preview` en `1280×800` y `390×844` cubriendo los 4 arquetipos, el rebote del switch de "Palanca" (`RAD. #1..#3`), la descarga real e inspección visual del PNG `1080×1350` (`240,471 bytes`, cero texto cortado ni montado), cero jerga en Pestaña 2 `Vista ciudadana`, `Vista técnica` intacta en ambas pestañas, cero desbordamiento horizontal en `390px` y cero errores de consola.
